@@ -1,0 +1,429 @@
+/* ============================================================
+   SHADOW PLAY — streaming app UI (mobile)
+   Plain HTML5 + CSS3 recreation
+   ============================================================ */
+
+/* ---------------- Reset & variables ---------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0b0c0f;
+  --panel: #1d1e24;
+  --red: #e8252f;
+  --red-light: #ff5a4e;
+  --red-dark: #c1101f;
+  --text: #ffffff;
+  --text-soft: #e9e9ee;
+  --muted: #8b8c94;
+  --radius-card: 10px;
+}
+
+html,
+body {
+  background: var(--bg);
+}
+
+body {
+  font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------------- App shell ---------------- */
+.app {
+  max-width: 430px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------------- Header ---------------- */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 18px 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  font-size: 40px;
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1;
+  transform: skewX(-4deg);
+  background: linear-gradient(160deg, var(--red-light) 10%, var(--red) 55%, var(--red-dark) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.brand-divider {
+  width: 1px;
+  height: 26px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.brand-name {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+.brand-accent {
+  color: var(--red);
+}
+
+/* Search pill */
+.search {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 168px;
+  height: 34px;
+  padding: 0 12px;
+  background: var(--panel);
+  border-radius: 17px;
+  color: var(--muted);
+  flex-shrink: 0;
+  cursor: text;
+}
+
+.search-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.search input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-soft);
+}
+
+.search input::placeholder {
+  color: #8f9098;
+}
+
+/* ---------------- Category tabs ---------------- */
+.tabs {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 16px;
+  padding: 0 20px;
+}
+
+.tab {
+  position: relative;
+  padding: 0 0 9px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.tab.is-active {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  bottom: 0;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--red);
+}
+
+/* ---------------- Hero banner ---------------- */
+.hero {
+  position: relative;
+  margin: 17px 11px 0;
+  border-radius: 20px;
+  aspect-ratio: 408 / 262;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 73% 32%, rgba(255, 92, 74, 0.65) 0%, rgba(214, 32, 44, 0.28) 34%, transparent 62%),
+    radial-gradient(circle at 10% 50%, rgba(86, 128, 214, 0.38) 0%, transparent 48%),
+    radial-gradient(ellipse 30% 56% at 60% 60%, rgba(5, 5, 10, 0.66) 0%, transparent 74%),
+    radial-gradient(circle at 90% 80%, rgba(240, 70, 60, 0.42) 0%, transparent 42%),
+    radial-gradient(2px 2px at 22% 26%, rgba(255, 255, 255, 0.4) 50%, transparent 51%),
+    radial-gradient(2px 2px at 34% 44%, rgba(255, 255, 255, 0.28) 50%, transparent 51%),
+    radial-gradient(2px 2px at 15% 62%, rgba(160, 190, 255, 0.35) 50%, transparent 51%),
+    radial-gradient(2px 2px at 47% 22%, rgba(255, 190, 180, 0.4) 50%, transparent 51%),
+    radial-gradient(2px 2px at 82% 58%, rgba(255, 120, 110, 0.5) 50%, transparent 51%),
+    radial-gradient(2px 2px at 66% 82%, rgba(255, 150, 140, 0.35) 50%, transparent 51%),
+    linear-gradient(102deg, #1e2c50 0%, #331331 32%, #7c1220 60%, #cf202c 84%, #e8403a 100%);
+}
+
+/* Dark fade at the bottom of the banner */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(5, 4, 8, 0.78) 0%, rgba(5, 4, 8, 0.25) 32%, transparent 55%);
+}
+
+.hero-info {
+  position: absolute;
+  left: 26px;
+  right: 26px;
+  bottom: 14px;
+  z-index: 1;
+}
+
+.hero-title {
+  font-size: 34px;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 1px;
+  line-height: 1.1;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+
+.hero-meta {
+  margin-top: 9px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-soft);
+}
+
+.hero-cta {
+  margin-top: 13px;
+  padding: 7px 23px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--red);
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+/* ---------------- Movie sections ---------------- */
+.movie-section {
+  margin-top: 30px;
+  padding: 0 13px;
+}
+
+.movie-section:last-of-type {
+  margin-bottom: 14px;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+  margin-bottom: 14px;
+}
+
+.section-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.see-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #d9d9de;
+  text-decoration: none;
+}
+
+.chevron {
+  width: 15px;
+  height: 15px;
+}
+
+/* Poster grid */
+.movie-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.movie-card {
+  text-align: center;
+}
+
+.poster {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 94 / 127;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+/* Vignette on every poster */
+.poster::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 30%, transparent 55%, rgba(0, 0, 0, 0.38) 100%),
+    linear-gradient(to top, rgba(0, 0, 0, 0.32), transparent 34%);
+}
+
+.movie-name {
+  margin-top: 9px;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #f2f2f5;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* ---------------- Poster artwork (CSS gradients) ---------------- */
+
+/* The Batman — crimson glow with dark figure */
+.poster--batman {
+  background:
+    radial-gradient(ellipse 36% 30% at 50% 34%, rgba(10, 2, 3, 0.85) 0%, transparent 72%),
+    radial-gradient(circle at 50% 42%, #d21c10 0%, #8f100b 36%, #3c0608 70%, #160203 100%);
+}
+
+/* Avengers Endgame — purple/blue with warm core */
+.poster--avengers {
+  background:
+    radial-gradient(ellipse 30% 26% at 50% 36%, rgba(20, 8, 30, 0.55) 0%, transparent 70%),
+    radial-gradient(circle at 50% 58%, #f6a44a 0%, #b23bd0 34%, #4c2ad6 62%, #191247 100%);
+}
+
+/* Joker — green hair, pale face, red suit */
+.poster--joker {
+  background:
+    radial-gradient(ellipse 34% 30% at 50% 40%, rgba(235, 240, 225, 0.28) 0%, transparent 65%),
+    linear-gradient(180deg, #0c4a2a 0%, #2f7a3e 24%, #93a377 42%, #b7bfae 50%, #a3142c 68%, #5d0a1a 100%);
+}
+
+/* Dune — desert sands */
+.poster--dune {
+  background:
+    radial-gradient(circle at 50% 34%, rgba(255, 224, 178, 0.55) 0%, transparent 46%),
+    radial-gradient(ellipse 26% 14% at 68% 74%, rgba(30, 18, 8, 0.6) 0%, transparent 70%),
+    linear-gradient(180deg, #cbb490 0%, #c2996a 30%, #96683a 58%, #55371c 84%, #2c1c0d 100%);
+}
+
+/* Oppenheimer — fire with dark hat silhouette */
+.poster--oppenheimer {
+  background:
+    radial-gradient(ellipse 44% 34% at 50% 30%, rgba(20, 10, 5, 0.92) 0%, rgba(20, 10, 5, 0.4) 60%, transparent 78%),
+    radial-gradient(circle at 50% 78%, rgba(255, 190, 90, 0.5) 0%, transparent 55%),
+    linear-gradient(180deg, #38200c 0%, #7c3a10 34%, #cf6d1c 62%, #eda24a 88%, #f6bd6e 100%);
+}
+
+/* Barbie — pink */
+.poster--barbie {
+  background:
+    radial-gradient(circle at 50% 34%, rgba(255, 255, 255, 0.35) 0%, transparent 42%),
+    radial-gradient(ellipse 40% 30% at 50% 66%, rgba(255, 255, 255, 0.25) 0%, transparent 65%),
+    linear-gradient(180deg, #ffa9d6 0%, #ff6fb4 40%, #ef3d97 70%, #c92a7c 100%);
+}
+
+/* Top Gun Maverick — hazy sky, warm horizon */
+.poster--topgun {
+  background:
+    radial-gradient(ellipse 40% 30% at 50% 34%, rgba(25, 25, 20, 0.7) 0%, transparent 72%),
+    radial-gradient(circle at 50% 66%, rgba(240, 200, 120, 0.4) 0%, transparent 55%),
+    linear-gradient(180deg, #9aa08c 0%, #b0ab90 32%, #8a7a54 58%, #4a4230 82%, #262218 100%);
+}
+
+/* Avatar The Way of Water — deep blue bioluminescence */
+.poster--avatar {
+  background:
+    radial-gradient(circle at 56% 38%, rgba(190, 240, 250, 0.55) 0%, transparent 40%),
+    radial-gradient(ellipse 34% 30% at 56% 40%, rgba(10, 40, 70, 0.35) 0%, transparent 70%),
+    radial-gradient(circle at 20% 85%, rgba(40, 180, 200, 0.35) 0%, transparent 45%),
+    linear-gradient(180deg, #6fc4e8 0%, #3b93c4 32%, #1d5c96 60%, #0c2f56 85%, #061a33 100%);
+}
+
+/* ---------------- Bottom navigation ---------------- */
+.bottom-nav {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 12px 24px 10px;
+  background: var(--bg);
+  box-shadow: 0 -8px 22px rgba(0, 0, 0, 0.45);
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding-bottom: 8px;
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.nav-icon {
+  width: 23px;
+  height: 23px;
+}
+
+.nav-label {
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+/* Active item — red rounded bubble around icon + label */
+.nav-item.is-active {
+  padding-bottom: 0;
+  color: #ffffff;
+}
+
+.nav-bubble {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 9px 21px 8px;
+  background: var(--red);
+  border-radius: 14px;
+  box-shadow: 0 8px 18px rgba(232, 37, 47, 0.35);
+}
+
+.nav-item.is-active .nav-label {
+  color: #ffffff;
+  font-weight: 600;
+}

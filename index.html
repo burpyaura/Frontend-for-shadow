@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shadow Play</title>
+
+  <!-- Poppins font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- ================= Header : logo / brand / search ================= -->
+    <header class="header">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">S</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <h1 class="brand-name">SHADOW <span class="brand-accent">PLAY</span></h1>
+      </div>
+
+      <label class="search">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7.2"></circle>
+          <path d="M16.6 16.6 21 21"></path>
+        </svg>
+        <input type="text" placeholder="Search movies...">
+      </label>
+    </header>
+
+    <!-- ================= Category tabs ================= -->
+    <nav class="tabs" aria-label="Categories">
+      <button type="button" class="tab is-active">Trending</button>
+      <button type="button" class="tab">Top Rated</button>
+      <button type="button" class="tab">Recently Added</button>
+      <button type="button" class="tab">Most Watched</button>
+    </nav>
+
+    <!-- ================= Hero banner ================= -->
+    <section class="hero">
+      <div class="hero-info">
+        <h2 class="hero-title">JOHN WICK</h2>
+        <p class="hero-meta">2023 · 8.1</p>
+        <button type="button" class="hero-cta">Watch Now</button>
+      </div>
+    </section>
+
+    <!-- ================= Trending row ================= -->
+    <section class="movie-section">
+      <div class="section-head">
+        <h2 class="section-title">Trending</h2>
+        <a class="see-all" href="#">See all
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 5 7 7-7 7"></path>
+          </svg>
+        </a>
+      </div>
+
+      <ul class="movie-grid">
+        <li class="movie-card">
+          <div class="poster poster--batman"></div>
+          <p class="movie-name">The Batman</p>
+        </li>
+        <li class="movie-card">
+          <div class="poster poster--avengers"></div>
+          <p class="movie-name">Avengers<br>Endgame</p>
+        </li>
+        <li class="movie-card">
+          <div class="poster poster--joker"></div>
+          <p class="movie-name">Joker</p>
+        </li>
+        <li class="movie-card">
+          <div class="poster poster--dune"></div>
+          <p class="movie-name">Dune</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ================= New Releases row ================= -->
+    <section class="movie-section">
+      <div class="section-head">
+        <h2 class="section-title">New Releases</h2>
+        <a class="see-all" href="#">See all
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 5 7 7-7 7"></path>
+          </svg>
+        </a>
+      </div>
+
+      <ul class="movie-grid">
+        <li class="movie-card">
+          <div class="poster poster--oppenheimer"></div>
+          <p class="movie-name">Oppenheimer</p>
+        </li>
+        <li class="movie-card">
+          <div class="poster poster--barbie"></div>
+          <p class="movie-name">Barbie</p>
+        </li>
+        <li class="movie-card">
+          <div class="poster poster--topgun"></div>
+          <p class="movie-name">Top Gun<br>Maverick</p>
+        </li>
+        <li class="movie-card">
+          <div class="poster poster--avatar"></div>
+          <p class="movie-name">Avatar<br><span class="nowrap">The Way of Water</span></p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ================= Bottom navigation ================= -->
+    <nav class="bottom-nav" aria-label="Primary">
+      <a class="nav-item is-active" href="#">
+        <span class="nav-bubble">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 10.7 12 4.2l8 6.5V20a1 1 0 0 1-1 1h-4.6v-5.4h-4.8V21H5a1 1 0 0 1-1-1Z"></path>
+          </svg>
+          <span class="nav-label">Home</span>
+        </span>
+      </a>
+
+      <a class="nav-item" href="#">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+          <path d="M3 3v5h5"></path>
+          <path d="M12 7v5l3.5 2"></path>
+        </svg>
+        <span class="nav-label">Recent</span>
+      </a>
+
+      <a class="nav-item" href="#">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3.5V15"></path>
+          <path d="m7.5 10.5 4.5 4.5 4.5-4.5"></path>
+          <path d="M4 16.5V19a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-2.5"></path>
+        </svg>
+        <span class="nav-label">Downloads</span>
+      </a>
+
+      <a class="nav-item" href="#">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8" r="3.8"></circle>
+          <path d="M5.5 20.5c.7-3.7 3.4-5.6 6.5-5.6s5.8 1.9 6.5 5.6"></path>
+        </svg>
+        <span class="nav-label">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+</body>
+</html>
