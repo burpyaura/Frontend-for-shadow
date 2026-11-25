@@ -4,36 +4,19 @@
 (function () {
   'use strict';
 
-  var app = document.getElementById('app');
-
   /* ---------------- Search ---------------- */
-  var searchToggle = document.getElementById('searchToggle');
-  var searchBar = document.getElementById('searchBar');
   var searchInput = document.getElementById('searchInput');
   var noResults = document.getElementById('noResults');
-
-  function openSearch(open) {
-    app.classList.toggle('is-search', open);
-    searchToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open) {
-      window.setTimeout(function () { searchInput.focus(); }, 220);
-    } else {
-      searchInput.value = '';
-      applyFilter('');
-    }
-  }
-
-  searchToggle.addEventListener('click', function () {
-    openSearch(!app.classList.contains('is-search'));
-  });
 
   searchInput.addEventListener('input', function () {
     applyFilter(searchInput.value);
   });
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && app.classList.contains('is-search')) {
-      openSearch(false);
+    if (e.key === 'Escape' && document.activeElement === searchInput) {
+      searchInput.value = '';
+      applyFilter('');
+      searchInput.blur();
     }
   });
 

@@ -102,9 +102,10 @@
         <h1 class="brand-name">SHADOW <span class="brand-accent">PLAY</span></h1>
       </a>
 
-      <button type="button" class="icon-btn" id="searchToggle" aria-label="Search" aria-expanded="false">
-        <svg class="search-icon" aria-hidden="true"><use href="#ic-search"/></svg>
-      </button>
+      <div class="search-bar" id="searchBar">
+        <svg class="search-bar-ic" aria-hidden="true"><use href="#ic-search"/></svg>
+        <input type="text" id="searchInput" placeholder="Search movies..." aria-label="Search movies and categories" autocomplete="off">
+      </div>
     </header>
 
     <!-- ================= Category pills ================= -->
@@ -122,12 +123,6 @@
         <svg class="pill-ic" aria-hidden="true"><use href="#ic-eye"/></svg>Most Watched
       </button>
     </nav>
-
-    <!-- ================= Expanding search bar ================= -->
-    <div class="search-bar" id="searchBar">
-      <svg class="search-bar-ic" aria-hidden="true"><use href="#ic-search"/></svg>
-      <input type="text" id="searchInput" placeholder="Search movies, categories..." autocomplete="off">
-    </div>
 
     <!-- ================= Hero featured banner ================= -->
     <section class="hero" aria-label="Featured movie">
