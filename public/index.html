@@ -2,154 +2,380 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shadow Play</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#070709">
+  <title>Shadow Play — Premium Movie Streaming</title>
 
-  <!-- Poppins font -->
+  <!-- Inter font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap" rel="stylesheet">
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app">
+
+  <!-- SVG icon sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="ic-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="m20.2 20.2-4.3-4.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ic-flame" viewBox="0 0 24 24">
+      <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ic-trophy" viewBox="0 0 24 24">
+      <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M4 22h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ic-cal" viewBox="0 0 24 24">
+      <path d="M8 2v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M16 2v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <rect width="18" height="18" x="3" y="4" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M3 10h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ic-eye" viewBox="0 0 24 24">
+      <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="ic-star" viewBox="0 0 24 24">
+      <path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/>
+    </symbol>
+    <symbol id="ic-play" viewBox="0 0 24 24">
+      <path d="M8 5.2v13.6L19 12 8 5.2z" fill="currentColor"/>
+    </symbol>
+    <symbol id="ic-chev" viewBox="0 0 24 24">
+      <path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ic-home" viewBox="0 0 24 24">
+      <path d="M12 2.8 3.4 9.9V19a1.8 1.8 0 0 0 1.8 1.8h4.5v-5.6h4.6v5.6h4.5a1.8 1.8 0 0 0 1.8-1.8V9.9L12 2.8z" fill="currentColor"/>
+    </symbol>
+    <symbol id="ic-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.9"/>
+      <path d="M12 7.2V12l3.2 1.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ic-dl" viewBox="0 0 24 24">
+      <path d="M12 3.6v11.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+      <path d="m7.4 10.6 4.6 4.6 4.6-4.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M4.4 17.6v1.6a1.8 1.8 0 0 0 1.8 1.8h11.6a1.8 1.8 0 0 0 1.8-1.8v-1.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ic-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="7.4" r="4" fill="currentColor"/>
+      <path d="M4.6 20.3c.9-3.8 3.8-5.9 7.4-5.9s6.5 2.1 7.4 5.9c.1.5-.3.9-.8.9H5.4c-.5 0-.9-.4-.8-.9z" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <!-- Atmospheric red background streaks -->
+  <div class="bg-fx" aria-hidden="true">
+    <span class="fx-streak fx-streak--1"></span>
+    <span class="fx-streak fx-streak--2"></span>
+    <span class="fx-streak fx-streak--3"></span>
+  </div>
+
+  <div class="app" id="app">
 
     <!-- ================= Header : logo / brand / search ================= -->
     <header class="header">
-      <div class="brand">
-        <span class="brand-logo" aria-hidden="true">S</span>
+      <a class="brand" href="#" aria-label="Shadow Play home">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 76 120">
+            <defs>
+              <linearGradient id="logoGrad" x1="16" y1="6" x2="60" y2="112" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#FF5A47"/>
+                <stop offset=".5" stop-color="#ED101F"/>
+                <stop offset="1" stop-color="#9E0011"/>
+              </linearGradient>
+            </defs>
+            <g transform="translate(16 0) skewX(-10)">
+              <path fill="url(#logoGrad)" d="M8 0 H56 V20 H30 V50 H56 V120 H8 V100 H34 V70 H8 Z"/>
+              <path fill="rgba(255,255,255,.22)" d="M8 0 H56 V7 H8 Z"/>
+            </g>
+          </svg>
+        </span>
         <span class="brand-divider" aria-hidden="true"></span>
         <h1 class="brand-name">SHADOW <span class="brand-accent">PLAY</span></h1>
-      </div>
+      </a>
 
-      <label class="search">
-        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="7.2"></circle>
-          <path d="M16.6 16.6 21 21"></path>
-        </svg>
-        <input type="text" placeholder="Search movies...">
-      </label>
+      <button type="button" class="icon-btn" id="searchToggle" aria-label="Search" aria-expanded="false">
+        <svg class="search-icon" aria-hidden="true"><use href="#ic-search"/></svg>
+      </button>
     </header>
 
-    <!-- ================= Category tabs ================= -->
-    <nav class="tabs" aria-label="Categories">
-      <button type="button" class="tab is-active">Trending</button>
-      <button type="button" class="tab">Top Rated</button>
-      <button type="button" class="tab">Recently Added</button>
-      <button type="button" class="tab">Most Watched</button>
+    <!-- ================= Category pills ================= -->
+    <nav class="pill-nav" aria-label="Browse categories">
+      <button type="button" class="pill is-active" data-sort="trending">
+        <svg class="pill-ic" aria-hidden="true"><use href="#ic-flame"/></svg>Trending
+      </button>
+      <button type="button" class="pill" data-sort="top">
+        <svg class="pill-ic" aria-hidden="true"><use href="#ic-trophy"/></svg>Top Rated
+      </button>
+      <button type="button" class="pill" data-sort="recent">
+        <svg class="pill-ic" aria-hidden="true"><use href="#ic-cal"/></svg>Recently Added
+      </button>
+      <button type="button" class="pill" data-sort="watched">
+        <svg class="pill-ic" aria-hidden="true"><use href="#ic-eye"/></svg>Most Watched
+      </button>
     </nav>
 
-    <!-- ================= Hero banner ================= -->
-    <section class="hero">
-      <div class="hero-info">
-        <h2 class="hero-title">JOHN WICK</h2>
-        <p class="hero-meta">2023 · 8.1</p>
-        <button type="button" class="hero-cta">Watch Now</button>
+    <!-- ================= Expanding search bar ================= -->
+    <div class="search-bar" id="searchBar">
+      <svg class="search-bar-ic" aria-hidden="true"><use href="#ic-search"/></svg>
+      <input type="text" id="searchInput" placeholder="Search movies, categories..." autocomplete="off">
+    </div>
+
+    <!-- ================= Hero featured banner ================= -->
+    <section class="hero" aria-label="Featured movie">
+      <div class="hero-art hero-art--1" id="heroArt"></div>
+      <span class="hero-badge">
+        <svg class="badge-star" aria-hidden="true"><use href="#ic-star"/></svg>
+        Trending Today
+      </span>
+
+      <div class="hero-info" id="heroInfo">
+        <h2 class="hero-title" id="heroTitle">JOHN WICK</h2>
+        <p class="hero-sub" id="heroSub">CHAPTER 4</p>
+        <p class="hero-meta">
+          <span id="heroYear">2023</span>
+          <span class="meta-sep"></span>
+          <span class="hero-rating">
+            <svg class="meta-star" aria-hidden="true"><use href="#ic-star"/></svg>
+            <b id="heroRating">8.1</b><span class="of">/10</span>
+          </span>
+        </p>
+        <p class="hero-desc" id="heroDesc">Baba Yaga returns in a brutal fight for freedom.</p>
+        <button type="button" class="hero-cta">
+          <svg class="cta-play" aria-hidden="true"><use href="#ic-play"/></svg>
+          Watch Now
+        </button>
+      </div>
+
+      <div class="hero-dots" id="heroDots" role="tablist" aria-label="Featured slides">
+        <button type="button" class="dot is-active" aria-label="Slide 1"></button>
+        <button type="button" class="dot" aria-label="Slide 2"></button>
+        <button type="button" class="dot" aria-label="Slide 3"></button>
+        <button type="button" class="dot" aria-label="Slide 4"></button>
       </div>
     </section>
 
-    <!-- ================= Trending row ================= -->
-    <section class="movie-section">
+    <!-- ================= Categories ================= -->
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">Categories</h2>
+        <a class="see-all" href="#">See All
+          <svg class="chevron" aria-hidden="true"><use href="#ic-chev"/></svg>
+        </a>
+      </div>
+
+      <div class="cat-grid" id="catGrid">
+        <button type="button" class="cat-card" data-name="anime movies">
+          <span class="cat-icon" aria-hidden="true">
+            <!-- Anime ninja bust -->
+            <svg viewBox="0 0 64 64">
+              <defs>
+                <linearGradient id="hairG" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#FDFEFF"/><stop offset="1" stop-color="#A9B2BF"/>
+                </linearGradient>
+                <linearGradient id="clothG" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#3B4156"/><stop offset="1" stop-color="#181C28"/>
+                </linearGradient>
+                <linearGradient id="plateG" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#EDF1F6"/><stop offset="1" stop-color="#96A1AE"/>
+                </linearGradient>
+              </defs>
+              <path fill="url(#hairG)" d="M11 40 8 20 19 24 17 7 28 16 31 3 36 14 45 6 44 22 56 17 51 32 59 30 53 42 11 42 Z"/>
+              <path fill="url(#clothG)" d="M7 64 C10 50 20 44.5 32 44.5 C44 44.5 54 50 57 64 Z"/>
+              <rect x="19" y="17" width="26" height="31" rx="12" fill="#FFE3C9"/>
+              <path fill="url(#clothG)" d="M19 39 h26 v3.5 a13 13 0 0 1 -26 0 Z"/>
+              <rect x="17" y="23.5" width="30" height="8" rx="3" fill="#262B3D"/>
+              <rect x="26.5" y="22.5" width="14" height="10" rx="2" fill="url(#plateG)"/>
+              <circle cx="33.5" cy="27.5" r="1.6" fill="#5A6472"/>
+              <ellipse cx="25.6" cy="35.6" rx="3.1" ry="3.6" fill="#1E2334"/>
+              <circle cx="26.6" cy="34.4" r="1" fill="#EAF2FF"/>
+              <ellipse cx="38.4" cy="35.6" rx="3.1" ry="3.6" fill="#1E2334"/>
+              <circle cx="39.4" cy="34.4" r="1" fill="#EAF2FF"/>
+            </svg>
+          </span>
+          <span class="cat-label">Anime<br>Movies</span>
+        </button>
+
+        <button type="button" class="cat-card" data-name="bollywood movies">
+          <span class="cat-icon" aria-hidden="true">
+            <!-- Clapperboard -->
+            <svg viewBox="0 0 64 64">
+              <defs>
+                <linearGradient id="slateG" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#3A3F4D"/><stop offset="1" stop-color="#1B1F2A"/>
+                </linearGradient>
+              </defs>
+              <g transform="rotate(-9 32 16)">
+                <rect x="9" y="10" width="46" height="11" rx="2.5" fill="#222631"/>
+                <path d="M14 10 h7 l-4.4 11 h-7 Z" fill="#F3F5F9"/>
+                <path d="M27 10 h7 l-4.4 11 h-7 Z" fill="#F3F5F9"/>
+                <path d="M40 10 h7 l-4.4 11 h-7 Z" fill="#F3F5F9"/>
+                <path d="M53 10 h2 v11 h-6.4 Z" fill="#F3F5F9"/>
+              </g>
+              <rect x="12" y="24" width="40" height="27" rx="4.5" fill="url(#slateG)"/>
+              <rect x="12" y="24" width="40" height="4" rx="2" fill="rgba(255,255,255,.09)"/>
+              <circle cx="32" cy="38" r="8.6" fill="#ED101F"/>
+              <path d="M29.6 33.7 37.2 38 29.6 42.3 Z" fill="#FFFFFF"/>
+            </svg>
+          </span>
+          <span class="cat-label">Bollywood<br>Movies</span>
+        </button>
+
+        <button type="button" class="cat-card" data-name="hollywood movies">
+          <span class="cat-icon" aria-hidden="true">
+            <!-- Film reel -->
+            <svg viewBox="0 0 64 64">
+              <defs>
+                <radialGradient id="reelG" cx="35%" cy="28%" r="85%">
+                  <stop offset="0" stop-color="#F3F6FA"/><stop offset=".55" stop-color="#C2C9D3"/><stop offset="1" stop-color="#7B8492"/>
+                </radialGradient>
+              </defs>
+              <circle cx="30" cy="30" r="23" fill="url(#reelG)"/>
+              <circle cx="30" cy="30" r="19.5" fill="none" stroke="rgba(18,22,30,.18)" stroke-width="1.4"/>
+              <circle cx="30" cy="18" r="5.2" fill="#10131B"/>
+              <circle cx="41.4" cy="26.3" r="5.2" fill="#10131B"/>
+              <circle cx="37.1" cy="39.7" r="5.2" fill="#10131B"/>
+              <circle cx="22.9" cy="39.7" r="5.2" fill="#10131B"/>
+              <circle cx="18.6" cy="26.3" r="5.2" fill="#10131B"/>
+              <circle cx="30" cy="30" r="4.6" fill="#10131B"/>
+              <circle cx="30" cy="30" r="4.6" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/>
+              <rect x="47" y="42" width="9" height="7" rx="3.5" fill="url(#reelG)" transform="rotate(40 51 45)"/>
+              <circle cx="55" cy="50" r="5" fill="url(#reelG)"/>
+              <circle cx="55" cy="50" r="2.2" fill="#10131B"/>
+            </svg>
+          </span>
+          <span class="cat-label">Hollywood<br>Movies</span>
+        </button>
+
+        <button type="button" class="cat-card" data-name="action movies">
+          <span class="cat-icon" aria-hidden="true">
+            <!-- Lightning bolt -->
+            <svg viewBox="0 0 64 64" class="bolt-svg">
+              <defs>
+                <linearGradient id="boltG" x1="10" y1="4" x2="48" y2="60" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#FF6A4D"/><stop offset=".45" stop-color="#ED101F"/><stop offset="1" stop-color="#A80012"/>
+                </linearGradient>
+              </defs>
+              <path fill="url(#boltG)" d="M37 2 13 34 h13 L21 62 51 26 H36 L43 2 Z"/>
+              <path d="M34.5 9 21 29 h8" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="cat-label">Action<br>Movies</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= Trending ================= -->
+    <section class="section">
       <div class="section-head">
         <h2 class="section-title">Trending</h2>
-        <a class="see-all" href="#">See all
-          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m9 5 7 7-7 7"></path>
-          </svg>
+        <a class="see-all" href="#">See All
+          <svg class="chevron" aria-hidden="true"><use href="#ic-chev"/></svg>
         </a>
       </div>
 
-      <ul class="movie-grid">
-        <li class="movie-card">
-          <div class="poster poster--batman"></div>
-          <p class="movie-name">The Batman</p>
-        </li>
-        <li class="movie-card">
-          <div class="poster poster--avengers"></div>
-          <p class="movie-name">Avengers<br>Endgame</p>
-        </li>
-        <li class="movie-card">
-          <div class="poster poster--joker"></div>
-          <p class="movie-name">Joker</p>
-        </li>
-        <li class="movie-card">
-          <div class="poster poster--dune"></div>
-          <p class="movie-name">Dune</p>
-        </li>
-      </ul>
-    </section>
+      <div class="poster-row" id="trendingRow">
+        <article class="movie-card" data-title="interstellar" data-rating="8.6" data-year="2014" data-pop="9.1" data-idx="0">
+          <div class="poster poster--interstellar"><span class="poster-title t-interstellar">Interstellar</span></div>
+          <p class="movie-meta">
+            <svg class="star" aria-hidden="true"><use href="#ic-star"/></svg><b>8.6</b>
+            <span class="meta-sep"></span><span class="year">2014</span>
+          </p>
+        </article>
 
-    <!-- ================= New Releases row ================= -->
-    <section class="movie-section">
-      <div class="section-head">
-        <h2 class="section-title">New Releases</h2>
-        <a class="see-all" href="#">See all
-          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m9 5 7 7-7 7"></path>
-          </svg>
-        </a>
+        <article class="movie-card" data-title="the batman" data-rating="7.8" data-year="2022" data-pop="8.9" data-idx="1">
+          <div class="poster poster--batman"><span class="poster-title t-batman">The Batman</span></div>
+          <p class="movie-meta">
+            <svg class="star" aria-hidden="true"><use href="#ic-star"/></svg><b>7.8</b>
+            <span class="meta-sep"></span><span class="year">2022</span>
+          </p>
+        </article>
+
+        <article class="movie-card" data-title="avengers endgame" data-rating="8.4" data-year="2019" data-pop="9.6" data-idx="2">
+          <div class="poster poster--avengers"><span class="poster-title t-avengers">Avengers</span><span class="poster-sub">Endgame</span></div>
+          <p class="movie-meta">
+            <svg class="star" aria-hidden="true"><use href="#ic-star"/></svg><b>8.4</b>
+            <span class="meta-sep"></span><span class="year">2019</span>
+          </p>
+        </article>
+
+        <article class="movie-card" data-title="joker" data-rating="8.5" data-year="2019" data-pop="9.3" data-idx="3">
+          <div class="poster poster--joker"><span class="poster-title t-joker">Joker</span></div>
+          <p class="movie-meta">
+            <svg class="star" aria-hidden="true"><use href="#ic-star"/></svg><b>8.5</b>
+            <span class="meta-sep"></span><span class="year">2019</span>
+          </p>
+        </article>
+
+        <article class="movie-card" data-title="dune" data-rating="8.0" data-year="2021" data-pop="8.8" data-idx="4">
+          <div class="poster poster--dune"><span class="poster-title t-dune">Dune</span></div>
+          <p class="movie-meta">
+            <svg class="star" aria-hidden="true"><use href="#ic-star"/></svg><b>8.0</b>
+            <span class="meta-sep"></span><span class="year">2021</span>
+          </p>
+        </article>
+
+        <article class="movie-card" data-title="oppenheimer" data-rating="8.3" data-year="2023" data-pop="9.0" data-idx="5">
+          <div class="poster poster--oppenheimer"><span class="poster-title t-opp">Oppenheimer</span></div>
+          <p class="movie-meta">
+            <svg class="star" aria-hidden="true"><use href="#ic-star"/></svg><b>8.3</b>
+            <span class="meta-sep"></span><span class="year">2023</span>
+          </p>
+        </article>
+
+        <article class="movie-card" data-title="top gun maverick" data-rating="8.2" data-year="2022" data-pop="8.7" data-idx="6">
+          <div class="poster poster--topgun"><span class="poster-title t-topgun">Top Gun</span><span class="poster-sub">Maverick</span></div>
+          <p class="movie-meta">
+            <svg class="star" aria-hidden="true"><use href="#ic-star"/></svg><b>8.2</b>
+            <span class="meta-sep"></span><span class="year">2022</span>
+          </p>
+        </article>
+
+        <article class="movie-card" data-title="avatar the way of water" data-rating="7.5" data-year="2022" data-pop="9.2" data-idx="7">
+          <div class="poster poster--avatar"><span class="poster-title t-avatar">Avatar</span><span class="poster-sub">The Way of Water</span></div>
+          <p class="movie-meta">
+            <svg class="star" aria-hidden="true"><use href="#ic-star"/></svg><b>7.5</b>
+            <span class="meta-sep"></span><span class="year">2022</span>
+          </p>
+        </article>
       </div>
-
-      <ul class="movie-grid">
-        <li class="movie-card">
-          <div class="poster poster--oppenheimer"></div>
-          <p class="movie-name">Oppenheimer</p>
-        </li>
-        <li class="movie-card">
-          <div class="poster poster--barbie"></div>
-          <p class="movie-name">Barbie</p>
-        </li>
-        <li class="movie-card">
-          <div class="poster poster--topgun"></div>
-          <p class="movie-name">Top Gun<br>Maverick</p>
-        </li>
-        <li class="movie-card">
-          <div class="poster poster--avatar"></div>
-          <p class="movie-name">Avatar<br><span class="nowrap">The Way of Water</span></p>
-        </li>
-      </ul>
     </section>
+
+    <p class="no-results" id="noResults" hidden>No matches found.</p>
 
     <!-- ================= Bottom navigation ================= -->
     <nav class="bottom-nav" aria-label="Primary">
-      <a class="nav-item is-active" href="#">
-        <span class="nav-bubble">
-          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 10.7 12 4.2l8 6.5V20a1 1 0 0 1-1 1h-4.6v-5.4h-4.8V21H5a1 1 0 0 1-1-1Z"></path>
-          </svg>
-          <span class="nav-label">Home</span>
-        </span>
-      </a>
-
-      <a class="nav-item" href="#">
-        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-          <path d="M3 3v5h5"></path>
-          <path d="M12 7v5l3.5 2"></path>
-        </svg>
+      <button type="button" class="nav-item is-active">
+        <svg class="nav-icon" aria-hidden="true"><use href="#ic-home"/></svg>
+        <span class="nav-label">Home</span>
+        <span class="nav-ind" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="nav-item">
+        <svg class="nav-icon" aria-hidden="true"><use href="#ic-clock"/></svg>
         <span class="nav-label">Recent</span>
-      </a>
-
-      <a class="nav-item" href="#">
-        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3.5V15"></path>
-          <path d="m7.5 10.5 4.5 4.5 4.5-4.5"></path>
-          <path d="M4 16.5V19a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-2.5"></path>
-        </svg>
+        <span class="nav-ind" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="nav-item">
+        <svg class="nav-icon" aria-hidden="true"><use href="#ic-dl"/></svg>
         <span class="nav-label">Downloads</span>
-      </a>
-
-      <a class="nav-item" href="#">
-        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="8" r="3.8"></circle>
-          <path d="M5.5 20.5c.7-3.7 3.4-5.6 6.5-5.6s5.8 1.9 6.5 5.6"></path>
-        </svg>
+        <span class="nav-ind" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="nav-item">
+        <svg class="nav-icon" aria-hidden="true"><use href="#ic-user"/></svg>
         <span class="nav-label">Profile</span>
-      </a>
+        <span class="nav-ind" aria-hidden="true"></span>
+      </button>
     </nav>
 
   </div>
+
+  <script src="app.js"></script>
 </body>
 </html>
