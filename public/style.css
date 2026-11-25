@@ -125,7 +125,7 @@ a {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  padding-bottom: calc(122px + env(safe-area-inset-bottom));
+  padding-bottom: calc(104px + env(safe-area-inset-bottom));
 }
 
 /* ---------------- Header ---------------- */
@@ -136,8 +136,8 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 24px 14px 12px;
-  background: rgba(7, 7, 9, 0.72);
+  padding: 16px 14px 10px;
+  background: linear-gradient(to bottom, rgba(7, 7, 9, 0.9) 55%, rgba(7, 7, 9, 0.4) 100%);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
@@ -152,12 +152,12 @@ a {
 .brand-logo {
   display: flex;
   align-items: center;
-  height: 34px;
+  height: 36px;
   filter: drop-shadow(0 4px 12px rgba(237, 16, 31, 0.45));
 }
 
 .brand-logo svg {
-  height: 32px;
+  height: 34px;
   width: auto;
 }
 
@@ -183,8 +183,8 @@ a {
 .icon-btn {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   margin-right: -6px;
   border-radius: 50%;
   color: var(--text);
@@ -254,8 +254,8 @@ a {
 .pill-nav {
   display: flex;
   gap: 8px;
-  margin-top: 13px;
-  padding: 2px var(--pad-x) 4px;
+  margin-top: 8px;
+  padding: 2px var(--pad-x) 3px;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -268,9 +268,9 @@ a {
   flex: none;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  height: 50px;
-  padding: 0 16px;
+  gap: 7px;
+  height: 35px;
+  padding: 0 13px;
   border-radius: var(--r-pill);
   border: 1px solid var(--border);
   background: linear-gradient(180deg, #1A1A21 0%, #101014 100%);
@@ -286,8 +286,8 @@ a {
 }
 
 .pill-ic {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   color: #D6D6DE;
   transition: color 0.2s ease;
 }
@@ -306,8 +306,8 @@ a {
 .hero {
   position: relative;
   margin: 12px var(--pad-x) 0;
-  height: 282px;
-  border-radius: var(--r-hero);
+  height: 276px;
+  border-radius: 23px;
   border: 1px solid rgba(255, 255, 255, 0.15);
   overflow: hidden;
   isolation: isolate;
@@ -538,8 +538,12 @@ a {
 
 /* ---------------- Sections ---------------- */
 .section {
-  margin-top: 24px;
+  margin-top: 26px;
   padding: 0 var(--pad-x);
+}
+
+.section.categories-section {
+  margin-top: 18px;
 }
 
 .section-head {
@@ -547,7 +551,7 @@ a {
   align-items: center;
   justify-content: space-between;
   padding: 0 2px;
-  margin-bottom: 13px;
+  margin-bottom: 7px;
 }
 
 .section-title {
@@ -589,8 +593,8 @@ a {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  height: 88px;
+  gap: 6px;
+  height: 86px;
   border-radius: var(--r-cat);
   border: 1px solid var(--border);
   background: linear-gradient(180deg, #15151B 0%, #0E0E13 100%);
@@ -624,8 +628,8 @@ a {
   position: relative;
   z-index: 1;
   display: block;
-  width: 48px;
-  height: 48px;
+  width: 37px;
+  height: 37px;
 }
 
 .cat-icon svg {
@@ -642,7 +646,7 @@ a {
 .cat-label {
   position: relative;
   z-index: 1;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
   line-height: 1.25;
   text-align: center;
@@ -658,7 +662,6 @@ a {
   scroll-snap-type: x proximity;
   scrollbar-width: none;
 }
-
 .poster-row::-webkit-scrollbar {
   display: none;
 }
@@ -909,7 +912,7 @@ a {
   display: flex;
   width: 100%;
   max-width: 430px;
-  padding: 10px 8px calc(12px + env(safe-area-inset-bottom));
+  padding: 8px 8px calc(9px + env(safe-area-inset-bottom));
   background: rgba(10, 10, 14, 0.88);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
@@ -922,7 +925,7 @@ a {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   padding: 2px 0 0;
   color: var(--muted);
   transition: color 0.2s ease, transform 0.15s ease;
@@ -938,7 +941,7 @@ a {
 }
 
 .nav-label {
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.1px;
 }
@@ -980,13 +983,19 @@ a {
   }
 
   .pill {
-    height: 46px;
-    padding: 0 14px;
-    font-size: 12.5px;
+    height: 32px;
+    padding: 0 12px;
+    font-size: 12px;
+    gap: 6px;
+  }
+
+  .pill-ic {
+    width: 15px;
+    height: 15px;
   }
 
   .hero {
-    height: 262px;
+    height: 256px;
   }
 
   .hero-title {
@@ -994,12 +1003,12 @@ a {
   }
 
   .cat-card {
-    height: 82px;
+    height: 80px;
   }
 
   .cat-icon {
-    width: 42px;
-    height: 42px;
+    width: 33px;
+    height: 33px;
   }
 
   .movie-card {
@@ -1021,7 +1030,7 @@ a {
   }
 
   .hero {
-    height: 300px;
+    height: 292px;
   }
 }
 
