@@ -18,7 +18,7 @@ export function ThemeToggle() {
     root.classList.remove("light", "dark");
     root.classList.add(nextTheme);
     root.dataset.theme = nextTheme;
-    localStorage.setItem("shadow-play-theme", nextTheme);
+    localStorage.setItem("shadow-play-theme-v2", nextTheme);
     setIsLight(nextTheme === "light");
 
     if (nextTheme === "light") {
