@@ -147,7 +147,7 @@ export default async function TitlePage({ params }: PageProps) {
       </div>
 
       {details.tagline ? (
-        <p className="mt-2 text-xs italic text-[#F0455A]">“{details.tagline}”</p>
+        <p className="mt-2 text-xs italic text-[#FF3768]">“{details.tagline}”</p>
       ) : null}
 
       {details.genres?.length ? (

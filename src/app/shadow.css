@@ -10,16 +10,17 @@
   --bg-2: #0C0C10;
   --card: #111116;
   --card-2: #18181F;
-  --red: #ED101F;
-  --red-2: #C90019;
-  --red-bright: #FF2638;
-  --orange: #FF6A3D;
+  --red: #E8174F;
+  --red-2: #C91443;
+  --red-bright: #FF3768;
+  --orange: #FF7BA3;
+  --red-soft: #FCE8EE;
   --text: #FFFFFF;
   --text-2: #C4C4CC;
   --muted: #85858F;
   --border: rgba(255, 255, 255, 0.13);
   --border-soft: rgba(255, 255, 255, 0.09);
-  --red-border: rgba(237, 16, 31, 0.35);
+  --red-border: rgba(232, 23, 79, 0.35);
   --gold: #FFC531;
   --r-pill: 999px;
   --r-hero: 22px;
@@ -29,17 +30,17 @@
   --pad-x: 14px;
 }
 
-/* Layered cinematic red atmosphere — matte, subtle */
+/* Layered cinematic raspberry atmosphere — matte, subtle */
 body {
   background:
-    radial-gradient(ellipse 42% 30% at 0% 0%, rgba(170, 0, 20, 0.16), transparent 70%),
-    radial-gradient(ellipse 44% 28% at 100% 6%, rgba(130, 0, 15, 0.13), transparent 70%),
-    radial-gradient(ellipse 70% 26% at 50% 112%, rgba(120, 0, 14, 0.08), transparent 70%),
+    radial-gradient(ellipse 42% 30% at 0% 0%, rgba(170, 0, 45, 0.16), transparent 70%),
+    radial-gradient(ellipse 44% 28% at 100% 6%, rgba(130, 0, 38, 0.13), transparent 70%),
+    radial-gradient(ellipse 70% 26% at 50% 112%, rgba(110, 6, 40, 0.08), transparent 70%),
     var(--bg);
   background-attachment: fixed;
 }
 
-/* ---------------- Decorative diagonal red streaks ---------------- */
+/* ---------------- Decorative diagonal rose streaks ---------------- */
 .bg-fx {
   position: fixed;
   inset: 0;
@@ -61,7 +62,7 @@ body {
   right: -34%;
   width: 120%;
   height: 200px;
-  background: linear-gradient(90deg, transparent 0%, rgba(237, 16, 31, 0.08) 45%, rgba(255, 60, 60, 0.12) 70%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(232, 23, 79, 0.08) 45%, rgba(255, 110, 140, 0.12) 70%, transparent 100%);
 }
 
 .fx-streak--2 {
@@ -69,7 +70,7 @@ body {
   right: -50%;
   width: 105%;
   height: 74px;
-  background: linear-gradient(90deg, transparent 0%, rgba(237, 16, 31, 0.06) 55%, rgba(255, 90, 80, 0.08) 80%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(232, 23, 79, 0.06) 55%, rgba(255, 130, 160, 0.08) 80%, transparent 100%);
 }
 
 .fx-streak--3 {
@@ -77,7 +78,7 @@ body {
   left: -40%;
   width: 110%;
   height: 160px;
-  background: linear-gradient(90deg, transparent 0%, rgba(160, 0, 18, 0.06) 55%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(160, 0, 50, 0.06) 55%, transparent 100%);
 }
 
 /* ---------------- App shell ---------------- */
@@ -120,16 +121,17 @@ body {
   text-decoration: none;
 }
 
-/* Shadowplay logo mark */
+/* Shadowplay logo mark — hue-shifted from red into raspberry pink */
 .brand-logo {
   height: 38px;
   width: auto;
   flex-shrink: 0;
   filter:
+    hue-rotate(-17deg) saturate(1.08)
     drop-shadow(0 0 5px rgba(255, 255, 255, 0.4))
     drop-shadow(0 0 14px rgba(255, 255, 255, 0.22))
     drop-shadow(0 0 28px rgba(255, 255, 255, 0.12))
-    drop-shadow(0 4px 12px rgba(255, 42, 31, 0.35));
+    drop-shadow(0 4px 12px rgba(232, 23, 79, 0.4));
 }
 
 .brand-name {
@@ -181,8 +183,8 @@ body {
 
 .search-btn.is-open {
   color: var(--text);
-  border-color: var(--red-border);
-  background: rgba(237, 16, 31, 0.14);
+  border-color: rgba(252, 232, 238, 0.3);
+  background: color-mix(in srgb, var(--red-soft) 12%, transparent);
 }
 
 /* ---------------- Expandable search bar ---------------- */
@@ -203,7 +205,7 @@ body {
 .header-search:focus-within {
   border-color: var(--red-border);
   background: rgba(30, 30, 39, 0.96);
-  box-shadow: 0 0 0 3px rgba(237, 16, 31, 0.14);
+  box-shadow: 0 0 0 3px rgba(232, 23, 79, 0.16);
 }
 
 .header-search > svg {
@@ -397,7 +399,7 @@ body {
   bottom: 9px;
   height: 2px;
   border-radius: var(--r-pill);
-  background: linear-gradient(90deg, var(--orange), var(--red-bright));
+  background: linear-gradient(90deg, var(--red-bright), var(--red));
   opacity: 0;
   transform: scaleX(0.4);
   transition: opacity 0.2s ease, transform 0.2s ease;
@@ -513,7 +515,7 @@ body {
   font-weight: 700;
   letter-spacing: 0.2px;
   text-decoration: none;
-  box-shadow: 0 10px 24px -10px rgba(237, 16, 31, 0.75);
+  box-shadow: 0 10px 24px -10px rgba(232, 23, 79, 0.65);
   transition: transform 0.15s ease, filter 0.2s ease;
 }
 
@@ -554,7 +556,7 @@ body {
 
 .dot.is-active {
   width: 17px;
-  background: #E3172A;
+  background: var(--red);
 }
 
 @keyframes heroIn {
@@ -842,7 +844,7 @@ body {
 }
 
 .nav-item.is-active .nav-icon {
-  filter: drop-shadow(0 0 9px rgba(255, 38, 56, 0.45));
+  filter: drop-shadow(0 0 9px rgba(255, 55, 104, 0.45));
 }
 
 .nav-item.is-active .nav-label {
@@ -851,7 +853,7 @@ body {
 
 .nav-item.is-active .nav-ind {
   background: var(--red-bright);
-  box-shadow: 0 0 10px rgba(255, 38, 56, 0.55);
+  box-shadow: 0 0 10px rgba(255, 55, 104, 0.55);
 }
 
 /* ---------------- Page-level blocks (browse / detail / search) ---------------- */
@@ -871,7 +873,7 @@ body {
   font-weight: 700;
   letter-spacing: 3px;
   text-transform: uppercase;
-  color: #F0455A;
+  color: var(--red-bright);
 }
 
 .page-desc {
@@ -929,7 +931,7 @@ body {
   border-color: rgba(255, 255, 255, 0.24);
   background: linear-gradient(180deg, var(--red-bright) 0%, var(--red-2) 100%);
   color: #fff;
-  box-shadow: 0 8px 20px -6px rgba(237, 16, 31, 0.55);
+  box-shadow: 0 8px 20px -6px rgba(232, 23, 79, 0.55);
 }
 
 /* ---------------- Responsive ---------------- */

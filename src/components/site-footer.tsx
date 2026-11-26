@@ -10,7 +10,7 @@ export function SiteFooter() {
             <Clapperboard className="size-3.5 text-white" strokeWidth={2.5} />
           </span>
           <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-300">
-            Shadow<span className="text-[#FF2638]">Play</span>
+            Shadow<span className="text-[#FF3768]">Play</span>
           </p>
         </div>
         <p className="text-[10.5px] leading-relaxed text-zinc-600">

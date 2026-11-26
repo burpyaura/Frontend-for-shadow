@@ -36,14 +36,14 @@ export function CategoryIcon({ name }: { name: CategoryName }) {
                   <stop offset="1" stopColor="#070A11"/>
                 </linearGradient>
                 <linearGradient id="anScarf" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stopColor="#EF2434"/>
-                  <stop offset=".55" stopColor="#C20D1D"/>
-                  <stop offset="1" stopColor="#7A0410"/>
+                  <stop offset="0" stopColor="#F23A62"/>
+                  <stop offset=".55" stopColor="#C91443"/>
+                  <stop offset="1" stopColor="#7A0626"/>
                 </linearGradient>
                 <linearGradient id="anRim" x1="1" y1="0" x2="0" y2="1">
-                  <stop offset="0" stopColor="#FF7C7C" stopOpacity=".95"/>
-                  <stop offset=".7" stopColor="#D40E1F" stopOpacity=".35"/>
-                  <stop offset="1" stopColor="#D40E1F" stopOpacity="0"/>
+                  <stop offset="0" stopColor="#FF8FAE" stopOpacity=".95"/>
+                  <stop offset=".7" stopColor="#D4124E" stopOpacity=".35"/>
+                  <stop offset="1" stopColor="#D4124E" stopOpacity="0"/>
                 </linearGradient>
                 <linearGradient id="anEye" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0" stopColor="#2E5B86"/>
@@ -107,7 +107,7 @@ export function CategoryIcon({ name }: { name: CategoryName }) {
               </g>
               <rect x="12" y="24" width="40" height="27" rx="4.5" fill="url(#slateG)"/>
               <rect x="12" y="24" width="40" height="4" rx="2" fill="rgba(255,255,255,.09)"/>
-              <circle cx="32" cy="38" r="8.6" fill="#ED101F"/>
+              <circle cx="32" cy="38" r="8.6" fill="#E8174F"/>
               <path d="M29.6 33.7 37.2 38 29.6 42.3 Z" fill="#FFFFFF"/>
             </svg>
     </svg>
@@ -140,7 +140,7 @@ export function CategoryIcon({ name }: { name: CategoryName }) {
 <svg viewBox="0 0 64 64" className="bolt-svg">
               <defs>
                 <linearGradient id="boltG" x1="10" y1="4" x2="48" y2="60" gradientUnits="userSpaceOnUse">
-                  <stop offset="0" stopColor="#FF6A4D"/><stop offset=".45" stopColor="#ED101F"/><stop offset="1" stopColor="#A80012"/>
+                  <stop offset="0" stopColor="#FF6E9C"/><stop offset=".45" stopColor="#E8174F"/><stop offset="1" stopColor="#A80E38"/>
                 </linearGradient>
               </defs>
               <path fill="url(#boltG)" d="M37 2 13 34 h13 L21 62 51 26 H36 L43 2 Z"/>

@@ -11,7 +11,7 @@ export default function NotFound() {
       </p>
       <Link
         href="/"
-        className="brand-gradient mt-1 flex h-10 items-center rounded-full px-6 text-[13px] font-bold text-white shadow-[0_8px_18px_-8px_rgba(214,18,31,0.75)] transition hover:brightness-110"
+        className="brand-gradient mt-1 flex h-10 items-center rounded-full px-6 text-[13px] font-bold text-white shadow-[0_8px_18px_-8px_rgba(201,20,67,0.75)] transition hover:brightness-110"
       >
         Back to home
       </Link>

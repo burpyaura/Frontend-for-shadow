@@ -33,7 +33,7 @@ export function Pagination({
           "flex h-8 items-center rounded-full border border-white/10 px-3 text-xs transition",
           page === 1
             ? "pointer-events-none opacity-40"
-            : "text-zinc-400 hover:border-[rgba(237,16,31,0.35)] hover:text-white",
+            : "text-zinc-400 hover:border-[rgba(232,23,79,0.35)] hover:text-white",
         )}
       >
         ← Prev
@@ -49,8 +49,8 @@ export function Pagination({
           className={cn(
             "flex size-8 items-center justify-center rounded-full border text-xs transition",
             p === page
-              ? "brand-gradient border-transparent font-bold text-white shadow-[0_8px_18px_-6px_rgba(237,16,31,0.6)]"
-              : "border-white/10 text-zinc-400 hover:border-[rgba(237,16,31,0.35)] hover:text-white",
+              ? "brand-gradient border-transparent font-bold text-white shadow-[0_8px_18px_-6px_rgba(232,23,79,0.6)]"
+              : "border-white/10 text-zinc-400 hover:border-[rgba(232,23,79,0.35)] hover:text-white",
           )}
         >
           {p}
@@ -68,7 +68,7 @@ export function Pagination({
           "flex h-8 items-center rounded-full border border-white/10 px-3 text-xs transition",
           page === totalPages
             ? "pointer-events-none opacity-40"
-            : "text-zinc-400 hover:border-[rgba(237,16,31,0.35)] hover:text-white",
+            : "text-zinc-400 hover:border-[rgba(232,23,79,0.35)] hover:text-white",
         )}
       >
         Next →

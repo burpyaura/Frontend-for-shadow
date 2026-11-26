@@ -52,7 +52,7 @@ export default async function TrendingPage({
               <span
                 className="absolute -left-1.5 -top-1.5 z-10 flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-black"
                 style={{
-                  background: index < 3 ? "#D6121F" : "rgba(16,16,20,0.9)",
+                  background: index < 3 ? "#E8174F" : "rgba(16,16,20,0.9)",
                   color: index < 3 ? "#fff" : "var(--gold)",
                   border: index < 3 ? "none" : "1px solid rgba(255,197,49,0.4)",
                   boxShadow: "0 4px 10px rgba(0,0,0,0.55)",
