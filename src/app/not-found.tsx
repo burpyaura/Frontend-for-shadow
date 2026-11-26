@@ -4,8 +4,8 @@ export default function NotFound() {
   return (
     <div className="flex flex-col items-center gap-3 px-6 py-24 text-center">
       <p className="brand-text text-6xl font-black italic">404</p>
-      <h1 className="text-lg font-bold text-white">Lost in the dark</h1>
-      <p className="max-w-xs text-[13px] leading-relaxed text-zinc-400">
+      <h1 className="error-title text-lg font-bold text-white">Lost in the dark</h1>
+      <p className="error-copy max-w-xs text-[13px] leading-relaxed text-zinc-400">
         This title doesn’t exist — or it never did. Head back and pick something
         from the trending shelf.
       </p>

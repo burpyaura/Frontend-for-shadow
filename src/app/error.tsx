@@ -13,8 +13,8 @@ export default function GlobalError({
       <div className="brand-gradient flex size-12 items-center justify-center rounded-2xl text-xl font-black text-white shadow-[0_10px_26px_-8px_rgba(232,23,79,0.7)]">
         !
       </div>
-      <h1 className="text-lg font-bold text-white">Something went wrong</h1>
-      <p className="max-w-xs text-[13px] leading-relaxed text-zinc-400">
+      <h1 className="error-title text-lg font-bold text-white">Something went wrong</h1>
+      <p className="error-copy max-w-xs text-[13px] leading-relaxed text-zinc-400">
         We couldn’t reach the movie database just now. Give it another shot in a
         moment.
       </p>

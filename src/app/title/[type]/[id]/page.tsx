@@ -82,11 +82,7 @@ export default async function TitlePage({ params }: PageProps) {
           />
         ) : null}
         <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(to top, rgba(7,7,10,0.95) 0%, rgba(7,7,10,0.35) 55%, rgba(7,7,10,0.25) 100%)",
-          }}
+          className="detail-backdrop absolute inset-0"
         />
         <span className="hero-badge">
           {type === "movie" ? "Featured Film" : "Featured Series"}
@@ -94,7 +90,7 @@ export default async function TitlePage({ params }: PageProps) {
       </div>
 
       <div className="relative -mt-12 flex gap-3 px-1">
-        <div className="relative h-[132px] w-[92px] shrink-0 overflow-hidden rounded-xl border border-white/20 shadow-xl">
+        <div className="detail-poster relative h-[132px] w-[92px] shrink-0 overflow-hidden rounded-xl border border-white/20 shadow-xl">
           {poster ? (
             <Image
               src={poster}
@@ -181,9 +177,9 @@ export default async function TitlePage({ params }: PageProps) {
             {cast.map((member) => (
               <div
                 key={member.id}
-                className="w-[92px] shrink-0 overflow-hidden rounded-xl border border-white/10 bg-[#111116]"
+                className="detail-card w-[92px] shrink-0 overflow-hidden rounded-xl border border-white/10 bg-[#111116]"
               >
-                <div className="relative aspect-[2/3] bg-[#18181F]">
+                <div className="detail-card relative aspect-[2/3] bg-[#18181F]">
                   {member.profile_path ? (
                     <Image
                       src={profileUrl(member.profile_path, "w300")!}
@@ -195,7 +191,7 @@ export default async function TitlePage({ params }: PageProps) {
                   ) : null}
                 </div>
                 <div className="p-2">
-                  <p className="truncate text-[11px] font-semibold text-white">{member.name}</p>
+                  <p className="detail-copy truncate text-[11px] font-semibold text-white">{member.name}</p>
                   <p className="mt-0.5 line-clamp-2 text-[10px] leading-tight text-zinc-500">
                     {member.character || "—"}
                   </p>
@@ -217,9 +213,9 @@ export default async function TitlePage({ params }: PageProps) {
               .map((season) => (
                 <div
                   key={season.id}
-                  className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#111116] p-2.5"
+                  className="detail-card flex items-center gap-3 rounded-xl border border-white/10 bg-[#111116] p-2.5"
                 >
-                  <div className="relative h-16 w-11 shrink-0 overflow-hidden rounded-md bg-[#18181F]">
+                  <div className="detail-card relative h-16 w-11 shrink-0 overflow-hidden rounded-md bg-[#18181F]">
                     {season.poster_path ? (
                       <Image
                         src={posterUrl(season.poster_path, "w300")!}
@@ -231,7 +227,7 @@ export default async function TitlePage({ params }: PageProps) {
                     ) : null}
                   </div>
                   <div className="min-w-0">
-                    <p className="truncate text-[13px] font-semibold text-white">{season.name}</p>
+                    <p className="detail-copy truncate text-[13px] font-semibold text-white">{season.name}</p>
                     <p className="mt-0.5 text-[11px] text-zinc-500">
                       {season.episode_count} episodes
                       {season.air_date ? ` · ${season.air_date.slice(0, 4)}` : ""}

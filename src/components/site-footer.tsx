@@ -9,11 +9,11 @@ export function SiteFooter() {
           <span className="brand-gradient flex size-6 items-center justify-center rounded-md">
             <Clapperboard className="size-3.5 text-white" strokeWidth={2.5} />
           </span>
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-300">
+          <p className="footer-brand text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-300">
             Shadow<span className="text-[#FF3768]">Play</span>
           </p>
         </div>
-        <p className="text-[10.5px] leading-relaxed text-zinc-600">
+        <p className="footer-copy text-[10.5px] leading-relaxed text-zinc-600">
           Data &amp; images by{" "}
           <a
             href="https://www.themoviedb.org"

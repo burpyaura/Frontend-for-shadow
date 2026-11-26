@@ -50,7 +50,7 @@ export default async function TrendingPage({
           {results.map((item, index) => (
             <div key={item.id} className="relative">
               <span
-                className="absolute -left-1.5 -top-1.5 z-10 flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-black"
+                className={`trending-rank${index < 3 ? " is-top" : ""} absolute -left-1.5 -top-1.5 z-10 flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-black`}
                 style={{
                   background: index < 3 ? "#E8174F" : "rgba(16,16,20,0.9)",
                   color: index < 3 ? "#fff" : "var(--gold)",

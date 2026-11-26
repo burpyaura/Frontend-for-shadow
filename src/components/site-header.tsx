@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Loader2, Search, X } from "lucide-react";
+import { ThemeToggle } from "@/components/theme-toggle";
 import type { MediaItem } from "@/lib/tmdb-shared";
 import { cn } from "@/lib/utils";
 
@@ -115,15 +116,18 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <button
-          type="button"
-          className={cn("search-btn", searchOpen && "is-open")}
-          aria-label={searchOpen ? "Close search" : "Open search"}
-          aria-expanded={searchOpen}
-          onClick={() => (searchOpen ? closeSearch() : setSearchOpen(true))}
-        >
-          {searchOpen ? <X aria-hidden /> : <Search aria-hidden />}
-        </button>
+        <div className="header-actions">
+          <ThemeToggle />
+          <button
+            type="button"
+            className={cn("search-btn", searchOpen && "is-open")}
+            aria-label={searchOpen ? "Close search" : "Open search"}
+            aria-expanded={searchOpen}
+            onClick={() => (searchOpen ? closeSearch() : setSearchOpen(true))}
+          >
+            {searchOpen ? <X aria-hidden /> : <Search aria-hidden />}
+          </button>
+        </div>
       </div>
 
       {searchOpen ? (

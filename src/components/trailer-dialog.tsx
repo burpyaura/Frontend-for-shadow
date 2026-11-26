@@ -26,13 +26,13 @@ export function TrailerButton({ videos }: { videos?: { results: Video[] } }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex h-11 items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 text-sm font-semibold text-white backdrop-blur transition hover:border-white/30 hover:bg-white/10"
+        className="trailer-trigger flex h-11 items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 text-sm font-semibold text-white backdrop-blur transition hover:border-white/30 hover:bg-white/10"
       >
         <Play className="size-4 fill-current" />
         Play trailer
       </button>
       <DialogContent
-        className="max-w-3xl overflow-hidden rounded-2xl border-white/10 bg-black/95 p-0"
+        className="trailer-dialog max-w-3xl overflow-hidden rounded-2xl border-white/10 bg-black/95 p-0"
         showCloseButton
       >
         <DialogTitle className="sr-only">Trailer</DialogTitle>

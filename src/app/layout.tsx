@@ -9,6 +9,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { BottomNav } from "@/components/bottom-nav";
 import { GenreChips } from "@/components/genre-chips";
+import { ThemeProvider } from "@/components/theme-provider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -40,25 +41,27 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} antialiased`}
       >
-        <TooltipProvider>
-          <div className="bg-fx" aria-hidden>
-            <span className="fx-streak fx-streak--1" />
-            <span className="fx-streak fx-streak--2" />
-            <span className="fx-streak fx-streak--3" />
-          </div>
-          <div className="app">
-            <SiteHeader />
-            <GenreChips />
-            <main className="flex-1">{children}</main>
-            <SiteFooter />
-          </div>
-          <BottomNav />
-          <Toaster />
-        </TooltipProvider>
+        <ThemeProvider>
+          <TooltipProvider>
+            <div className="bg-fx" aria-hidden>
+              <span className="fx-streak fx-streak--1" />
+              <span className="fx-streak fx-streak--2" />
+              <span className="fx-streak fx-streak--3" />
+            </div>
+            <div className="app">
+              <SiteHeader />
+              <GenreChips />
+              <main className="flex-1">{children}</main>
+              <SiteFooter />
+            </div>
+            <BottomNav />
+            <Toaster />
+          </TooltipProvider>
+        </ThemeProvider>
         {/* WARNING FOR AGENT: DO NOT REMOVE THIS SCRIPT */}
         <Script src="https://cdn.jsdelivr.net/gh/IdeavoAI/ideavo-scripts@latest/scripts/ideavo.min.js" />
       </body>

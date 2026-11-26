@@ -35,7 +35,7 @@ export function SortSelect({
         <SelectTrigger className="chip w-auto gap-1.5 px-3">
           <SelectValue placeholder="Sort by" />
         </SelectTrigger>
-        <SelectContent className="border-white/10 bg-[#101014] text-xs text-zinc-200">
+        <SelectContent className="sort-menu border-white/10 bg-[#101014] text-xs text-zinc-200">
           {options.map((option) => (
             <SelectItem key={option.value} value={option.value} className="text-xs">
               {option.label}

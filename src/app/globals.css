@@ -78,6 +78,35 @@
   --sidebar-ring: oklch(0.708 0 0);
 }
 
+.light {
+  --background: #FFF6ED;
+  --foreground: #321A19;
+  --card: #FFFFFF;
+  --card-foreground: #321A19;
+  --popover: #FFF9F3;
+  --popover-foreground: #321A19;
+  --primary: #E8174F;
+  --primary-foreground: #FFFFFF;
+  --secondary: #FFF4E9;
+  --secondary-foreground: #321A19;
+  --muted: #FFF4E9;
+  --muted-foreground: #78645E;
+  --accent: #FCE8EE;
+  --accent-foreground: #321A19;
+  --destructive: #C91443;
+  --border: #F0E3D5;
+  --input: #F0E3D5;
+  --ring: #E8174F;
+  --sidebar: #FFF9F3;
+  --sidebar-foreground: #321A19;
+  --sidebar-primary: #E8174F;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #FCE8EE;
+  --sidebar-accent-foreground: #321A19;
+  --sidebar-border: #F0E3D5;
+  --sidebar-ring: #E8174F;
+}
+
 .dark {
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
@@ -135,8 +164,8 @@ html {
 }
 
 body {
-  background-color: #07070a;
-  color: #f4f4f5;
+  background-color: var(--background, #07070a);
+  color: var(--foreground, #f4f4f5);
 }
 
 ::selection {
