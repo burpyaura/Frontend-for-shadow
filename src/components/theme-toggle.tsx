@@ -7,7 +7,8 @@ export function ThemeToggle() {
   const { setTheme, theme } = useTheme();
 
   function toggleTheme() {
-    setTheme(theme === "light" ? "dark" : "light");
+    const currentTheme = document.documentElement.dataset.theme ?? theme;
+    setTheme(currentTheme === "light" ? "dark" : "light");
   }
 
   const isLight = theme === "light";
