@@ -7,8 +7,15 @@ export function ThemeToggle() {
   const { setTheme, theme } = useTheme();
 
   function toggleTheme() {
-    const currentTheme = document.documentElement.dataset.theme ?? theme;
-    setTheme(currentTheme === "light" ? "dark" : "light");
+    const root = document.documentElement;
+    const currentTheme = root.dataset.theme ?? theme;
+    const nextTheme = currentTheme === "light" ? "dark" : "light";
+
+    root.classList.remove("light", "dark");
+    root.classList.add(nextTheme);
+    root.dataset.theme = nextTheme;
+    localStorage.setItem("shadow-play-theme-v2", nextTheme);
+    setTheme(nextTheme);
   }
 
   const isLight = theme === "light";
