@@ -2,10 +2,10 @@ import { PosterGridSkeleton } from "@/components/skeletons";
 
 export default function SearchLoading() {
   return (
-    <div className="mx-auto max-w-7xl px-4 pb-16 pt-10 sm:px-6 lg:px-8">
-      <div className="h-6 w-20 rounded bg-white/5" />
-      <div className="mt-3 h-9 w-72 rounded bg-white/5" />
-      <div className="mt-10">
+    <div className="page-pad pb-12">
+      <div className="h-3 w-16 animate-pulse rounded bg-white/5" />
+      <div className="page-title mt-2 h-7 w-56 animate-pulse rounded bg-white/5" />
+      <div className="mt-6">
         <PosterGridSkeleton count={12} />
       </div>
     </div>

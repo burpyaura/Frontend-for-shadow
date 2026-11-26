@@ -29,15 +29,15 @@ export function SortSelect({
   }
 
   return (
-    <div className="flex items-center gap-2">
-      <ArrowUpDown className="size-4 text-zinc-500" />
+    <div className="flex shrink-0 items-center gap-1.5 pl-1">
+      <ArrowUpDown className="size-3.5 text-zinc-500" />
       <Select value={value} onValueChange={onChange}>
-        <SelectTrigger className="w-48 rounded-full border-white/10 bg-white/5 text-sm text-zinc-200">
+        <SelectTrigger className="chip w-auto gap-1.5 px-3">
           <SelectValue placeholder="Sort by" />
         </SelectTrigger>
-        <SelectContent className="border-white/10 bg-[#101014] text-zinc-200">
+        <SelectContent className="border-white/10 bg-[#101014] text-xs text-zinc-200">
           {options.map((option) => (
-            <SelectItem key={option.value} value={option.value}>
+            <SelectItem key={option.value} value={option.value} className="text-xs">
               {option.label}
             </SelectItem>
           ))}

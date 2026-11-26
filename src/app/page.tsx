@@ -1,109 +1,81 @@
+import type { Metadata } from "next";
 import {
   cleanResults,
-  getAnime,
-  getAnimeMovies,
-  getNowPlaying,
   getPopularMovies,
-  getPopularTV,
   getTopRatedMovies,
   getTrending,
   getUpcoming,
   type MediaItem,
-  type MediaType,
 } from "@/lib/tmdb";
-import { HeroCarousel } from "@/components/hero-carousel";
+import { FeedPills, type FeedKey } from "@/components/feed-pills";
+import { Hero } from "@/components/hero";
+import { CategoryCards } from "@/components/category-cards";
 import { MediaRow } from "@/components/media-row";
-import { GenreCloud } from "@/components/genre-cloud";
 
-function top(items: MediaItem[], n = 14) {
-  return cleanResults(items).slice(0, n);
+export const metadata: Metadata = {
+  title: "Shadow Play — Movies, Series & Anime",
+  description:
+    "Trending movies, series and anime — live from The Movie Database.",
+};
+
+const FEED_TITLES: Record<FeedKey, { title: string; seeAll: string }> = {
+  trending: { title: "Trending", seeAll: "/trending" },
+  top: { title: "Top Rated", seeAll: "/movies?sort=vote_average.desc" },
+  recent: { title: "Recently Added", seeAll: "/movies" },
+  watched: { title: "Most Watched", seeAll: "/movies?sort=revenue.desc" },
+};
+
+async function getFeed(feed: FeedKey): Promise<MediaItem[]> {
+  if (feed === "top") return (await getTopRatedMovies()).results;
+  if (feed === "recent") return (await getUpcoming()).results;
+  if (feed === "watched") return (await getPopularMovies()).results;
+  return (await getTrending("week")).results;
 }
 
-function withType(items: MediaItem[], type: MediaType) {
-  return items.map((item) => ({ ...item, media_type: type as MediaType }));
-}
+export default async function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+  const params = await searchParams;
+  const feed: FeedKey =
+    params.feed === "top" || params.feed === "recent" || params.feed === "watched"
+      ? params.feed
+      : "trending";
 
-export default async function HomePage() {
-  const [
-    trendingWeek,
-    trendingDay,
-    popularMovies,
-    nowPlaying,
-    popularTV,
-    animeSeries,
-    animeFilms,
-    topRated,
-    upcoming,
-  ] = await Promise.all([
+  const [trendingWeek, feedItems] = await Promise.all([
     getTrending("week"),
-    getTrending("day"),
-    getPopularMovies(),
-    getNowPlaying(),
-    getPopularTV(),
-    getAnime(),
-    getAnimeMovies(),
-    getTopRatedMovies(),
-    getUpcoming(),
+    getFeed(feed),
   ]);
 
   const heroItems = cleanResults(trendingWeek.results)
     .filter((item) => item.backdrop_path)
-    .slice(0, 6);
+    .slice(0, 5);
+
+  const { title, seeAll } = FEED_TITLES[feed];
 
   return (
     <div>
-      <HeroCarousel items={heroItems} />
+      <FeedPills active={feed} />
 
-      <div className="relative z-10 -mt-6 flex flex-col gap-12 pb-16">
-        <GenreCloud />
+      <Hero items={heroItems} />
 
-        <MediaRow
-          title="Trending today"
-          href="/trending"
-          items={withType(top(trendingDay.results), "movie")}
-        />
-        <MediaRow
-          title="Popular movies"
-          href="/movies"
-          type="movie"
-          items={top(popularMovies.results)}
-        />
-        <MediaRow
-          title="In cinemas now"
-          href="/movies?sort=popularity.desc"
-          type="movie"
-          items={top(nowPlaying.results)}
-        />
-        <MediaRow
-          title="Binge-worthy series"
-          href="/tv"
-          type="tv"
-          items={top(popularTV.results)}
-        />
-        <MediaRow
-          title="Anime spotlight"
-          href="/anime"
-          type="tv"
-          items={top(animeSeries.results)}
-        />
-        <MediaRow
-          title="Top rated of all time"
-          href="/movies?sort=vote_average.desc"
-          type="movie"
-          items={top(topRated.results)}
-        />
-        <MediaRow
-          title="Anime films"
-          href="/anime"
-          type="movie"
-          items={top(animeFilms.results)}
-        />
-        <MediaRow
-          title="Coming soon"
-          type="movie"
-          items={top(upcoming.results)}
-        />
-      </div>
+      <section className="section categories-section">
+        <div className="section-head">
+          <h2 className="section-title">Categories</h2>
+          <a href="/movies" className="see-all">
+            See All
+            <span aria-hidden>›</span>
+          </a>
+        </div>
+        <CategoryCards />
+      </section>
+
+      <MediaRow title={title} href={seeAll} items={feedItems} />
+
+      <p className="no-results" hidden>
+        No matches found.
+      </p>
     </div>
   );
 }

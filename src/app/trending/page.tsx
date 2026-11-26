@@ -19,20 +19,16 @@ export default async function TrendingPage({
   const results = cleanResults(data.results);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 pb-16 pt-10 sm:px-6 lg:px-8">
-      <header className="max-w-2xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-amber-400">
-          The pulse right now
-        </p>
-        <h1 className="mt-2 text-3xl font-black tracking-tight text-white sm:text-4xl">
-          Trending {window === "day" ? "today" : "this week"}
-        </h1>
-        <p className="mt-2 text-sm leading-relaxed text-zinc-400 sm:text-base">
+    <div className="page-pad pb-12">
+      <header>
+        <p className="page-eyebrow">The pulse right now</p>
+        <h1 className="page-title">Trending {window === "day" ? "today" : "this week"}</h1>
+        <p className="page-desc">
           The titles everyone is watching across movies and series, refreshed daily.
         </p>
       </header>
 
-      <div className="mt-6 inline-flex rounded-full border border-white/10 bg-white/5 p-1">
+      <div className="chip-row">
         {(
           [
             { value: "day", label: "Today" },
@@ -42,11 +38,7 @@ export default async function TrendingPage({
           <a
             key={option.value}
             href={`/trending?window=${option.value}`}
-            className={
-              option.value === window
-                ? "brand-gradient rounded-full px-4 py-1.5 text-xs font-bold text-black"
-                : "rounded-full px-4 py-1.5 text-xs font-medium text-zinc-400 transition hover:text-white"
-            }
+            className={`chip${option.value === window ? " is-active" : ""}`}
           >
             {option.label}
           </a>
@@ -54,21 +46,26 @@ export default async function TrendingPage({
       </div>
 
       {results.length ? (
-        <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+        <div className="grid-posters mt-6">
           {results.map((item, index) => (
             <div key={item.id} className="relative">
-              <span className="absolute -left-1 -top-1 z-10 flex h-7 w-7 items-center justify-center rounded-full border border-amber-400/50 bg-black text-xs font-black text-amber-300">
+              <span
+                className="absolute -left-1.5 -top-1.5 z-10 flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-black"
+                style={{
+                  background: index < 3 ? "#D6121F" : "rgba(16,16,20,0.9)",
+                  color: index < 3 ? "#fff" : "var(--gold)",
+                  border: index < 3 ? "none" : "1px solid rgba(255,197,49,0.4)",
+                  boxShadow: "0 4px 10px rgba(0,0,0,0.55)",
+                }}
+              >
                 {index + 1}
               </span>
-              <MediaCard
-                item={item}
-                sizes="(min-width: 1280px) 15vw, (min-width: 1024px) 18vw, (min-width: 640px) 30vw, 44vw"
-              />
+              <MediaCard item={item} sizes="(max-width: 430px) 24vw, 100px" />
             </div>
           ))}
         </div>
       ) : (
-        <p className="mt-8 rounded-2xl border border-white/10 bg-white/5 px-6 py-16 text-center text-sm text-zinc-400">
+        <p className="no-results mt-6">
           Trending data is unavailable right now — check back soon.
         </p>
       )}

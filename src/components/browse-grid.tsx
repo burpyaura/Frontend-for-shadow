@@ -1,6 +1,6 @@
 import { MediaCard } from "@/components/media-card";
-import type { MediaItem, MediaType } from "@/lib/tmdb";
-import { cleanResults } from "@/lib/tmdb";
+import type { MediaItem, MediaType } from "@/lib/tmdb-shared";
+import { cleanResults } from "@/lib/tmdb-shared";
 
 export function BrowseGrid({
   items,
@@ -13,16 +13,16 @@ export function BrowseGrid({
 
   if (!results.length) {
     return (
-      <p className="rounded-2xl border border-white/10 bg-white/5 px-6 py-16 text-center text-sm text-zinc-400">
+      <p className="no-results" style={{ marginTop: 20, textAlign: "left" }}>
         Nothing found here yet. Try another filter or check back later.
       </p>
     );
   }
 
   return (
-    <div className="grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+    <div className="grid-posters">
       {results.map((item) => (
-        <MediaCard key={`${type}-${item.id}`} item={item} type={type} sizes="(min-width: 1280px) 15vw, (min-width: 1024px) 18vw, (min-width: 640px) 30vw, 44vw" />
+        <MediaCard key={`${type}-${item.id}`} item={item} type={type} sizes="(max-width: 430px) 24vw, 100px" />
       ))}
     </div>
   );

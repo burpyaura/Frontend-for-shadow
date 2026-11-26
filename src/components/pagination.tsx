@@ -25,21 +25,21 @@ export function Pagination({
   const pages = pageWindow(page, totalPages);
 
   return (
-    <nav className="mt-10 flex items-center justify-center gap-2" aria-label="Pagination">
+    <nav className="mt-8 flex items-center justify-center gap-1.5" aria-label="Pagination">
       <Link
         href={hrefFor(Math.max(1, page - 1))}
         aria-disabled={page === 1}
         className={cn(
-          "flex h-9 items-center rounded-full border border-white/10 px-4 text-sm transition",
+          "flex h-8 items-center rounded-full border border-white/10 px-3 text-xs transition",
           page === 1
             ? "pointer-events-none opacity-40"
-            : "text-zinc-300 hover:border-amber-400/40 hover:text-amber-300",
+            : "text-zinc-400 hover:border-[rgba(237,16,31,0.35)] hover:text-white",
         )}
       >
         ← Prev
       </Link>
 
-      {pages[0] > 1 ? <span className="px-1 text-sm text-zinc-600">…</span> : null}
+      {pages[0] > 1 ? <span className="px-1 text-xs text-zinc-600">…</span> : null}
 
       {pages.map((p) => (
         <Link
@@ -47,10 +47,10 @@ export function Pagination({
           href={hrefFor(p)}
           aria-current={p === page ? "page" : undefined}
           className={cn(
-            "flex size-9 items-center justify-center rounded-full border text-sm transition",
+            "flex size-8 items-center justify-center rounded-full border text-xs transition",
             p === page
-              ? "brand-gradient border-transparent font-bold text-black"
-              : "border-white/10 text-zinc-300 hover:border-amber-400/40 hover:text-amber-300",
+              ? "brand-gradient border-transparent font-bold text-white shadow-[0_8px_18px_-6px_rgba(237,16,31,0.6)]"
+              : "border-white/10 text-zinc-400 hover:border-[rgba(237,16,31,0.35)] hover:text-white",
           )}
         >
           {p}
@@ -58,17 +58,17 @@ export function Pagination({
       ))}
 
       {pages[pages.length - 1] < totalPages ? (
-        <span className="px-1 text-sm text-zinc-600">…</span>
+        <span className="px-1 text-xs text-zinc-600">…</span>
       ) : null}
 
       <Link
         href={hrefFor(Math.min(totalPages, page + 1))}
         aria-disabled={page === totalPages}
         className={cn(
-          "flex h-9 items-center rounded-full border border-white/10 px-4 text-sm transition",
+          "flex h-8 items-center rounded-full border border-white/10 px-3 text-xs transition",
           page === totalPages
             ? "pointer-events-none opacity-40"
-            : "text-zinc-300 hover:border-amber-400/40 hover:text-amber-300",
+            : "text-zinc-400 hover:border-[rgba(237,16,31,0.35)] hover:text-white",
         )}
       >
         Next →

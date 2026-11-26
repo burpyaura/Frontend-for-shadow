@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Inter } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+import "./shadow.css";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { BottomNav } from "@/components/bottom-nav";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,13 +19,18 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
   title: {
     default: "Shadow Play — Movies, Series & Anime",
     template: "%s · Shadow Play",
   },
   description:
-    "Discover trending movies, binge-worthy series and the best anime, powered by live The Movie Database data.",
+    "Trending movies, binge-worthy series and the best anime — powered by live The Movie Database data.",
 };
 
 export default function RootLayout({
@@ -34,21 +41,20 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} min-h-screen bg-[#07070a] font-sans text-zinc-100 antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} antialiased`}
       >
         <TooltipProvider>
-          <div className="relative flex min-h-screen flex-col">
-            <div
-              aria-hidden
-              className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
-            >
-              <div className="absolute -top-48 left-1/2 h-[36rem] w-[70rem] -translate-x-1/2 rounded-full bg-amber-500/10 blur-[120px]" />
-              <div className="absolute bottom-0 right-0 h-[28rem] w-[28rem] translate-x-1/3 translate-y-1/3 rounded-full bg-rose-600/10 blur-[120px]" />
-            </div>
+          <div className="bg-fx" aria-hidden>
+            <span className="fx-streak fx-streak--1" />
+            <span className="fx-streak fx-streak--2" />
+            <span className="fx-streak fx-streak--3" />
+          </div>
+          <div className="app">
             <SiteHeader />
             <main className="flex-1">{children}</main>
             <SiteFooter />
           </div>
+          <BottomNav />
           <Toaster />
         </TooltipProvider>
         {/* WARNING FOR AGENT: DO NOT REMOVE THIS SCRIPT */}

@@ -3,44 +3,23 @@ import { Clapperboard } from "lucide-react";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-20 border-t border-white/5">
-      <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-10 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
-        <div className="flex items-center gap-2.5">
-          <span className="brand-gradient flex size-8 items-center justify-center rounded-lg">
-            <Clapperboard className="size-4 text-black" strokeWidth={2.5} />
+    <footer className="mt-14 border-t border-white/5 px-1 pb-2 pt-6">
+      <div className="flex flex-col gap-3">
+        <div className="flex items-center gap-2">
+          <span className="brand-gradient flex size-6 items-center justify-center rounded-md">
+            <Clapperboard className="size-3.5 text-white" strokeWidth={2.5} />
           </span>
-          <div>
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-white">
-              Shadow<span className="brand-text">Play</span>
-            </p>
-            <p className="text-xs text-zinc-500">
-              Trending movies, series &amp; anime — live from TMDB.
-            </p>
-          </div>
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-300">
+            Shadow<span className="text-[#FF2638]">Play</span>
+          </p>
         </div>
-
-        <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-zinc-400">
-          <Link href="/movies" className="transition hover:text-white">
-            Movies
-          </Link>
-          <Link href="/tv" className="transition hover:text-white">
-            Series
-          </Link>
-          <Link href="/anime" className="transition hover:text-white">
-            Anime
-          </Link>
-          <Link href="/search" className="transition hover:text-white">
-            Search
-          </Link>
-        </nav>
-
-        <p className="text-xs text-zinc-600">
+        <p className="text-[10.5px] leading-relaxed text-zinc-600">
           Data &amp; images by{" "}
           <a
             href="https://www.themoviedb.org"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-zinc-400 underline underline-offset-2 transition hover:text-white"
+            className="text-zinc-500 underline underline-offset-2 transition hover:text-zinc-300"
           >
             The Movie Database
           </a>
