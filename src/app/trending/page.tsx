@@ -60,7 +60,7 @@ export default async function TrendingPage({
               >
                 {index + 1}
               </span>
-              <MediaCard item={item} sizes="(max-width: 430px) 24vw, 100px" />
+              <MediaCard item={item} sizes="(max-width: 430px) 46vw, 200px" />
             </div>
           ))}
         </div>

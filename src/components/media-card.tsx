@@ -4,11 +4,41 @@ import { Star } from "lucide-react";
 import type { MediaItem, MediaType } from "@/lib/tmdb-shared";
 import { displayTitle, itemType, posterUrl, releaseYear } from "@/lib/tmdb-shared";
 
+const GENRE_NAMES: Record<number, string> = {
+  28: "Action",
+  12: "Adventure",
+  16: "Animation",
+  35: "Comedy",
+  80: "Crime",
+  99: "Documentary",
+  18: "Drama",
+  10751: "Family",
+  14: "Fantasy",
+  36: "History",
+  27: "Horror",
+  10402: "Music",
+  9648: "Mystery",
+  10749: "Romance",
+  878: "Sci-Fi",
+  10770: "TV Movie",
+  53: "Thriller",
+  10752: "War",
+  37: "Western",
+  10759: "Action",
+  10765: "Sci-Fi",
+  10768: "War",
+};
+
+function firstGenre(item: MediaItem) {
+  const id = item.genre_ids?.[0];
+  return id ? GENRE_NAMES[id] ?? null : null;
+}
+
 export function MediaCard({
   item,
   type,
   className,
-  sizes = "(max-width: 430px) 33vw, 100px",
+  sizes = "(max-width: 430px) 45vw, 196px",
 }: {
   item: MediaItem;
   type?: MediaType;
@@ -19,6 +49,7 @@ export function MediaCard({
   const poster = posterUrl(item.poster_path, "w500");
   const year = releaseYear(item);
   const rating = item.vote_average > 0 ? item.vote_average.toFixed(1) : null;
+  const genre = firstGenre(item);
 
   return (
     <Link href={`/title/${mediaType}/${item.id}`} className={`movie-card${className ? ` ${className}` : ""}`}>
@@ -34,17 +65,24 @@ export function MediaCard({
         ) : (
           <span className="poster-fallback">{displayTitle(item)}</span>
         )}
+        <div className="poster-badges">
+          <span className="card-badge">{genre ?? (mediaType === "movie" ? "Movie" : "Series")}</span>
+          {rating ? (
+            <span className="card-rating">
+              <Star className="card-rating-star fill-current" aria-hidden />
+              {rating}
+            </span>
+          ) : null}
+        </div>
       </div>
-      <p className="movie-meta">
-        <Star className="star fill-current" aria-hidden />
-        <b>{rating ?? "—"}</b>
-        {year ? (
-          <>
-            <span className="meta-sep" aria-hidden />
-            <span className="year">{year}</span>
-          </>
-        ) : null}
-      </p>
+      <div className="card-info">
+        <p className="card-title">{displayTitle(item)}</p>
+        <p className="card-meta">
+          {year ? <span>{year}</span> : null}
+          {year ? <span className="meta-sep" aria-hidden /> : null}
+          <span>{mediaType === "movie" ? "Movie" : "Series"}</span>
+        </p>
+      </div>
     </Link>
   );
 }

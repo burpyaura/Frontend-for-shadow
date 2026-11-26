@@ -22,7 +22,7 @@ export function BrowseGrid({
   return (
     <div className="grid-posters">
       {results.map((item) => (
-        <MediaCard key={`${type}-${item.id}`} item={item} type={type} sizes="(max-width: 430px) 24vw, 100px" />
+        <MediaCard key={`${type}-${item.id}`} item={item} type={type} sizes="(max-width: 430px) 46vw, 200px" />
       ))}
     </div>
   );

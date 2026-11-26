@@ -8,6 +8,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { BottomNav } from "@/components/bottom-nav";
+import { GenreChips } from "@/components/genre-chips";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -51,6 +52,7 @@ export default function RootLayout({
           </div>
           <div className="app">
             <SiteHeader />
+            <GenreChips />
             <main className="flex-1">{children}</main>
             <SiteFooter />
           </div>
