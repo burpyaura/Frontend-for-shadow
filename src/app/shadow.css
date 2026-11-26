@@ -861,8 +861,8 @@ body {
 }
 
 .nav-item.is-active .nav-icon.lucide-house path {
-  stroke-dasharray: 48;
-  stroke-dashoffset: 48;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
   animation: home-icon-line-draw 0.65s ease-out forwards;
 }
 
