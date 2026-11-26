@@ -125,7 +125,11 @@ body {
   height: 38px;
   width: auto;
   flex-shrink: 0;
-  filter: drop-shadow(0 4px 12px rgba(255, 42, 31, 0.35));
+  filter:
+    drop-shadow(0 0 5px rgba(255, 255, 255, 0.4))
+    drop-shadow(0 0 14px rgba(255, 255, 255, 0.22))
+    drop-shadow(0 0 28px rgba(255, 255, 255, 0.12))
+    drop-shadow(0 4px 12px rgba(255, 42, 31, 0.35));
 }
 
 .brand-name {
