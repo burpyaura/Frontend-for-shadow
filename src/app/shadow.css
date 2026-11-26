@@ -860,7 +860,9 @@ body {
   filter: drop-shadow(0 0 9px rgba(255, 55, 104, 0.45));
 }
 
-.nav-item.is-active .nav-icon.lucide-house path {
+.nav-item.is-active .nav-icon.lucide-house path,
+.nav-item.is-active .nav-icon.lucide-house polyline,
+.nav-item.is-active .nav-icon.lucide-house line {
   stroke-dasharray: 1000;
   stroke-dashoffset: 1000;
   animation: home-icon-line-draw 0.65s ease-out forwards;
@@ -871,7 +873,9 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nav-item.is-active .nav-icon.lucide-house path {
+  .nav-item.is-active .nav-icon.lucide-house path,
+  .nav-item.is-active .nav-icon.lucide-house polyline,
+  .nav-item.is-active .nav-icon.lucide-house line {
     animation: none;
     stroke-dasharray: none;
     stroke-dashoffset: 0;
