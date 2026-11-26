@@ -11,7 +11,7 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog";
-import type { MediaItem } from "@/lib/tmdb";
+import type { MediaItem } from "@/lib/tmdb-shared";
 import { cn } from "@/lib/utils";
 
 interface SearchResult extends MediaItem {

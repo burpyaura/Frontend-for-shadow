@@ -1,65 +1,109 @@
-import Image from "next/image";
+import {
+  cleanResults,
+  getAnime,
+  getAnimeMovies,
+  getNowPlaying,
+  getPopularMovies,
+  getPopularTV,
+  getTopRatedMovies,
+  getTrending,
+  getUpcoming,
+  type MediaItem,
+  type MediaType,
+} from "@/lib/tmdb";
+import { HeroCarousel } from "@/components/hero-carousel";
+import { MediaRow } from "@/components/media-row";
+import { GenreCloud } from "@/components/genre-cloud";
 
-export default function Home() {
+function top(items: MediaItem[], n = 14) {
+  return cleanResults(items).slice(0, n);
+}
+
+function withType(items: MediaItem[], type: MediaType) {
+  return items.map((item) => ({ ...item, media_type: type as MediaType }));
+}
+
+export default async function HomePage() {
+  const [
+    trendingWeek,
+    trendingDay,
+    popularMovies,
+    nowPlaying,
+    popularTV,
+    animeSeries,
+    animeFilms,
+    topRated,
+    upcoming,
+  ] = await Promise.all([
+    getTrending("week"),
+    getTrending("day"),
+    getPopularMovies(),
+    getNowPlaying(),
+    getPopularTV(),
+    getAnime(),
+    getAnimeMovies(),
+    getTopRatedMovies(),
+    getUpcoming(),
+  ]);
+
+  const heroItems = cleanResults(trendingWeek.results)
+    .filter((item) => item.backdrop_path)
+    .slice(0, 6);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div>
+      <HeroCarousel items={heroItems} />
+
+      <div className="relative z-10 -mt-6 flex flex-col gap-12 pb-16">
+        <GenreCloud />
+
+        <MediaRow
+          title="Trending today"
+          href="/trending"
+          items={withType(top(trendingDay.results), "movie")}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+        <MediaRow
+          title="Popular movies"
+          href="/movies"
+          type="movie"
+          items={top(popularMovies.results)}
+        />
+        <MediaRow
+          title="In cinemas now"
+          href="/movies?sort=popularity.desc"
+          type="movie"
+          items={top(nowPlaying.results)}
+        />
+        <MediaRow
+          title="Binge-worthy series"
+          href="/tv"
+          type="tv"
+          items={top(popularTV.results)}
+        />
+        <MediaRow
+          title="Anime spotlight"
+          href="/anime"
+          type="tv"
+          items={top(animeSeries.results)}
+        />
+        <MediaRow
+          title="Top rated of all time"
+          href="/movies?sort=vote_average.desc"
+          type="movie"
+          items={top(topRated.results)}
+        />
+        <MediaRow
+          title="Anime films"
+          href="/anime"
+          type="movie"
+          items={top(animeFilms.results)}
+        />
+        <MediaRow
+          title="Coming soon"
+          type="movie"
+          items={top(upcoming.results)}
+        />
+      </div>
     </div>
   );
 }
