@@ -120,23 +120,12 @@ body {
   text-decoration: none;
 }
 
-/* Rounded-square logo: clapperboard on warm orange-red gradient */
-.brand-mark {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
+/* Shadowplay logo mark */
+.brand-logo {
+  height: 38px;
+  width: auto;
   flex-shrink: 0;
-  border-radius: 10px;
-  color: #FFFFFF;
-  background: linear-gradient(135deg, var(--orange) 0%, var(--red) 55%, var(--red-2) 100%);
-  box-shadow: 0 4px 14px -4px rgba(237, 16, 31, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-}
-
-.brand-mark svg {
-  width: 19px;
-  height: 19px;
+  filter: drop-shadow(0 4px 12px rgba(255, 42, 31, 0.35));
 }
 
 .brand-name {
