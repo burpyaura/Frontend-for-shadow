@@ -78,7 +78,7 @@
   --sidebar-ring: oklch(0.708 0 0);
 }
 
-.light {
+html[data-theme="light"] {
   --background: #FFF6ED;
   --foreground: #321A19;
   --card: #FFFFFF;
