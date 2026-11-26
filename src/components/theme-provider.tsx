@@ -1,7 +1,18 @@
 "use client";
 
 import { ThemeProvider as NextThemesProvider } from "next-themes";
-import type { ComponentProps } from "react";
+import { useEffect, type ComponentProps } from "react";
+import { useTheme } from "next-themes";
+
+function SyncThemeAttribute() {
+  const { resolvedTheme } = useTheme();
+
+  useEffect(() => {
+    if (resolvedTheme) document.documentElement.dataset.theme = resolvedTheme;
+  }, [resolvedTheme]);
+
+  return null;
+}
 
 export function ThemeProvider({ children, ...props }: ComponentProps<typeof NextThemesProvider>) {
   return (
@@ -12,6 +23,7 @@ export function ThemeProvider({ children, ...props }: ComponentProps<typeof Next
       disableTransitionOnChange
       {...props}
     >
+      <SyncThemeAttribute />
       {children}
     </NextThemesProvider>
   );
