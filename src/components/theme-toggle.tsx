@@ -1,24 +1,25 @@
 "use client";
 
-import { useTheme } from "next-themes";
 import { Moon, Sun } from "lucide-react";
+import { useEffect, useState } from "react";
 
 export function ThemeToggle() {
-  const { setTheme, theme } = useTheme();
+  const [isLight, setIsLight] = useState(false);
+
+  useEffect(() => {
+    setIsLight(document.documentElement.dataset.theme === "light");
+  }, []);
 
   function toggleTheme() {
     const root = document.documentElement;
-    const currentTheme = root.dataset.theme ?? theme;
-    const nextTheme = currentTheme === "light" ? "dark" : "light";
+    const nextTheme = root.dataset.theme === "light" ? "dark" : "light";
 
     root.classList.remove("light", "dark");
     root.classList.add(nextTheme);
     root.dataset.theme = nextTheme;
     localStorage.setItem("shadow-play-theme-v2", nextTheme);
-    setTheme(nextTheme);
+    setIsLight(nextTheme === "light");
   }
-
-  const isLight = theme === "light";
 
   return (
     <button
