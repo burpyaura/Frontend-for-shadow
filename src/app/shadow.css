@@ -30,6 +30,12 @@
   --pad-x: 14px;
 }
 
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 /* Keep the page atmosphere inside the phone-width app shell. */
 body {
   background: var(--bg);
