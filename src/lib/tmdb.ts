@@ -147,6 +147,18 @@ export function searchMulti(query: string, page = 1) {
   });
 }
 
+export function searchMovies(query: string, page = 1) {
+  return tmdb<Paged<MediaItem>>("/search/movie", { query, page, include_adult: "false" });
+}
+
+export function searchSeries(query: string, page = 1) {
+  return tmdb<Paged<MediaItem>>("/search/tv", { query, page, include_adult: "false" });
+}
+
+export function getMediaSummary(type: MediaType, id: number) {
+  return tmdb<MediaDetails>(`/${type}/${id}`);
+}
+
 export function getMediaDetails(type: MediaType, id: number | string) {
   return tmdb<MediaDetails>(`/${type}/${id}`, {
     append_to_response: "credits,videos,similar,recommendations",

@@ -19,6 +19,7 @@ export interface MediaItem {
   first_air_date?: string;
   genre_ids?: number[];
   original_language?: string;
+  origin_country?: string[];
   popularity?: number;
   adult?: boolean;
 }
@@ -56,6 +57,7 @@ export interface MediaDetails extends MediaItem {
   tagline?: string;
   status?: string;
   runtime?: number;
+  episode_run_time?: number[];
   number_of_seasons?: number;
   number_of_episodes?: number;
   genres?: Genre[];

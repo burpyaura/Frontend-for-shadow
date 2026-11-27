@@ -1,13 +1,22 @@
-import { PosterGridSkeleton } from "@/components/skeletons";
-
 export default function SearchLoading() {
   return (
-    <div className="page-pad pb-12">
-      <div className="h-3 w-16 animate-pulse rounded bg-white/5" />
-      <div className="page-title mt-2 h-7 w-56 animate-pulse rounded bg-white/5" />
-      <div className="mt-5 h-12 w-full animate-pulse rounded-xl bg-white/5" />
-      <div className="mt-6">
-        <PosterGridSkeleton count={12} />
+    <div className="dedicated-search-page">
+      <div className="search-screen">
+        <div className="search-loading-bar animate-pulse" />
+        <div className="search-loading-trends animate-pulse" />
+        <div className="search-loading-tabs animate-pulse" />
+        <div className="search-skeleton-list">
+          {Array.from({ length: 6 }, (_, index) => (
+            <div className="search-skeleton-row" key={index}>
+              <div className="search-skeleton-poster animate-pulse" />
+              <div className="search-skeleton-copy">
+                <div className="animate-pulse" />
+                <div className="animate-pulse" />
+                <div className="animate-pulse" />
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
