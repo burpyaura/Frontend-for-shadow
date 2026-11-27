@@ -30,7 +30,7 @@ export default async function MoviesPage({
   const category = ["cartoon", "animation", "education"].includes(requestedCategory ?? "")
     ? requestedCategory
     : undefined;
-  const isCategoryPage = Boolean(language || category);
+  const isCategoryPage = Boolean(language || category || !genre);
   const page = Math.min(Math.max(Number(params.page) || 1, 1), 500);
 
   const options: DiscoverOptions = { page, genre, sort, language };
