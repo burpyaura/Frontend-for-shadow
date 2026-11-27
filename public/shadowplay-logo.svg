@@ -57,6 +57,16 @@
     <clipPath id="playClip"><use href="#play"/></clipPath>
   </defs>
 
+  <!-- ===== dimensional extrusion ===== -->
+  <g transform="translate(14 18)" fill="#28080d" stroke="#28080d" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#hook" stroke-width="8"/>
+    <use href="#block" stroke-width="8"/>
+    <use href="#shard" stroke-width="6"/>
+    <use href="#strip" stroke-width="5"/>
+    <use href="#bowl" stroke-width="8"/>
+    <use href="#play" stroke-width="8"/>
+  </g>
+
   <!-- ===== glows ===== -->
   <use href="#hook" fill="#c91e19" stroke="#c91e19" stroke-width="10" opacity="0.24" filter="url(#glow)"/>
   <use href="#block" fill="#a9141b" stroke="#a9141b" stroke-width="9" opacity="0.2" filter="url(#glow)"/>
