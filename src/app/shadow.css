@@ -30,20 +30,26 @@
   --pad-x: 14px;
 }
 
-/* Layered cinematic raspberry atmosphere — matte, subtle */
+/* Keep the page atmosphere inside the phone-width app shell. */
 body {
+  background: var(--bg);
+}
+
+.app {
   background:
     radial-gradient(ellipse 42% 30% at 0% 0%, rgba(170, 0, 45, 0.16), transparent 70%),
     radial-gradient(ellipse 44% 28% at 100% 6%, rgba(130, 0, 38, 0.13), transparent 70%),
     radial-gradient(ellipse 70% 26% at 50% 112%, rgba(110, 6, 40, 0.08), transparent 70%),
     var(--bg);
-  background-attachment: fixed;
 }
 
 /* ---------------- Decorative diagonal rose streaks ---------------- */
 .bg-fx {
   position: fixed;
-  inset: 0;
+  inset: 0 auto 0 50%;
+  width: 100%;
+  max-width: 430px;
+  transform: translateX(-50%);
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
@@ -934,6 +940,7 @@ body {
   gap: 8px;
   margin-top: 14px;
   overflow-x: auto;
+  overflow-y: hidden;
   scrollbar-width: none;
 }
 
@@ -1210,11 +1217,15 @@ html[data-theme="light"] {
 }
 
 html[data-theme="light"] body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+html[data-theme="light"] .app {
   background:
     radial-gradient(ellipse 48% 32% at 0% 0%, rgba(252, 232, 238, 0.72), transparent 72%),
     radial-gradient(ellipse 42% 28% at 100% 5%, rgba(255, 249, 243, 0.92), transparent 74%),
     var(--bg);
-  color: var(--text);
 }
 
 html[data-theme="light"] .fx-streak { opacity: 0.22; }
@@ -1248,7 +1259,12 @@ html[data-theme="light"] .genre-chip,
 html[data-theme="light"] .chip { color: var(--text-2); background: rgba(255,255,255,0.66); border-color: var(--border); }
 html[data-theme="light"] .genre-chip:hover,
 html[data-theme="light"] .chip:hover { color: var(--text); background: #fff; border-color: var(--red-border); }
-html[data-theme="light"] .chip.is-active { color: #fff; }
+html[data-theme="light"] .chip.is-active {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(180deg, var(--red-bright) 0%, var(--red-2) 100%);
+  box-shadow: 0 4px 12px -6px rgba(232, 23, 79, 0.45);
+}
 
 html[data-theme="light"] .hero { border-color: var(--border); box-shadow: 0 16px 40px -22px rgba(91, 55, 35, 0.28); }
 html[data-theme="light"] .hero-watch { color: #fff; box-shadow: 0 10px 24px -10px rgba(232, 23, 79, 0.38); }

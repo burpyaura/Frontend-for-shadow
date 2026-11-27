@@ -14,7 +14,6 @@ interface SearchResult extends MediaItem {
 }
 
 const NAV_ITEMS = [
-  { key: "home", label: "Home", href: "/" },
   { key: "movies", label: "Movies", href: "/movies" },
   { key: "series", label: "Series", href: "/tv" },
   { key: "anime", label: "Anime", href: "/anime" },
