@@ -2,24 +2,15 @@
 
 import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useTheme } from "next-themes";
 
 export function ThemeToggle() {
-  const [isLight, setIsLight] = useState(false);
+  const { resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
 
-  useEffect(() => {
-    setIsLight(document.documentElement.dataset.theme === "light");
-  }, []);
+  useEffect(() => setMounted(true), []);
 
-  function toggleTheme() {
-    const root = document.documentElement;
-    const nextTheme = root.dataset.theme === "light" ? "dark" : "light";
-
-    root.classList.remove("light", "dark");
-    root.classList.add(nextTheme);
-    root.dataset.theme = nextTheme;
-    localStorage.setItem("shadow-play-theme-v2", nextTheme);
-    setIsLight(nextTheme === "light");
-  }
+  const isLight = mounted && resolvedTheme === "light";
 
   return (
     <button
@@ -27,7 +18,7 @@ export function ThemeToggle() {
       className="search-btn theme-toggle"
       aria-label={`Switch to ${isLight ? "dark" : "light"} mode`}
       title={`Switch to ${isLight ? "dark" : "light"} mode`}
-      onClick={toggleTheme}
+      onClick={() => setTheme(isLight ? "dark" : "light")}
     >
       {isLight ? <Moon aria-hidden /> : <Sun aria-hidden />}
     </button>
