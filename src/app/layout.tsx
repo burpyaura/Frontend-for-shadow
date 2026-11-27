@@ -6,7 +6,6 @@ import "./shadow.css";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
 import { BottomNav } from "@/components/bottom-nav";
 import { GenreChips } from "@/components/genre-chips";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -56,7 +55,6 @@ export default function RootLayout({
               <SiteHeader />
               <GenreChips />
               <main className="flex-1">{children}</main>
-              <SiteFooter />
             </div>
             <BottomNav />
             <Toaster />

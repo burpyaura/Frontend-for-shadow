@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { discover, getGenres, type DiscoverOptions } from "@/lib/tmdb";
-import { BrowseView } from "@/components/browse-view";
+import { discover } from "@/lib/tmdb";
+import { InfiniteSeriesGrid } from "@/components/infinite-series-grid";
+import { SortSelect } from "@/components/browse-controls";
 
 const SORT_OPTIONS = [
   { value: "popularity.desc", label: "Most popular" },
@@ -19,27 +20,25 @@ export default async function TVPage({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const params = await searchParams;
-  const genre = typeof params.genre === "string" ? params.genre : undefined;
   const sort = typeof params.sort === "string" ? params.sort : undefined;
   const page = Math.min(Math.max(Number(params.page) || 1, 1), 500);
 
-  const options: DiscoverOptions = { page, genre, sort };
-  const [results, genreList] = await Promise.all([
-    discover("tv", options),
-    getGenres("tv"),
-  ]);
+  const results = await discover("tv", { page, sort });
 
   return (
-    <BrowseView
-      type="tv"
-      results={results}
-      genres={genreList.genres}
-      activeGenre={genre}
-      activeSort={sort ?? "popularity.desc"}
-      sortOptions={SORT_OPTIONS}
-      basePath="/tv"
-      showHeader={false}
-      showGenres={false}
-    />
+    <div className="page-pad pb-12">
+      <div className="chip-row items-center">
+        <SortSelect value={sort ?? "popularity.desc"} options={SORT_OPTIONS} />
+      </div>
+      <div className="mt-6">
+        <InfiniteSeriesGrid
+          key={sort ?? "popularity.desc"}
+          sort={sort ?? "popularity.desc"}
+          initialPage={results.page}
+          initialResults={results.results}
+          initialTotalPages={results.total_pages}
+        />
+      </div>
+    </div>
   );
 }

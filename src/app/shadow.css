@@ -805,6 +805,34 @@ body {
   text-align: center;
 }
 
+.infinite-status {
+  display: flex;
+  min-height: 28px;
+  justify-content: center;
+  margin: 24px 0 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.infinite-message {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.infinite-retry {
+  border: 0;
+  background: transparent;
+  color: var(--red-bright);
+  font: inherit;
+  cursor: pointer;
+}
+
+.infinite-retry:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ---------------- Bottom navigation ---------------- */
 .bottom-nav {
   position: fixed;
