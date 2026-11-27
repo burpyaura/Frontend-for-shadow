@@ -5,7 +5,6 @@ import { Star } from "lucide-react";
 import {
   cleanResults,
   getMediaSummary,
-  getTrending,
   searchMovies,
   searchMulti,
   searchSeries,
@@ -15,7 +14,7 @@ import {
   type Paged,
 } from "@/lib/tmdb";
 import { displayTitle, itemType, posterUrl } from "@/lib/tmdb-shared";
-import { SearchControls, type SearchCategory, type TrendingSearch } from "@/components/search-controls";
+import { SearchControls, type SearchCategory } from "@/components/search-controls";
 
 export const metadata: Metadata = {
   title: "Search",
@@ -66,17 +65,6 @@ export default async function SearchPage({
   const requestedPage = typeof params.page === "string" ? Number(params.page) : 1;
   const page = Math.min(Math.max(Math.floor(requestedPage) || 1, 1), 500);
 
-  const trendingResponse = await getTrending("day").catch(() => null);
-  const trending: TrendingSearch[] = cleanResults(trendingResponse?.results ?? [])
-    .filter((item) => item.media_type === "movie" || item.media_type === "tv")
-    .slice(0, 8)
-    .map((item, index) => ({
-      id: item.id,
-      type: itemType(item),
-      title: displayTitle(item),
-      rank: index + 1,
-    }));
-
   let response: Paged<MediaItem> | null = null;
   let failed = false;
   if (query.length >= 2) {
@@ -105,12 +93,10 @@ export default async function SearchPage({
     : category === "short-tv"
       ? enriched.filter(({ details }) => details?.episode_run_time?.some((minutes) => minutes <= 30))
       : enriched;
-  const trendingRanks = new Map(trending.map((item) => [`${item.type}-${item.id}`, item.rank]));
-
   return (
     <div className="dedicated-search-page">
       <div className="search-screen">
-        <SearchControls query={query} category={category} trending={trending} />
+        <SearchControls query={query} category={category} />
 
         <section className="search-results-section" aria-label={`${category} search results`}>
           {query.length === 1 ? (
@@ -133,14 +119,12 @@ export default async function SearchPage({
                   const year = (item.release_date || item.first_air_date || "").slice(0, 4);
                   const country = details?.production_countries?.[0]?.name ?? countryName(details?.origin_country?.[0] ?? item.origin_country?.[0]);
                   const genre = details?.genres?.[0]?.name;
-                  const rank = trendingRanks.get(`${type}-${item.id}`);
 
                   return (
                     <li key={`${type}-${item.id}`}>
                       <Link href={`/title/${type}/${item.id}/trailer`} className="search-result-item">
                         <span className="search-result-poster">
                           {poster ? <Image src={poster} alt={title} fill sizes="76px" className="object-cover" /> : <span>{title}</span>}
-                          {rank ? <span className="search-result-rank">{String(rank).padStart(2, "0")}</span> : null}
                         </span>
                         <span className="search-result-copy">
                           <span className="search-result-title">{title}</span>

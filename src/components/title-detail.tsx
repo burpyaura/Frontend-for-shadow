@@ -8,11 +8,14 @@ import {
   ChevronDown,
   ChevronRight,
   Clapperboard,
+  Clock3,
   Download,
   Film,
   Languages,
   Heart,
+  MapPin,
   Star,
+  Tags,
   Tv,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -177,10 +180,10 @@ export function TitleDetail({
           <span><span className="metadata-icon">{type === "movie" ? <Film aria-hidden /> : <Tv aria-hidden />}</span>{type === "movie" ? "Movie" : "Series"}</span>
           {details.vote_average > 0 ? <span><Star className="metadata-star" aria-hidden />{details.vote_average.toFixed(1)}</span> : null}
           {year ? <span><CalendarDays aria-hidden />{year}</span> : null}
-          {runtime ? <span>{runtime}</span> : null}
-          {country ? <span>{country}</span> : null}
-          {genre ? <span>{genre}</span> : null}
-          {type === "tv" && details.number_of_seasons ? <span>{details.number_of_seasons} season{details.number_of_seasons === 1 ? "" : "s"}</span> : null}
+          {runtime ? <span><Clock3 aria-hidden />{runtime}</span> : null}
+          {country ? <span><MapPin aria-hidden />{country}</span> : null}
+          {genre ? <span><Tags aria-hidden />{genre}</span> : null}
+          {type === "tv" && details.number_of_seasons ? <span><Tv aria-hidden />{details.number_of_seasons} season{details.number_of_seasons === 1 ? "" : "s"}</span> : null}
         </div>
 
         <div className="title-actions" aria-label="Title actions">
@@ -193,7 +196,7 @@ export function TitleDetail({
         </div>
 
         <section className="resources-section" aria-label="Language and season options">
-          <div className="resource-selects">
+          <div className={`resource-selects${type === "movie" ? " is-movie" : ""}`}>
             {languageOptions.length ? (
               <label className="resource-select-label"><span><Languages aria-hidden />Language</span>
                 <span className="resource-select-wrap"><select value={language} onChange={(event) => setLanguage(event.target.value)} aria-label="Language">

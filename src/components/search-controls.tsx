@@ -7,13 +7,6 @@ import { ArrowLeft, Mic, Search } from "lucide-react";
 
 export type SearchCategory = "movie" | "series" | "anime" | "short-tv";
 
-export type TrendingSearch = {
-  id: number;
-  type: "movie" | "tv";
-  title: string;
-  rank: number;
-};
-
 const CATEGORIES: { id: SearchCategory; label: string }[] = [
   { id: "movie", label: "Movie" },
   { id: "series", label: "Series" },
@@ -38,11 +31,9 @@ type SpeechRecognitionConstructor = new () => SpeechRecognitionLike;
 export function SearchControls({
   query,
   category,
-  trending,
 }: {
   query: string;
   category: SearchCategory;
-  trending: TrendingSearch[];
 }) {
   const [draft, setDraft] = useState(query);
   const [listening, setListening] = useState(false);
@@ -165,24 +156,6 @@ export function SearchControls({
       </div>
       {listening ? <p className="search-voice-status" role="status">Listening… Speak your title.</p> : null}
       {voiceMessage ? <p className="search-voice-message" role="status">{voiceMessage}</p> : null}
-
-      <section className="trending-searches" aria-labelledby="trending-searches-title">
-        <h2 id="trending-searches-title"><span aria-hidden>🔥</span> Everyone is searching</h2>
-        {trending.length ? (
-          <div className="trending-search-chips">
-            {trending.map((item) => (
-              <Link
-                href={`/search?q=${encodeURIComponent(item.title)}&category=${category}`}
-                className="trending-search-chip"
-                key={`${item.type}-${item.id}`}
-              >
-                <span className="trending-chip-rank">{String(item.rank).padStart(2, "0")}</span>
-                <span>{item.title}</span>
-              </Link>
-            ))}
-          </div>
-        ) : <p className="search-trending-empty">Trending searches are unavailable right now.</p>}
-      </section>
 
       <nav className="search-categories" aria-label="Search category">
         {CATEGORIES.map((item) => (
