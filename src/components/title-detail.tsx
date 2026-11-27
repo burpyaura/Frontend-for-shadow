@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   CalendarDays,
   ChevronDown,
@@ -10,10 +10,8 @@ import {
   Clapperboard,
   Download,
   Film,
-  Info,
   Languages,
   Heart,
-  MessageCircle,
   Play,
   Star,
   Tv,
@@ -21,8 +19,6 @@ import {
 import { toast } from "sonner";
 import type { MediaDetails, MediaItem, MediaType, TvEpisode } from "@/lib/tmdb-shared";
 import { displayTitle, posterUrl } from "@/lib/tmdb-shared";
-
-type CommentEntry = { id: string; text: string; rating: number; createdAt: string };
 
 function languageName(code: string) {
   try {
@@ -65,13 +61,9 @@ export function TitleDetail({
   const [episodeLoading, setEpisodeLoading] = useState(false);
   const [seasonError, setSeasonError] = useState("");
   const [episodeError, setEpisodeError] = useState("");
-  const [tab, setTab] = useState<"for-you" | "comments">("for-you");
   const [language, setLanguage] = useState(details.original_language ?? "");
   const [playingKey, setPlayingKey] = useState(showTrailerPlayer ? trailerKey : null);
   const [liked, setLiked] = useState(false);
-  const [comments, setComments] = useState<CommentEntry[]>([]);
-  const [commentText, setCommentText] = useState("");
-  const [commentRating, setCommentRating] = useState(0);
 
   const seasons = useMemo(
     () => (details.seasons ?? []).filter((season) => season.season_number > 0),
@@ -86,7 +78,6 @@ export function TitleDetail({
   const image = activeEpisode?.still_path
     ? posterUrl(activeEpisode.still_path, "w1280")
     : posterUrl(details.backdrop_path ?? details.poster_path, "w1280");
-  const commentKey = `shadowplay:comments:${type}:${details.id}`;
   const languageOptions = useMemo(() => {
     const languages = details.spoken_languages ?? [];
     if (languages.length) return languages.map((item) => ({ code: item.iso_639_1, label: item.english_name || item.name }));
@@ -98,11 +89,10 @@ export function TitleDetail({
   useEffect(() => {
     try {
       setLiked(localStorage.getItem(storageKey(type, details.id)) === "true");
-      setComments(JSON.parse(localStorage.getItem(commentKey) ?? "[]") as CommentEntry[]);
     } catch {
-      setComments([]);
+      setLiked(false);
     }
-  }, [commentKey, details.id, type]);
+  }, [details.id, type]);
 
   async function changeSeason(value: number) {
     if (value === activeSeason) return;
@@ -153,22 +143,6 @@ export function TitleDetail({
       toast.success(next ? "Added to liked titles." : "Removed from liked titles.");
     } catch {
       toast.error("Could not like this title. Check your browser storage settings.");
-    }
-  }
-
-  function addComment(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const text = commentText.trim();
-    if (!text) return;
-    const next = [{ id: crypto.randomUUID(), text, rating: commentRating, createdAt: new Date().toISOString() }, ...comments];
-    try {
-      localStorage.setItem(commentKey, JSON.stringify(next));
-      setComments(next);
-      setCommentText("");
-      setCommentRating(0);
-      toast.success("Comment saved on this device.");
-    } catch {
-      toast.error("Could not save your comment. Check your browser storage settings.");
     }
   }
 
@@ -225,11 +199,7 @@ export function TitleDetail({
           </button>
         </div>
 
-        <section className="resources-section" aria-labelledby="resources-heading">
-          <div className="section-heading-row">
-            <h2 id="resources-heading">Resources</h2>
-            <span className="resource-credit">Metadata by TMDB <Info aria-label="Language options reflect title metadata, not guaranteed playback tracks." /></span>
-          </div>
+        <section className="resources-section" aria-label="Language and season options">
           <div className="resource-selects">
             {languageOptions.length ? (
               <label className="resource-select-label"><span><Languages aria-hidden />Language</span>
@@ -265,44 +235,24 @@ export function TitleDetail({
         ) : null}
 
         <section className="title-tabs-section">
-          <div className="title-tabs" role="tablist" aria-label="More about this title">
-            <button type="button" role="tab" aria-selected={tab === "for-you"} className={tab === "for-you" ? "title-tab is-active" : "title-tab"} onClick={() => setTab("for-you")}>For You</button>
-            <button type="button" role="tab" aria-selected={tab === "comments"} className={tab === "comments" ? "title-tab is-active" : "title-tab"} onClick={() => setTab("comments")}><MessageCircle aria-hidden />Comments</button>
-          </div>
-
-          {tab === "for-you" ? (
-            <>
-              {recommendations.length ? (
-                <div className="recommendation-row" aria-label="Recommended titles">
-                  {recommendations.map((item) => {
-                    const itemTitle = displayTitle(item);
-                    const poster = posterUrl(item.poster_path, "w500");
-                    return (
-                      <Link href={`/title/${type}/${item.id}/trailer`} className="recommendation-card" key={item.id}>
-                        <div className="recommendation-poster">
-                          {poster ? <Image src={poster} alt={itemTitle} fill sizes="112px" className="object-cover" /> : <span>{itemTitle}</span>}
-                          {item.original_language ? <span className="recommendation-language">{item.original_language.toUpperCase()}</span> : null}
-                        </div>
-                        <span className="recommendation-title">{itemTitle}</span>
-                      </Link>
-                    );
-                  })}
-                </div>
-              ) : <p className="title-empty-state">No recommendations are available yet.</p>}
-            </>
-          ) : (
-            <div className="comments-panel">
-              <form className="comment-form" onSubmit={addComment}>
-                <label htmlFor="title-comment">Write a comment</label>
-                <div className="comment-rating" role="group" aria-label="Your rating">
-                  {[1, 2, 3, 4, 5].map((rating) => <button key={rating} type="button" aria-label={`${rating} star${rating === 1 ? "" : "s"}`} aria-pressed={commentRating === rating} onClick={() => setCommentRating(rating)}><Star className={commentRating >= rating ? "is-filled" : ""} aria-hidden /></button>)}
-                </div>
-                <div className="comment-compose"><textarea id="title-comment" value={commentText} onChange={(event) => setCommentText(event.target.value)} placeholder="What did you think?" maxLength={500} /><button type="submit" disabled={!commentText.trim()}>Post</button></div>
-                <p className="comment-local-note">Comments are stored on this device.</p>
-              </form>
-              {comments.length ? <div className="comment-list">{comments.map((comment) => <article className="comment-entry" key={comment.id}><div className="comment-entry-meta">{comment.rating ? <span><Star className="is-filled" aria-hidden />{comment.rating}/5</span> : null}<time dateTime={comment.createdAt}>{new Date(comment.createdAt).toLocaleDateString()}</time></div><p>{comment.text}</p></article>)}</div> : <p className="title-empty-state">No comments yet. Start the conversation.</p>}
+          <h2 className="title-probably-heading">Probably</h2>
+          {recommendations.length ? (
+            <div className="recommendation-row" aria-label="Recommended titles">
+              {recommendations.map((item) => {
+                const itemTitle = displayTitle(item);
+                const poster = posterUrl(item.poster_path, "w500");
+                return (
+                  <Link href={`/title/${type}/${item.id}/trailer`} className="recommendation-card" key={item.id}>
+                    <div className="recommendation-poster">
+                      {poster ? <Image src={poster} alt={itemTitle} fill sizes="112px" className="object-cover" /> : <span>{itemTitle}</span>}
+                      {item.original_language ? <span className="recommendation-language">{item.original_language.toUpperCase()}</span> : null}
+                    </div>
+                    <span className="recommendation-title">{itemTitle}</span>
+                  </Link>
+                );
+              })}
             </div>
-          )}
+          ) : <p className="title-empty-state">No recommendations are available yet.</p>}
         </section>
 
         {details.overview ? <section className="title-overview" id="overview"><h2>About {title}</h2><p>{details.overview}</p></section> : null}

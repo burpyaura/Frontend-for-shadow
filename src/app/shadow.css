@@ -1685,6 +1685,14 @@ html[data-theme="light"] :focus-visible {
 .title-play-trailer:active { transform: scale(.98); }
 .title-play-trailer svg { width: 15px; height: 15px; fill: currentColor; }
 .title-heart.is-liked { fill: currentColor; }
+.title-probably-heading {
+  margin: 0;
+  padding: 0 20px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: -.02em;
+}
 
 .app:has(.dedicated-trailer-page) {
   max-width: none;

@@ -47,7 +47,12 @@ export function Hero({ items }: { items: MediaItem[] }) {
           if (event.pointerType === "mouse") setPaused(false);
         }}
       >
-        <div className={`hero-art${paused ? "" : " swap"}`} key={`art-${current}`}>
+        <Link
+          href={`/title/${itemType(item)}/${item.id}/trailer`}
+          className={`hero-art${paused ? "" : " swap"}`}
+          key={`art-${current}`}
+          aria-label={`Play trailer for ${displayTitle(item)}`}
+        >
           {backdrop ? (
             <Image
               src={backdrop}
@@ -60,7 +65,7 @@ export function Hero({ items }: { items: MediaItem[] }) {
           ) : (
             <div className="h-full w-full bg-gradient-to-br from-zinc-800 to-black" />
           )}
-        </div>
+        </Link>
 
         <div className="hero-dots" role="tablist" aria-label="Featured slides">
           {items.map((_, index) => (
@@ -81,7 +86,7 @@ export function Hero({ items }: { items: MediaItem[] }) {
         <h2 className="hero-featured-title" key={`title-${current}`}>
           {displayTitle(item)}
         </h2>
-        <Link href={`/title/${itemType(item)}/${item.id}`} className="hero-watch">
+        <Link href={`/title/${itemType(item)}/${item.id}/trailer`} className="hero-watch">
           <Play className="hero-watch-icon fill-current" aria-hidden />
           Watch
         </Link>
