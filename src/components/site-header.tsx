@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -63,9 +63,10 @@ export function SiteHeader() {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
   const [loading, setLoading] = useState(false);
+  const [searchError, setSearchError] = useState("");
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const boxRef = useRef<HTMLDivElement>(null);
+  const boxRef = useRef<HTMLFormElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -76,20 +77,30 @@ export function SiteHeader() {
     if (trimmed.length < 2) {
       setResults([]);
       setLoading(false);
+      setSearchError("");
       return;
     }
     let cancelled = false;
     setLoading(true);
+    setOpen(false);
+    setResults([]);
+    setSearchError("");
     const timer = window.setTimeout(async () => {
       try {
         const res = await fetch(`/api/search?q=${encodeURIComponent(trimmed)}`);
-        const data = (await res.json()) as { results?: SearchResult[] };
+        const data = (await res.json()) as { results?: SearchResult[]; error?: string };
+        if (!res.ok) throw new Error(data.error || "Search is temporarily unavailable. Try again.");
         if (!cancelled) {
           setResults(data.results ?? []);
+          setSearchError("");
           setOpen(true);
         }
-      } catch {
-        if (!cancelled) setResults([]);
+      } catch (error) {
+        if (!cancelled) {
+          setResults([]);
+          setSearchError(error instanceof Error ? error.message : "Search is temporarily unavailable. Try again.");
+          setOpen(true);
+        }
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -114,7 +125,8 @@ export function SiteHeader() {
     if (searchOpen) inputRef.current?.focus();
   }, [searchOpen]);
 
-  function submit() {
+  function submit(event?: FormEvent<HTMLFormElement>) {
+    event?.preventDefault();
     const trimmed = query.trim();
     setOpen(false);
     setSearchOpen(false);
@@ -153,26 +165,30 @@ export function SiteHeader() {
       </div>
 
       {searchOpen ? (
-        <div className="header-search" ref={boxRef}>
+        <form className="header-search" ref={boxRef} onSubmit={submit} role="search">
           <Search aria-hidden />
           <input
             ref={inputRef}
-            type="text"
+            type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={(event) => {
-              if (event.key === "Enter") submit();
               if (event.key === "Escape") closeSearch();
             }}
             placeholder="Search movies, series..."
-            aria-label="Search movies and categories"
+            aria-label="Search movies and series"
             autoComplete="off"
           />
           {loading ? <Loader2 className="size-4 shrink-0 animate-spin" style={{ color: "var(--red-bright)" }} /> : null}
+          <button type="submit" className="search-submit" aria-label="Submit search" disabled={!query.trim()}>
+            <Search aria-hidden />
+          </button>
 
           {open && query.trim().length >= 2 ? (
             <div className="search-pop">
-              {results.length ? (
+              {searchError ? (
+                <p className="search-pop-error" role="alert">{searchError}</p>
+              ) : results.length ? (
                 <>
                   <div className="search-pop-list">
                     {results.map((item) => (
@@ -180,7 +196,7 @@ export function SiteHeader() {
                         key={`${item.media_type}-${item.id}`}
                         type="button"
                         className="search-pop-item"
-                        onMouseDown={() => {
+                        onClick={() => {
                           setOpen(false);
                           setSearchOpen(false);
                           router.push(`/title/${item.media_type}/${item.id}/trailer`);
@@ -215,7 +231,7 @@ export function SiteHeader() {
                   <Link
                     href={`/search?q=${encodeURIComponent(query.trim())}`}
                     className="search-pop-all"
-                    onMouseDown={() => {
+                    onClick={() => {
                       setOpen(false);
                       setSearchOpen(false);
                     }}
@@ -229,7 +245,7 @@ export function SiteHeader() {
               ) : null}
             </div>
           ) : null}
-        </div>
+        </form>
       ) : null}
 
       <nav className="main-nav" aria-label="Primary">
