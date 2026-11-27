@@ -16,18 +16,20 @@ export function BrowseView({
   activeSort,
   sortOptions,
   basePath,
+  showHeader = true,
   showGenres = true,
 }: {
   type: MediaType;
-  eyebrow: string;
-  title: string;
-  description: string;
+  eyebrow?: string;
+  title?: string;
+  description?: string;
   results: Paged<MediaItem>;
   genres: Genre[];
   activeGenre?: string;
   activeSort: string;
   sortOptions: { value: string; label: string }[];
   basePath: string;
+  showHeader?: boolean;
   showGenres?: boolean;
 }) {
   const currentParams = new URLSearchParams();
@@ -51,11 +53,13 @@ export function BrowseView({
 
   return (
     <div className="page-pad pb-12">
-      <header>
-        <p className="page-eyebrow">{eyebrow}</p>
-        <h1 className="page-title">{title}</h1>
-        <p className="page-desc">{description}</p>
-      </header>
+      {showHeader ? (
+        <header>
+          {eyebrow ? <p className="page-eyebrow">{eyebrow}</p> : null}
+          {title ? <h1 className="page-title">{title}</h1> : null}
+          {description ? <p className="page-desc">{description}</p> : null}
+        </header>
+      ) : null}
 
       <div className="chip-row items-center">
         {showGenres ? (

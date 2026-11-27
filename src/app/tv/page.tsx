@@ -32,15 +32,14 @@ export default async function TVPage({
   return (
     <BrowseView
       type="tv"
-      eyebrow="Discover · Television"
-      title="All series"
-      description="Binge-worthy dramas, comedies and docs — filter by genre and sort the catalogue."
       results={results}
       genres={genreList.genres}
       activeGenre={genre}
       activeSort={sort ?? "popularity.desc"}
       sortOptions={SORT_OPTIONS}
       basePath="/tv"
+      showHeader={false}
+      showGenres={false}
     />
   );
 }
