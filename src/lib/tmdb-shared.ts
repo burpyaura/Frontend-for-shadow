@@ -74,6 +74,27 @@ export interface MediaDetails extends MediaItem {
     air_date: string | null;
   }[];
   homepage?: string;
+  production_countries?: { iso_3166_1: string; name: string }[];
+  spoken_languages?: { english_name: string; iso_639_1: string; name: string }[];
+}
+
+export interface TvSeasonDetails {
+  id: number;
+  name: string;
+  season_number: number;
+  episodes: TvEpisode[];
+}
+
+export interface TvEpisode {
+  id: number;
+  name: string;
+  overview: string;
+  episode_number: number;
+  season_number: number;
+  air_date: string | null;
+  still_path: string | null;
+  runtime?: number;
+  videos?: { results: Video[] };
 }
 
 export interface Paged<T> {

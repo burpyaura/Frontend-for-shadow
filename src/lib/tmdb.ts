@@ -7,6 +7,8 @@ import type {
   MediaItem,
   MediaType,
   Paged,
+  TvEpisode,
+  TvSeasonDetails,
 } from "./tmdb-shared";
 export {
   backdropUrl,
@@ -24,6 +26,8 @@ export {
   type MediaItem,
   type MediaType,
   type Paged,
+  type TvEpisode,
+  type TvSeasonDetails,
   type Video,
 } from "./tmdb-shared";
 
@@ -146,5 +150,17 @@ export function searchMulti(query: string, page = 1) {
 export function getMediaDetails(type: MediaType, id: number | string) {
   return tmdb<MediaDetails>(`/${type}/${id}`, {
     append_to_response: "credits,videos,similar,recommendations",
+  });
+}
+
+export function getTvSeason(id: number | string, seasonNumber: number) {
+  return tmdb<TvSeasonDetails>(`/tv/${id}/season/${seasonNumber}`, {
+    append_to_response: "videos",
+  });
+}
+
+export function getTvEpisode(id: number | string, seasonNumber: number, episodeNumber: number) {
+  return tmdb<TvEpisode>(`/tv/${id}/season/${seasonNumber}/episode/${episodeNumber}`, {
+    append_to_response: "videos",
   });
 }
