@@ -534,16 +534,21 @@ body {
   min-width: 0;
   overflow: hidden;
   color: var(--text);
-  font-size: 16px;
-  font-weight: 750;
-  line-height: 1.25;
+  font-family: var(--font-geist-sans), sans-serif;
+  font-size: clamp(15px, 4vw, 18px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.32);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .hero-watch {
   display: inline-flex;
+  flex: 0 0 auto;
   align-items: center;
+  margin-left: auto;
   gap: 8px;
   height: 40px;
   padding: 0 18px;
