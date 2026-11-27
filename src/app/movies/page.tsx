@@ -30,6 +30,7 @@ export default async function MoviesPage({
   const category = ["cartoon", "animation", "education"].includes(requestedCategory ?? "")
     ? requestedCategory
     : undefined;
+  const isCategoryPage = Boolean(language || category);
   const page = Math.min(Math.max(Number(params.page) || 1, 1), 500);
 
   const options: DiscoverOptions = { page, genre, sort, language };
@@ -57,10 +58,10 @@ export default async function MoviesPage({
   return (
     <BrowseView
       type="movie"
-      eyebrow={language === "hi" ? undefined : "Discover · Films"}
+      eyebrow={isCategoryPage ? undefined : "Discover · Films"}
       title={title}
       description={
-        language === "hi"
+        isCategoryPage
           ? undefined
           : "From blockbusters to hidden gems — filter by genre and sort the entire film catalogue."
       }
@@ -70,7 +71,7 @@ export default async function MoviesPage({
       activeSort={sort ?? "popularity.desc"}
       sortOptions={SORT_OPTIONS}
       basePath="/movies"
-      showGenres={language !== "hi"}
+      showGenres={!isCategoryPage}
       filterParams={{
         ...(language ? { language } : {}),
         ...(category ? { category } : {}),
