@@ -183,7 +183,7 @@ export function SiteHeader() {
                         onMouseDown={() => {
                           setOpen(false);
                           setSearchOpen(false);
-                          router.push(`/title/${item.media_type}/${item.id}`);
+                          router.push(`/title/${item.media_type}/${item.id}/trailer`);
                         }}
                       >
                         <span className="search-pop-thumb">

@@ -178,7 +178,7 @@ export function RecentlyViewed() {
 
             return (
               <div className="recent-row" key={item.id}>
-                <Link href={`/title/${type}/${item.id}`} className="recent-row-main">
+                <Link href={`/title/${type}/${item.id}/trailer`} className="recent-row-main">
                   <RecentPoster src={posterUrl(item.poster_path)} title={title} />
                   <span className="recent-row-info">
                     <span className="recent-row-title">{title}</span>

@@ -4,9 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import {
-  BookmarkPlus,
   CalendarDays,
-  Check,
   ChevronDown,
   ChevronRight,
   Clapperboard,
@@ -14,10 +12,9 @@ import {
   Film,
   Info,
   Languages,
-  ListPlus,
+  Heart,
   MessageCircle,
   Play,
-  Share2,
   Star,
   Tv,
 } from "lucide-react";
@@ -42,8 +39,8 @@ function runtimeText(minutes?: number) {
   return hours ? `${hours}h${remainder ? ` ${remainder}m` : ""}` : `${remainder}m`;
 }
 
-function storageKey(type: MediaType, id: number, kind: "list" | "watchlist") {
-  return `shadowplay:${kind}:${type}:${id}`;
+function storageKey(type: MediaType, id: number) {
+  return `shadowplay:liked:${type}:${id}`;
 }
 
 export function TitleDetail({
@@ -71,9 +68,7 @@ export function TitleDetail({
   const [tab, setTab] = useState<"for-you" | "comments">("for-you");
   const [language, setLanguage] = useState(details.original_language ?? "");
   const [playingKey, setPlayingKey] = useState(showTrailerPlayer ? trailerKey : null);
-  const [saved, setSaved] = useState(false);
-  const [watchlisted, setWatchlisted] = useState(false);
-  const [shareLoading, setShareLoading] = useState(false);
+  const [liked, setLiked] = useState(false);
   const [comments, setComments] = useState<CommentEntry[]>([]);
   const [commentText, setCommentText] = useState("");
   const [commentRating, setCommentRating] = useState(0);
@@ -102,8 +97,7 @@ export function TitleDetail({
 
   useEffect(() => {
     try {
-      setSaved(localStorage.getItem(storageKey(type, details.id, "list")) === "true");
-      setWatchlisted(localStorage.getItem(storageKey(type, details.id, "watchlist")) === "true");
+      setLiked(localStorage.getItem(storageKey(type, details.id)) === "true");
       setComments(JSON.parse(localStorage.getItem(commentKey) ?? "[]") as CommentEntry[]);
     } catch {
       setComments([]);
@@ -151,32 +145,14 @@ export function TitleDetail({
     }
   }
 
-  function toggleSaved(kind: "list" | "watchlist") {
-    const next = kind === "list" ? !saved : !watchlisted;
+  function toggleLike() {
+    const next = !liked;
     try {
-      localStorage.setItem(storageKey(type, details.id, kind), String(next));
-      if (kind === "list") setSaved(next);
-      else setWatchlisted(next);
-      toast.success(next ? "Saved on this device." : "Removed from your saved titles.");
+      localStorage.setItem(storageKey(type, details.id), String(next));
+      setLiked(next);
+      toast.success(next ? "Added to liked titles." : "Removed from liked titles.");
     } catch {
-      toast.error("Could not save this title. Check your browser storage settings.");
-    }
-  }
-
-  async function shareTitle() {
-    setShareLoading(true);
-    try {
-      const url = window.location.href;
-      if (navigator.share) await navigator.share({ title, url });
-      else {
-        await navigator.clipboard.writeText(url);
-        toast.success("Link copied.");
-      }
-    } catch (error) {
-      if (error instanceof Error && error.name === "AbortError") return;
-      toast.error("Could not share. Copy the page link from your browser.");
-    } finally {
-      setShareLoading(false);
+      toast.error("Could not like this title. Check your browser storage settings.");
     }
   }
 
@@ -241,17 +217,11 @@ export function TitleDetail({
         ) : null}
 
         <div className="title-actions" aria-label="Title actions">
-          <button type="button" className={saved ? "title-action is-selected" : "title-action"} onClick={() => toggleSaved("list")}>
-            {saved ? <Check aria-hidden /> : <ListPlus aria-hidden />}<span>{saved ? "Added" : "Add to List"}</span>
-          </button>
-          <button type="button" className="title-action" onClick={shareTitle} disabled={shareLoading}>
-            <Share2 aria-hidden /><span>{shareLoading ? "Sharing…" : "Share"}</span>
+          <button type="button" className={liked ? "title-action is-selected" : "title-action"} onClick={toggleLike} aria-pressed={liked}>
+            <Heart aria-hidden className={liked ? "title-heart is-liked" : "title-heart"} /><span>{liked ? "Liked" : "Like"}</span>
           </button>
           <button type="button" className="title-action" onClick={() => toast.info("A downloadable video source is not available for this title.")}>
             <Download aria-hidden /><span>Download</span>
-          </button>
-          <button type="button" className={watchlisted ? "title-action is-selected" : "title-action"} onClick={() => toggleSaved("watchlist")}>
-            {watchlisted ? <Check aria-hidden /> : <BookmarkPlus aria-hidden />}<span>{watchlisted ? "In Watchlist" : "Watchlist"}</span>
           </button>
         </div>
 
@@ -308,7 +278,7 @@ export function TitleDetail({
                     const itemTitle = displayTitle(item);
                     const poster = posterUrl(item.poster_path, "w500");
                     return (
-                      <Link href={`/title/${type}/${item.id}`} className="recommendation-card" key={item.id}>
+                      <Link href={`/title/${type}/${item.id}/trailer`} className="recommendation-card" key={item.id}>
                         <div className="recommendation-poster">
                           {poster ? <Image src={poster} alt={itemTitle} fill sizes="112px" className="object-cover" /> : <span>{itemTitle}</span>}
                           {item.original_language ? <span className="recommendation-language">{item.original_language.toUpperCase()}</span> : null}

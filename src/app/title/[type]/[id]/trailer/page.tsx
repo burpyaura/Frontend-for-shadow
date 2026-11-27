@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import {
   cleanResults,
   getMediaDetails,
@@ -31,7 +31,7 @@ export default async function TrailerPage({ params }: PageProps) {
     details.videos?.results?.find((video) => video.site === "YouTube" && video.type === "Trailer" && video.official)?.key ??
     details.videos?.results?.find((video) => video.site === "YouTube" && (video.type === "Trailer" || video.type === "Teaser"))?.key ??
     null;
-  if (!trailerKey) notFound();
+  if (!trailerKey) redirect(`/title/${type}/${id}`);
 
   const recommendations = cleanResults(
     (details.recommendations?.results?.length

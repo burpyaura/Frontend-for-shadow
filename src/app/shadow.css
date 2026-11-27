@@ -1684,6 +1684,7 @@ html[data-theme="light"] :focus-visible {
 .title-play-trailer:hover { background: var(--red-2); }
 .title-play-trailer:active { transform: scale(.98); }
 .title-play-trailer svg { width: 15px; height: 15px; fill: currentColor; }
+.title-heart.is-liked { fill: currentColor; }
 
 .app:has(.dedicated-trailer-page) {
   max-width: none;

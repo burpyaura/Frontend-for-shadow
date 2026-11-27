@@ -52,7 +52,7 @@ export function MediaCard({
   const genre = firstGenre(item);
 
   return (
-    <Link href={`/title/${mediaType}/${item.id}`} className={`movie-card${className ? ` ${className}` : ""}`}>
+    <Link href={`/title/${mediaType}/${item.id}/trailer`} className={`movie-card${className ? ` ${className}` : ""}`}>
       <div className="poster">
         {poster ? (
           <Image
