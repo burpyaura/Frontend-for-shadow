@@ -42,15 +42,6 @@ function runtimeText(minutes?: number) {
   return hours ? `${hours}h${remainder ? ` ${remainder}m` : ""}` : `${remainder}m`;
 }
 
-function videoKey(videos?: { results: { site: string; type: string; official?: boolean; key: string }[] }) {
-  const list = videos?.results ?? [];
-  return (
-    list.find((video) => video.site === "YouTube" && video.type === "Trailer" && video.official)?.key ??
-    list.find((video) => video.site === "YouTube" && (video.type === "Trailer" || video.type === "Teaser"))?.key ??
-    null
-  );
-}
-
 function storageKey(type: MediaType, id: number, kind: "list" | "watchlist") {
   return `shadowplay:${kind}:${type}:${id}`;
 }
@@ -60,11 +51,15 @@ export function TitleDetail({
   type,
   recommendations,
   initialEpisodes = [],
+  showTrailerPlayer = false,
+  trailerKey = null,
 }: {
   details: MediaDetails;
   type: MediaType;
   recommendations: MediaItem[];
   initialEpisodes?: TvEpisode[];
+  showTrailerPlayer?: boolean;
+  trailerKey?: string | null;
 }) {
   const [activeSeason, setActiveSeason] = useState<number | null>(initialEpisodes[0]?.season_number ?? null);
   const [episodes, setEpisodes] = useState(initialEpisodes);
@@ -75,7 +70,7 @@ export function TitleDetail({
   const [episodeError, setEpisodeError] = useState("");
   const [tab, setTab] = useState<"for-you" | "comments">("for-you");
   const [language, setLanguage] = useState(details.original_language ?? "");
-  const [playingKey, setPlayingKey] = useState(videoKey(details.videos));
+  const [playingKey, setPlayingKey] = useState(showTrailerPlayer ? trailerKey : null);
   const [saved, setSaved] = useState(false);
   const [watchlisted, setWatchlisted] = useState(false);
   const [shareLoading, setShareLoading] = useState(false);
@@ -95,7 +90,7 @@ export function TitleDetail({
   const genre = details.genres?.[0]?.name;
   const image = activeEpisode?.still_path
     ? posterUrl(activeEpisode.still_path, "w1280")
-    : posterUrl(details.backdrop_path, "w1280");
+    : posterUrl(details.backdrop_path ?? details.poster_path, "w1280");
   const commentKey = `shadowplay:comments:${type}:${details.id}`;
   const languageOptions = useMemo(() => {
     const languages = details.spoken_languages ?? [];
@@ -127,7 +122,7 @@ export function TitleDetail({
       setEpisodes((data.episodes ?? []) as TvEpisode[]);
       setActiveSeason(value);
       setActiveEpisode(null);
-      setPlayingKey(videoKey(details.videos));
+      setPlayingKey(showTrailerPlayer ? trailerKey : null);
     } catch (error) {
       setSeasonError(error instanceof Error ? error.message : "Could not load episodes. Try again.");
     } finally {
@@ -139,7 +134,7 @@ export function TitleDetail({
     setEpisodeLoading(true);
     setEpisodeError("");
     setActiveEpisode(episode);
-    setPlayingKey(null);
+    setPlayingKey(showTrailerPlayer ? trailerKey : null);
     try {
       const response = await fetch(
         `/api/tv/${details.id}/season/${episode.season_number}/episode/${episode.episode_number}`,
@@ -148,7 +143,7 @@ export function TitleDetail({
       if (!response.ok) throw new Error(data.error || "Could not load this episode. Try again.");
       const selected = data as TvEpisode;
       setActiveEpisode(selected);
-      setPlayingKey(videoKey(selected.videos));
+      setPlayingKey(showTrailerPlayer ? trailerKey : null);
     } catch (error) {
       setEpisodeError(error instanceof Error ? error.message : "Could not load this episode. Try again.");
     } finally {
@@ -239,6 +234,12 @@ export function TitleDetail({
           {type === "tv" && details.number_of_seasons ? <span>{details.number_of_seasons} season{details.number_of_seasons === 1 ? "" : "s"}</span> : null}
         </div>
 
+        {!showTrailerPlayer && trailerKey ? (
+          <Link className="title-play-trailer" href={`/title/${type}/${details.id}/trailer`}>
+            <Play aria-hidden /> Play Trailer
+          </Link>
+        ) : null}
+
         <div className="title-actions" aria-label="Title actions">
           <button type="button" className={saved ? "title-action is-selected" : "title-action"} onClick={() => toggleSaved("list")}>
             {saved ? <Check aria-hidden /> : <ListPlus aria-hidden />}<span>{saved ? "Added" : "Add to List"}</span>
@@ -282,7 +283,7 @@ export function TitleDetail({
         {type === "tv" && activeSeason !== null && episodes.length ? (
           <section className="episode-section" aria-label="Episodes">
             <div className="episode-list" role="group" aria-label="Choose episode">
-              <button type="button" className={!activeEpisode ? "episode-button is-active" : "episode-button"} onClick={() => { setActiveEpisode(null); setPlayingKey(videoKey(details.videos)); setEpisodeError(""); }} aria-pressed={!activeEpisode}>All</button>
+              <button type="button" className={!activeEpisode ? "episode-button is-active" : "episode-button"} onClick={() => { setActiveEpisode(null); setPlayingKey(showTrailerPlayer ? trailerKey : null); setEpisodeError(""); }} aria-pressed={!activeEpisode}>All</button>
               {episodes.map((episode) => (
                 <button type="button" key={episode.id} className={activeEpisode?.id === episode.id ? "episode-button is-active" : "episode-button"} onClick={() => void selectEpisode(episode)} aria-pressed={activeEpisode?.id === episode.id}>
                   {String(episode.episode_number).padStart(2, "0")}

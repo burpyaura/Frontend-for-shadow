@@ -50,11 +50,21 @@ export default async function TitlePage({ params }: PageProps) {
   const firstSeason = type === "tv"
     ? details.seasons?.find((season) => season.season_number > 0)
     : undefined;
+  const trailerKey =
+    details.videos?.results?.find((video) => video.site === "YouTube" && video.type === "Trailer" && video.official)?.key ??
+    details.videos?.results?.find((video) => video.site === "YouTube" && (video.type === "Trailer" || video.type === "Teaser"))?.key ??
+    null;
   const initialEpisodes = firstSeason
     ? await getTvSeason(id, firstSeason.season_number).then((season) => season.episodes ?? []).catch(() => [])
     : [];
 
   return (
-    <TitleDetail details={details} type={type} recommendations={similar} initialEpisodes={initialEpisodes} />
+    <TitleDetail
+      details={details}
+      type={type}
+      recommendations={similar}
+      initialEpisodes={initialEpisodes}
+      trailerKey={trailerKey}
+    />
   );
 }

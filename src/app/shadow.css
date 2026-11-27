@@ -1663,3 +1663,38 @@ html[data-theme="light"] :focus-visible {
   .title-tabs, .recommendation-row, .comments-panel { padding-inline: 16px; }
   .resource-selects { gap: 7px; }
 }
+
+.title-play-trailer {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 11px;
+  border-radius: 999px;
+  padding: 0 16px;
+  color: #fff;
+  background: var(--red);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .16s ease, transform .16s ease;
+}
+
+.title-play-trailer:hover { background: var(--red-2); }
+.title-play-trailer:active { transform: scale(.98); }
+.title-play-trailer svg { width: 15px; height: 15px; fill: currentColor; }
+
+.app:has(.dedicated-trailer-page) {
+  max-width: none;
+  padding-bottom: 0;
+}
+
+.app:has(.dedicated-trailer-page) > .header,
+.app:has(.dedicated-trailer-page) > .genre-chips,
+body:has(.dedicated-trailer-page) .bottom-nav {
+  display: none !important;
+}
+
+.dedicated-trailer-page .title-page { margin: 0; }
+.dedicated-trailer-page .title-content { max-width: 900px; margin: 0 auto; padding-top: 20px; }
