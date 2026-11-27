@@ -74,6 +74,9 @@ export function Hero({ items }: { items: MediaItem[] }) {
       </section>
 
       <div className="hero-actions">
+        <h2 className="hero-featured-title" key={`title-${current}`}>
+          {displayTitle(item)}
+        </h2>
         <Link href={`/title/${itemType(item)}/${item.id}`} className="hero-watch">
           <Play className="hero-watch-icon fill-current" aria-hidden />
           Watch
