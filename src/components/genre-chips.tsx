@@ -1,7 +1,4 @@
-"use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 
 const GENRES = [
   { id: 28, name: "Action" },
@@ -16,10 +13,6 @@ const GENRES = [
 ] as const;
 
 export function GenreChips() {
-  const pathname = usePathname();
-
-  if (pathname === "/tv" || pathname.startsWith("/tv/")) return null;
-
   return (
     <nav className="genre-chips" aria-label="Browse genres">
       <Link href="/movies" className="genre-chip">
