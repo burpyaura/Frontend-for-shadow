@@ -40,8 +40,12 @@ export function Hero({ items }: { items: MediaItem[] }) {
       <section
         className="hero"
         aria-label="Featured movie"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
+        onPointerEnter={(event) => {
+          if (event.pointerType === "mouse") setPaused(true);
+        }}
+        onPointerLeave={(event) => {
+          if (event.pointerType === "mouse") setPaused(false);
+        }}
       >
         <div className={`hero-art${paused ? "" : " swap"}`} key={`art-${current}`}>
           {backdrop ? (
