@@ -1664,26 +1664,6 @@ html[data-theme="light"] :focus-visible {
   .resource-selects { gap: 7px; }
 }
 
-.title-play-trailer {
-  display: inline-flex;
-  min-height: 42px;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 11px;
-  border-radius: 999px;
-  padding: 0 16px;
-  color: #fff;
-  background: var(--red);
-  font-size: 12px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: background .16s ease, transform .16s ease;
-}
-
-.title-play-trailer:hover { background: var(--red-2); }
-.title-play-trailer:active { transform: scale(.98); }
-.title-play-trailer svg { width: 15px; height: 15px; fill: currentColor; }
 .title-heart.is-liked { fill: currentColor; }
 .title-probably-heading {
   margin: 0;
@@ -1707,3 +1687,7 @@ body:has(.dedicated-trailer-page) .bottom-nav {
 
 .dedicated-trailer-page .title-page { margin: 0; }
 .dedicated-trailer-page .title-content { max-width: 900px; margin: 0 auto; padding-top: 20px; }
+.trailer-unavailable { display: grid; min-height: 100dvh; align-content: center; justify-items: center; gap: 12px; padding: 24px; text-align: center; }
+.trailer-unavailable h1 { margin: 0; color: var(--text); font-size: 20px; font-weight: 800; }
+.trailer-unavailable p { margin: 0; color: var(--text-2); font-size: 13px; }
+.trailer-unavailable a { display: inline-flex; min-height: 42px; align-items: center; border-radius: 999px; padding: 0 16px; color: white; background: var(--red); font-size: 12px; font-weight: 700; text-decoration: none; }

@@ -12,7 +12,6 @@ import {
   Film,
   Languages,
   Heart,
-  Play,
   Star,
   Tv,
 } from "lucide-react";
@@ -183,12 +182,6 @@ export function TitleDetail({
           {genre ? <span>{genre}</span> : null}
           {type === "tv" && details.number_of_seasons ? <span>{details.number_of_seasons} season{details.number_of_seasons === 1 ? "" : "s"}</span> : null}
         </div>
-
-        {!showTrailerPlayer && trailerKey ? (
-          <Link className="title-play-trailer" href={`/title/${type}/${details.id}/trailer`}>
-            <Play aria-hidden /> Play Trailer
-          </Link>
-        ) : null}
 
         <div className="title-actions" aria-label="Title actions">
           <button type="button" className={liked ? "title-action is-selected" : "title-action"} onClick={toggleLike} aria-pressed={liked}>

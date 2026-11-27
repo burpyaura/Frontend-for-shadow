@@ -1,4 +1,5 @@
-import { notFound, redirect } from "next/navigation";
+import Link from "next/link";
+import { notFound } from "next/navigation";
 import {
   cleanResults,
   getMediaDetails,
@@ -31,7 +32,17 @@ export default async function TrailerPage({ params }: PageProps) {
     details.videos?.results?.find((video) => video.site === "YouTube" && video.type === "Trailer" && video.official)?.key ??
     details.videos?.results?.find((video) => video.site === "YouTube" && (video.type === "Trailer" || video.type === "Teaser"))?.key ??
     null;
-  if (!trailerKey) redirect(`/title/${type}/${id}`);
+  if (!trailerKey) {
+    return (
+      <main className="dedicated-trailer-page">
+        <section className="trailer-unavailable">
+          <h1>{details.title || details.name || "Trailer unavailable"}</h1>
+          <p>No playable trailer is currently available for this title.</p>
+          <Link href="/">Back to browse</Link>
+        </section>
+      </main>
+    );
+  }
 
   const recommendations = cleanResults(
     (details.recommendations?.results?.length

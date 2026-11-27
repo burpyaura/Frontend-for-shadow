@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Info, Star } from "lucide-react";
+import { ChevronLeft, ChevronRight, Play, Star } from "lucide-react";
 import type { MediaItem } from "@/lib/tmdb-shared";
 import { displayTitle, itemType, releaseYear } from "@/lib/tmdb-shared";
 import { cn } from "@/lib/utils";
@@ -108,11 +108,11 @@ export function HeroCarousel({ items }: { items: MediaItem[] }) {
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link
-                href={`/title/${itemType(items[current])}/${items[current].id}`}
+                href={`/title/${itemType(items[current])}/${items[current].id}/trailer`}
                 className="brand-gradient flex h-11 items-center gap-2 rounded-full px-6 text-sm font-bold text-white shadow-lg shadow-rose-500/25 transition hover:brightness-110"
               >
-                <Info className="size-4" />
-                View details
+                <Play className="size-4 fill-current" />
+                Play trailer
               </Link>
               <Link
                 href="/trending"
