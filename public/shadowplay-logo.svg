@@ -41,8 +41,8 @@
       <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
 
-    <filter id="glow" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur stdDeviation="17"/></filter>
-    <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="glow" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="softGlow" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur stdDeviation="4"/></filter>
     <radialGradient id="gloss" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffffff" stop-opacity="0.7"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
 
     <!-- shapes -->
@@ -58,8 +58,8 @@
   </defs>
 
   <!-- ===== glows ===== -->
-  <use href="#hook" fill="#ff2a1f" stroke="#ff2a1f" stroke-width="20" opacity="0.8" filter="url(#glow)"/>
-  <use href="#block" fill="#ff1f1f" stroke="#ff1f1f" stroke-width="18" opacity="0.75" filter="url(#glow)"/>
+  <use href="#hook" fill="#c91e19" stroke="#c91e19" stroke-width="10" opacity="0.24" filter="url(#glow)"/>
+  <use href="#block" fill="#a9141b" stroke="#a9141b" stroke-width="9" opacity="0.2" filter="url(#glow)"/>
 
   <!-- ===== red hook ===== -->
   <use href="#hook" fill="url(#hookFill)"/>
@@ -84,8 +84,8 @@
   <path d="M 491 872 L 421 1036 L 386 1120" fill="none" stroke="#ff5f50" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 
   <!-- ===== play button ===== -->
-  <use href="#play" fill="#ff1e2e" stroke="#ff1e2e" stroke-width="30" opacity="1" filter="url(#softGlow)"/>
-  <use href="#play" fill="#ff5f6b" stroke="#ff5f6b" stroke-width="16" opacity="0.65" filter="url(#softGlow)"/>
+  <use href="#play" fill="#a90d1c" stroke="#a90d1c" stroke-width="10" opacity="0.22" filter="url(#softGlow)"/>
+  <use href="#play" fill="#c51b2c" stroke="#c51b2c" stroke-width="6" opacity="0.18" filter="url(#softGlow)"/>
   <use href="#play" fill="url(#playFill)"/>
   <g clip-path="url(#playClip)">
     <rect x="420" y="530" width="200" height="130" fill="url(#playSheen)"/>
