@@ -16,6 +16,7 @@ export function BrowseView({
   activeSort,
   sortOptions,
   basePath,
+  filterParams = {},
   showHeader = true,
   showGenres = true,
 }: {
@@ -29,10 +30,12 @@ export function BrowseView({
   activeSort: string;
   sortOptions: { value: string; label: string }[];
   basePath: string;
+  filterParams?: Record<string, string>;
   showHeader?: boolean;
   showGenres?: boolean;
 }) {
   const currentParams = new URLSearchParams();
+  for (const [key, value] of Object.entries(filterParams)) currentParams.set(key, value);
   if (activeGenre) currentParams.set("genre", activeGenre);
   if (activeSort) currentParams.set("sort", activeSort);
 
@@ -45,6 +48,7 @@ export function BrowseView({
 
   function genreHref(genreId?: number) {
     const params = new URLSearchParams();
+    for (const [key, value] of Object.entries(filterParams)) params.set(key, value);
     if (genreId) params.set("genre", String(genreId));
     if (activeSort) params.set("sort", activeSort);
     const query = params.toString();

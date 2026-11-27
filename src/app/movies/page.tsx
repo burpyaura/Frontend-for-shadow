@@ -22,9 +22,33 @@ export default async function MoviesPage({
   const params = await searchParams;
   const genre = typeof params.genre === "string" ? params.genre : undefined;
   const sort = typeof params.sort === "string" ? params.sort : undefined;
+  const requestedLanguage = typeof params.language === "string" ? params.language : undefined;
+  const language = ["hi", "te", "en"].includes(requestedLanguage ?? "")
+    ? requestedLanguage
+    : undefined;
+  const requestedCategory = typeof params.category === "string" ? params.category : undefined;
+  const category = ["cartoon", "animation", "education"].includes(requestedCategory ?? "")
+    ? requestedCategory
+    : undefined;
   const page = Math.min(Math.max(Number(params.page) || 1, 1), 500);
 
-  const options: DiscoverOptions = { page, genre, sort };
+  const options: DiscoverOptions = { page, genre, sort, language };
+  const title =
+    category === "cartoon"
+      ? "Cartoon Movies"
+      : category === "animation"
+        ? "Animation Movies"
+        : category === "education"
+          ? "Educational Documentaries"
+          : language === "hi"
+            ? "Bollywood Movies"
+            : language === "te"
+              ? "Tollywood Movies"
+              : language === "en"
+                ? "Hollywood Movies"
+                : genre === "18"
+                  ? "Drama Movies"
+                  : "All movies";
   const [results, genreList] = await Promise.all([
     discover("movie", options),
     getGenres("movie"),
@@ -34,7 +58,7 @@ export default async function MoviesPage({
     <BrowseView
       type="movie"
       eyebrow="Discover · Films"
-      title="All movies"
+      title={title}
       description="From blockbusters to hidden gems — filter by genre and sort the entire film catalogue."
       results={results}
       genres={genreList.genres}
@@ -42,6 +66,10 @@ export default async function MoviesPage({
       activeSort={sort ?? "popularity.desc"}
       sortOptions={SORT_OPTIONS}
       basePath="/movies"
+      filterParams={{
+        ...(language ? { language } : {}),
+        ...(category ? { category } : {}),
+      }}
     />
   );
 }
