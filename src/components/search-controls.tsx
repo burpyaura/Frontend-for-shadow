@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Mic, Search } from "lucide-react";
@@ -62,11 +62,6 @@ export function SearchControls({
     }
     const params = new URLSearchParams({ q: clean, category: selectedCategory });
     router.push(`/search?${params.toString()}`);
-  }
-
-  function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    navigate(draft);
   }
 
   function toggleVoiceSearch() {
@@ -138,16 +133,23 @@ export function SearchControls({
           <ArrowLeft aria-hidden />
         </button>
 
-        <form className="search-main-form" onSubmit={submit} role="search">
+        <form className="search-main-form" action="/search" method="get" role="search">
           <Search className="search-main-icon" aria-hidden />
           <input
             ref={inputRef}
             type="search"
+            name="q"
             value={draft}
-            onChange={(event) => setDraft(event.target.value)}
+            onChange={(event) => {
+              setDraft(event.target.value);
+              setVoiceMessage("");
+            }}
             placeholder="Search movies..."
             aria-label="Search movies, series and anime"
+            minLength={2}
+            required
           />
+          <input type="hidden" name="category" value={category} />
           <button type="submit" className="search-main-submit">Search</button>
         </form>
 
