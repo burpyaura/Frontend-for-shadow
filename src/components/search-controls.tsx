@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Mic, Search } from "lucide-react";
+import { hasInAppHistory } from "@/components/route-tracker";
 
 export type SearchCategory = "movie" | "series" | "anime" | "short-tv";
 
@@ -52,7 +53,12 @@ export function SearchControls({
       return;
     }
     const params = new URLSearchParams({ q: clean, category: selectedCategory });
-    router.push(`/search?${params.toString()}`);
+    router.replace(`/search?${params.toString()}`);
+  }
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    navigate(draft);
   }
 
   function toggleVoiceSearch() {
@@ -117,14 +123,14 @@ export function SearchControls({
           className="search-back"
           aria-label="Go back"
           onClick={() => {
-            if (window.history.length > 1) router.back();
+            if (hasInAppHistory()) router.back();
             else router.push("/");
           }}
         >
           <ArrowLeft aria-hidden />
         </button>
 
-        <form className="search-main-form" action="/search" method="get" role="search">
+        <form className="search-main-form" action="/search" method="get" role="search" onSubmit={submit}>
           <Search className="search-main-icon" aria-hidden />
           <input
             ref={inputRef}
@@ -164,6 +170,14 @@ export function SearchControls({
             href={categoryHref(item.id)}
             className={`search-category${category === item.id ? " is-active" : ""}`}
             aria-current={category === item.id ? "page" : undefined}
+            onClick={(event) => {
+              if (item.id === category) {
+                event.preventDefault();
+                return;
+              }
+              event.preventDefault();
+              router.replace(categoryHref(item.id));
+            }}
           >
             {item.label}
           </Link>

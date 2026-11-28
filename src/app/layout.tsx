@@ -9,6 +9,7 @@ import { SiteHeader } from "@/components/site-header";
 import { BottomNav } from "@/components/bottom-nav";
 import { GenreChips } from "@/components/genre-chips";
 import { ThemeProvider } from "@/components/theme-provider";
+import { RouteTracker } from "@/components/route-tracker";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -46,6 +47,7 @@ export default function RootLayout({
       >
         <ThemeProvider>
           <TooltipProvider>
+            <RouteTracker />
             <div className="bg-fx" aria-hidden>
               <span className="fx-streak fx-streak--1" />
               <span className="fx-streak fx-streak--2" />
