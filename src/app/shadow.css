@@ -132,12 +132,6 @@ body {
   flex-shrink: 0;
 }
 
-.theme-toggle svg {
-  width: 17px;
-  height: 17px;
-  stroke-width: 1.9;
-}
-
 .brand {
   display: flex;
   align-items: center;

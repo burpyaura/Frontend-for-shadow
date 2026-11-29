@@ -3,7 +3,6 @@
 import { usePathname, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Search } from "lucide-react";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
@@ -67,7 +66,6 @@ export function SiteHeader() {
         </Link>
 
         <div className="header-actions">
-          <ThemeToggle />
           <Link href="/search" className="search-btn" aria-label="Search movies and series">
             <Search aria-hidden />
           </Link>
