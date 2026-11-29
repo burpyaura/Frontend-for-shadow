@@ -21,6 +21,7 @@ import {
 import { toast } from "sonner";
 import type { MediaDetails, MediaItem, MediaType, TvEpisode } from "@/lib/tmdb-shared";
 import { displayTitle, posterUrl } from "@/lib/tmdb-shared";
+import { isDownloaded, saveLikedMeta, toggleDownload } from "@/lib/library";
 
 function languageName(code: string) {
   try {
@@ -66,6 +67,7 @@ export function TitleDetail({
   const [language, setLanguage] = useState(details.original_language ?? "");
   const [playingKey, setPlayingKey] = useState(showTrailerPlayer ? trailerKey : null);
   const [liked, setLiked] = useState(false);
+  const [downloaded, setDownloaded] = useState(false);
 
   const seasons = useMemo(
     () => (details.seasons ?? []).filter((season) => season.season_number > 0),
@@ -94,6 +96,7 @@ export function TitleDetail({
     } catch {
       setLiked(false);
     }
+    setDownloaded(isDownloaded(type, details.id));
   }, [details.id, type]);
 
   async function changeSeason(value: number) {
@@ -141,11 +144,31 @@ export function TitleDetail({
     const next = !liked;
     try {
       localStorage.setItem(storageKey(type, details.id), String(next));
+      if (next) {
+        saveLikedMeta(type, details.id, {
+          title,
+          posterPath: details.poster_path ?? null,
+        });
+      }
       setLiked(next);
       toast.success(next ? "Added to liked titles." : "Removed from liked titles.");
     } catch {
       toast.error("Could not like this title. Check your browser storage settings.");
     }
+  }
+
+  function toggleSavedDownload() {
+    const nowSaved = toggleDownload({
+      id: details.id,
+      type,
+      title,
+      posterPath: details.poster_path ?? null,
+      year: (details.release_date || details.first_air_date || "").slice(0, 4),
+      rating: details.vote_average ?? 0,
+      savedAt: Date.now(),
+    });
+    setDownloaded(nowSaved);
+    toast.success(nowSaved ? "Saved to Downloads." : "Removed from Downloads.");
   }
 
   return (
@@ -190,8 +213,13 @@ export function TitleDetail({
           <button type="button" className={liked ? "title-action is-selected" : "title-action"} onClick={toggleLike} aria-pressed={liked}>
             <Heart aria-hidden className={liked ? "title-heart is-liked" : "title-heart"} /><span>{liked ? "Liked" : "Like"}</span>
           </button>
-          <button type="button" className="title-action" onClick={() => toast.info("A downloadable video source is not available for this title.")}>
-            <Download aria-hidden /><span>Download</span>
+          <button
+            type="button"
+            className={downloaded ? "title-action is-selected" : "title-action"}
+            onClick={toggleSavedDownload}
+            aria-pressed={downloaded}
+          >
+            <Download aria-hidden /><span>{downloaded ? "Saved" : "Download"}</span>
           </button>
         </div>
 
