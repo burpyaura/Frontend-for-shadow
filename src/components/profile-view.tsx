@@ -3,7 +3,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Download, Heart, Pencil, Trash2 } from "lucide-react";
+import {
+  ChevronRight,
+  Clock3,
+  Download,
+  Heart,
+  Pencil,
+  Trash2,
+  X,
+} from "lucide-react";
 import { toast } from "sonner";
 import { posterUrl } from "@/lib/tmdb-shared";
 import {
@@ -70,15 +78,13 @@ export function ProfileView() {
   }
 
   return (
-    <div className="page-pad pb-12 library-page profile-page">
-      <header>
-        <p className="page-eyebrow">Your account</p>
-        <h1 className="page-title">Profile</h1>
-        <p className="page-desc">Everything is stored on this device only.</p>
-      </header>
+    <div className="profile-page">
+      <header className="profile-banner">
+        <span className="profile-banner-glow" aria-hidden />
+        <span className="profile-avatar" aria-hidden>
+          {initials(name)}
+        </span>
 
-      <section className="profile-card" aria-label="Profile details">
-        <span className="profile-avatar" aria-hidden>{initials(name)}</span>
         <div className="profile-identity">
           {editing ? (
             <form
@@ -100,86 +106,129 @@ export function ProfileView() {
               <button type="submit" className="profile-name-save">Save</button>
             </form>
           ) : (
-            <p className="profile-name">{name || "Guest viewer"}</p>
+            <div className="profile-name-row">
+              <h1 className="profile-name">{name || "Guest viewer"}</h1>
+              <button
+                type="button"
+                className="profile-edit"
+                aria-label="Edit profile name"
+                onClick={() => setEditing(true)}
+              >
+                <Pencil aria-hidden />
+              </button>
+            </div>
           )}
-          <p className="profile-sub">{name ? "Local profile" : "Add a name to personalise your profile"}</p>
+          <p className="profile-sub">
+            {name ? "Watching on this device" : "Tap the pencil to add a name"}
+          </p>
         </div>
-        {!editing ? (
-          <button
-            type="button"
-            className="profile-edit"
-            aria-label="Edit profile name"
-            onClick={() => setEditing(true)}
-          >
-            <Pencil aria-hidden />
-          </button>
-        ) : null}
-      </section>
+      </header>
 
-      <div className="profile-stats">
-        <Link href="/downloads" className="profile-stat">
-          <span className="profile-stat-icon" aria-hidden><Download /></span>
-          <span className="profile-stat-value">{ready ? downloadsCount : "—"}</span>
-          <span className="profile-stat-label">Downloads</span>
+      <nav className="profile-quick" aria-label="Library shortcuts">
+        <Link href="/downloads" className="profile-quick-link">
+          <Download aria-hidden />
+          <span className="profile-quick-value">{ready ? downloadsCount : "—"}</span>
+          <span className="profile-quick-label">Saved</span>
         </Link>
-        <div className="profile-stat">
-          <span className="profile-stat-icon" aria-hidden><Heart /></span>
-          <span className="profile-stat-value">{ready ? liked.length : "—"}</span>
-          <span className="profile-stat-label">Liked titles</span>
-        </div>
-      </div>
+        <a href="#liked" className="profile-quick-link">
+          <Heart aria-hidden />
+          <span className="profile-quick-value">{ready ? liked.length : "—"}</span>
+          <span className="profile-quick-label">Liked</span>
+        </a>
+        <Link href="/trending?window=day" className="profile-quick-link">
+          <Clock3 aria-hidden />
+          <span className="profile-quick-label profile-quick-label--single">Recently viewed</span>
+        </Link>
+      </nav>
 
-      <section className="profile-section" aria-labelledby="profile-liked-title">
-        <div className="profile-section-head">
+      <section className="profile-block" id="liked" aria-labelledby="profile-liked-title">
+        <div className="profile-block-head">
           <h2 id="profile-liked-title">Liked titles</h2>
-          <span>{ready ? liked.length : 0}</span>
+          {liked.length ? (
+            <span className="profile-block-count">{liked.length}</span>
+          ) : null}
         </div>
-        {ready && liked.length ? (
-          <ul className="library-list">
-            {liked.map((entry) => {
-              const poster = posterUrl(entry.posterPath, "w185");
+
+        {!ready ? (
+          <div className="profile-row-skeleton" aria-hidden>
+            <span />
+            <span />
+            <span />
+          </div>
+        ) : liked.length ? (
+          <ul className="profile-tiles">
+            {liked.map((entry, index) => {
+              const poster = posterUrl(entry.posterPath, "w342");
               return (
-              <li key={`${entry.type}-${entry.id}`} className="library-row">
-                <Link href={`/title/${entry.type}/${entry.id}/trailer`} className="library-row-main">
-                  <span className="library-row-poster">
-                    {poster ? (
-                      <Image src={poster} alt="" fill sizes="54px" className="object-cover" />
-                    ) : (
-                      <span aria-hidden>{entry.title.slice(0, 1)}</span>
-                    )}
-                  </span>
-                  <span className="library-row-info">
-                    <span className="library-row-title">{entry.title}</span>
-                    <span className="library-row-meta">{entry.type === "movie" ? "Movie" : "Series"}</span>
-                  </span>
-                </Link>
-                <button
-                  type="button"
-                  className="library-remove"
-                  aria-label={`Remove ${entry.title} from liked titles`}
-                  onClick={() => removeLike(entry)}
+                <li
+                  key={`${entry.type}-${entry.id}`}
+                  className="profile-tile"
+                  style={{ "--i": index } as React.CSSProperties}
                 >
-                  <Heart aria-hidden className="is-filled" />
-                </button>
-              </li>
+                  <Link href={`/title/${entry.type}/${entry.id}/trailer`} className="profile-tile-link">
+                    <span className="poster">
+                      {poster ? (
+                        <Image src={poster} alt={entry.title} fill sizes="132px" className="object-cover" />
+                      ) : (
+                        <span className="poster-fallback">{entry.title}</span>
+                      )}
+                    </span>
+                    <span className="card-info">
+                      <span className="card-title">{entry.title}</span>
+                      <span className="card-meta">{entry.type === "movie" ? "Movie" : "Series"}</span>
+                    </span>
+                  </Link>
+                  <button
+                    type="button"
+                    className="profile-tile-remove"
+                    aria-label={`Remove ${entry.title} from liked titles`}
+                    onClick={() => removeLike(entry)}
+                  >
+                    <X aria-hidden />
+                  </button>
+                </li>
               );
             })}
           </ul>
         ) : (
-          <p className="profile-empty">
-            {ready ? "Tap Like on any title to save it here." : "Loading your liked titles…"}
-          </p>
+          <div className="profile-hint">
+            <p>Nothing liked yet. Tap the heart on any title to keep it here.</p>
+            <Link href="/movies">Browse movies</Link>
+          </div>
         )}
       </section>
 
-      <section className="profile-section" aria-labelledby="profile-data-title">
-        <div className="profile-section-head">
-          <h2 id="profile-data-title">Local data</h2>
+      <section className="profile-block" aria-labelledby="profile-account-title">
+        <div className="profile-block-head">
+          <h2 id="profile-account-title">Account</h2>
         </div>
-        <button type="button" className="profile-danger" onClick={resetAll}>
-          <Trash2 aria-hidden />
-          Clear profile, downloads and likes
-        </button>
+
+        <ul className="profile-menu">
+          <li>
+            <Link href="/downloads" className="profile-menu-row">
+              <Download className="profile-menu-icon" aria-hidden />
+              <span className="profile-menu-label">Downloads</span>
+              <span className="profile-menu-value">{ready ? downloadsCount : "—"}</span>
+              <ChevronRight className="profile-menu-chevron" aria-hidden />
+            </Link>
+          </li>
+          <li>
+            <Link href="/trending?window=day" className="profile-menu-row">
+              <Clock3 className="profile-menu-icon" aria-hidden />
+              <span className="profile-menu-label">Recently viewed</span>
+              <ChevronRight className="profile-menu-chevron" aria-hidden />
+            </Link>
+          </li>
+          <li>
+            <button type="button" className="profile-menu-row is-danger" onClick={resetAll}>
+              <Trash2 className="profile-menu-icon" aria-hidden />
+              <span className="profile-menu-label">Clear local data</span>
+              <ChevronRight className="profile-menu-chevron" aria-hidden />
+            </button>
+          </li>
+        </ul>
+
+        <p className="profile-note">Your profile, downloads and likes stay on this device.</p>
       </section>
     </div>
   );
