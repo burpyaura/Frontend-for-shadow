@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Clock3, Download, House, User } from "lucide-react";
+import { Clapperboard, Download, House, User } from "lucide-react";
 
 const NAV_ITEMS = [
   { key: "home", label: "Home", href: "/", icon: House, match: (path: string) => path === "/" },
-  { key: "recent", label: "Recent", href: "/trending?window=day", icon: Clock3, match: (path: string) => path.startsWith("/trending") },
+  { key: "short-drama", label: "Short Drama", href: "/short-drama", icon: Clapperboard, match: (path: string) => path.startsWith("/short-drama") },
   { key: "downloads", label: "Downloads", href: "/downloads", icon: Download, match: (path: string) => path.startsWith("/downloads") },
   { key: "profile", label: "Profile", href: "/profile", icon: User, match: (path: string) => path.startsWith("/profile") },
 ] as const;

@@ -107,6 +107,17 @@ export function getAnimeMovies(page = 1, sortBy = "popularity.desc") {
   });
 }
 
+export function getShortDramas(page = 1, sortBy = "popularity.desc") {
+  const sort = TV_SORTS.has(sortBy) ? sortBy : "popularity.desc";
+  return tmdb<Paged<MediaItem>>("/discover/tv", {
+    page,
+    sort_by: sort,
+    "with_runtime.lte": 30,
+    without_genres: "10763,10764,10767",
+    "vote_count.gte": sort === "vote_average.desc" ? 50 : undefined,
+  });
+}
+
 const MOVIE_SORTS = new Set([
   "popularity.desc",
   "vote_average.desc",
