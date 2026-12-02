@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { Genre, MediaType, Paged, MediaItem } from "@/lib/tmdb-shared";
-import { BrowseGrid } from "@/components/browse-grid";
-import { Pagination } from "@/components/pagination";
+import { InfiniteBrowseGrid } from "@/components/infinite-browse-grid";
 import { SortSelect } from "@/components/browse-controls";
 import { cn } from "@/lib/utils";
 
@@ -17,6 +16,7 @@ export function BrowseView({
   sortOptions,
   basePath,
   filterParams = {},
+  loadMode,
   showHeader = true,
   showGenres = true,
 }: {
@@ -31,6 +31,7 @@ export function BrowseView({
   sortOptions: { value: string; label: string }[];
   basePath: string;
   filterParams?: Record<string, string>;
+  loadMode?: "anime" | "short-drama";
   showHeader?: boolean;
   showGenres?: boolean;
 }) {
@@ -38,13 +39,6 @@ export function BrowseView({
   for (const [key, value] of Object.entries(filterParams)) currentParams.set(key, value);
   if (activeGenre) currentParams.set("genre", activeGenre);
   if (activeSort) currentParams.set("sort", activeSort);
-
-  function hrefFor(page: number) {
-    const params = new URLSearchParams(currentParams.toString());
-    if (page > 1) params.set("page", String(page));
-    const query = params.toString();
-    return query ? `${basePath}?${query}` : basePath;
-  }
 
   function genreHref(genreId?: number) {
     const params = new URLSearchParams();
@@ -54,6 +48,11 @@ export function BrowseView({
     const query = params.toString();
     return query ? `${basePath}?${query}` : basePath;
   }
+
+  const loadParams = new URLSearchParams(currentParams.toString());
+  loadParams.set("type", type);
+  if (loadMode) loadParams.set("mode", loadMode);
+  const infiniteGridKey = `${basePath}?${loadParams.toString()}`;
 
   return (
     <div className="page-pad pb-12">
@@ -86,10 +85,15 @@ export function BrowseView({
       </div>
 
       <div className="mt-6">
-        <BrowseGrid items={results.results} type={type} />
+        <InfiniteBrowseGrid
+          key={infiniteGridKey}
+          initialPage={results.page}
+          initialResults={results.results}
+          initialTotalPages={results.total_pages}
+          type={type}
+          queryParams={loadParams.toString()}
+        />
       </div>
-
-      <Pagination page={results.page} totalPages={results.total_pages} hrefFor={hrefFor} />
     </div>
   );
 }

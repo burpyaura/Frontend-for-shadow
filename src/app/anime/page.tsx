@@ -37,6 +37,7 @@ export default async function AnimePage({
         activeSort={sort ?? "popularity.desc"}
         sortOptions={SORT_OPTIONS}
         basePath="/anime"
+        loadMode="anime"
         showGenres={false}
       />
       <div className="-mt-8">

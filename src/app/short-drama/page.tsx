@@ -34,6 +34,7 @@ export default async function ShortDramaPage({
         activeSort={sort ?? "popularity.desc"}
         sortOptions={SORT_OPTIONS}
         basePath="/short-drama"
+        loadMode="short-drama"
         showGenres={false}
       />
     </div>
