@@ -28,9 +28,7 @@ export default async function ShortDramaPage({
     <div className="short-drama-page">
       <BrowseView
         type="tv"
-        eyebrow="Discover · Short form"
         title="Short Drama"
-        description="Quick-hit drama series — every episode runs under 30 minutes."
         results={results}
         genres={[]}
         activeSort={sort ?? "popularity.desc"}
