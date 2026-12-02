@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Play } from "lucide-react";
@@ -11,20 +11,16 @@ const INTERVAL = 6000;
 
 export function Hero({ items }: { items: MediaItem[] }) {
   const [current, setCurrent] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const timer = useRef<number | null>(null);
 
   const count = items.length;
 
   useEffect(() => {
-    if (paused || count < 2) return;
-    timer.current = window.setInterval(() => {
+    if (count < 2) return;
+    const timer = window.setInterval(() => {
       setCurrent((i) => (i + 1) % count);
     }, INTERVAL);
-    return () => {
-      if (timer.current) window.clearInterval(timer.current);
-    };
-  }, [paused, count]);
+    return () => window.clearInterval(timer);
+  }, [count]);
 
   if (!count) return null;
 
@@ -37,19 +33,10 @@ export function Hero({ items }: { items: MediaItem[] }) {
 
   return (
     <div className="hero-block">
-      <section
-        className="hero"
-        aria-label="Featured movie"
-        onPointerEnter={(event) => {
-          if (event.pointerType === "mouse") setPaused(true);
-        }}
-        onPointerLeave={(event) => {
-          if (event.pointerType === "mouse") setPaused(false);
-        }}
-      >
+      <section className="hero" aria-label="Featured movie">
         <Link
           href={`/title/${itemType(item)}/${item.id}/trailer`}
-          className={`hero-art${paused ? "" : " swap"}`}
+          className="hero-art swap"
           key={`art-${current}`}
           aria-label={`Play trailer for ${displayTitle(item)}`}
         >
