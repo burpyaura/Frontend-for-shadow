@@ -34,7 +34,7 @@ export function hasInAppHistory() {
       const entries = navigation.entries();
       const index = navigation.currentEntry?.index ?? entries.length - 1;
       const previous = entries[index - 1];
-      return Boolean(previous?.url.startsWith(window.location.origin));
+      if (previous?.url.startsWith(window.location.origin)) return true;
     }
   } catch {
     /* navigation api unavailable */
@@ -42,7 +42,8 @@ export function hasInAppHistory() {
 
   try {
     const prev = sessionStorage.getItem(PREV_KEY);
-    return Boolean(prev && prev.startsWith("/"));
+    const current = `${window.location.pathname}${window.location.search}`;
+    return Boolean(prev && prev.startsWith("/") && prev !== current);
   } catch {
     return false;
   }
