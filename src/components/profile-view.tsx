@@ -27,7 +27,7 @@ type LikedEntry = ReturnType<typeof readLiked>[number];
 
 function initials(name: string) {
   const clean = name.trim();
-  if (!clean) return "SP";
+  if (!clean) return "";
   return clean
     .split(/\s+/)
     .slice(0, 2)
@@ -82,7 +82,7 @@ export function ProfileView() {
       <header className="profile-banner">
         <span className="profile-banner-glow" aria-hidden />
         <span className="profile-avatar" aria-hidden>
-          {initials(name)}
+          {initials(name) || "?"}
         </span>
 
         <div className="profile-identity">
@@ -107,7 +107,7 @@ export function ProfileView() {
             </form>
           ) : (
             <div className="profile-name-row">
-              <h1 className="profile-name">{name || "Guest viewer"}</h1>
+              <h1 className="profile-name">{name || "Your profile"}</h1>
               <button
                 type="button"
                 className="profile-edit"
