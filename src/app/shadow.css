@@ -103,7 +103,7 @@ body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  padding-bottom: calc(104px + env(safe-area-inset-bottom));
+  padding-bottom: calc(76px + env(safe-area-inset-bottom));
 }
 
 /* ---------------- Header ---------------- */
@@ -1588,6 +1588,14 @@ body:has(.dedicated-trailer-page) .bottom-nav {
 /* Short Drama: keep the brand bar, drop the browse nav and genre chips. */
 .app:has(.short-drama-page) > .genre-chips { display: none !important; }
 .app:has(.short-drama-page) > .header .main-nav { display: none !important; }
+.app:has(.browse-view--no-genres) > .genre-chips,
+.app:has(.series-page) > .genre-chips,
+.app:has(.recent-page) > .genre-chips,
+.app:has(.library-page) > .genre-chips,
+.app:has(.profile-page) > .genre-chips { display: none !important; }
+.app:has(.recent-page) > .header .main-nav,
+.app:has(.library-page) > .header .main-nav,
+.app:has(.profile-page) > .header .main-nav { display: none !important; }
 .short-drama-page .page-pad { padding-top: 18px; }
 .dedicated-search-page { width: 100%; min-height: 100%; }
 .search-screen { width: 100%; padding: 12px var(--pad-x) 26px; }
@@ -1700,7 +1708,6 @@ body:has(.dedicated-trailer-page) .bottom-nav {
 }
 
 /* ---------------- Library (downloads / profile) ---------------- */
-.library-page { padding-top: 20px; }
 .library-count { margin: 16px 0 0; color: var(--muted); font-size: 11px; }
 .library-list { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
 .library-row {
@@ -1819,10 +1826,6 @@ body:has(.dedicated-trailer-page) .bottom-nav {
     transform: none;
     filter: blur(0);
   }
-}
-
-.profile-page {
-  padding-bottom: 20px;
 }
 
 .profile-page > * {

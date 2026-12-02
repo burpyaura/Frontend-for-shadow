@@ -28,7 +28,7 @@ export default async function AnimePage({
   const [results, films] = await Promise.all([getAnime(page, options.sort), getAnimeMovies()]);
 
   return (
-    <div>
+    <div className="anime-page">
       <BrowseView
         type="tv"
         title="Anime"
@@ -40,7 +40,7 @@ export default async function AnimePage({
         loadMode="anime"
         showGenres={false}
       />
-      <div className="-mt-8">
+      <div className="-mt-4">
         <MediaRow
           title="Anime films"
           type="movie"

@@ -55,7 +55,7 @@ export function BrowseView({
   const infiniteGridKey = `${basePath}?${loadParams.toString()}`;
 
   return (
-    <div className="page-pad pb-12">
+    <div className={`page-pad pb-4 browse-view${showGenres ? "" : " browse-view--no-genres"}`}>
       {showHeader ? (
         <header>
           {eyebrow ? <p className="page-eyebrow">{eyebrow}</p> : null}

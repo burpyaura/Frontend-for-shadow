@@ -28,7 +28,7 @@ export function DownloadsView() {
   }
 
   return (
-    <div className="page-pad pb-12 library-page">
+    <div className="page-pad library-page">
       <header>
         <h1 className="page-title">Downloads</h1>
       </header>

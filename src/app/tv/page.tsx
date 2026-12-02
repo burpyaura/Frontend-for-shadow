@@ -12,7 +12,10 @@ export default async function TVPage() {
   const results = await discover("tv", { sort });
 
   return (
-    <div className="page-pad pb-12">
+    <div className="page-pad series-page">
+      <header>
+        <h1 className="page-title">Series</h1>
+      </header>
       <InfiniteSeriesGrid
         key={sort}
         sort={sort}
