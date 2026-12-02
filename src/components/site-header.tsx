@@ -69,8 +69,6 @@ export function SiteHeader() {
           <input
             type="search"
             name="q"
-            minLength={2}
-            required
             placeholder="Search titles"
             aria-label="Search movies and series"
           />
