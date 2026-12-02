@@ -65,11 +65,20 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <div className="header-actions">
-          <Link href="/search" className="search-btn" aria-label="Search movies and series">
+        <form className="header-search-form" action="/search" method="get" role="search">
+          <input
+            type="search"
+            name="q"
+            minLength={2}
+            required
+            placeholder="Search titles"
+            aria-label="Search movies and series"
+          />
+          <input type="hidden" name="category" value="movie" />
+          <button type="submit" aria-label="Submit search">
             <Search aria-hidden />
-          </Link>
-        </div>
+          </button>
+        </form>
       </div>
 
       <nav className="main-nav" aria-label="Primary">
