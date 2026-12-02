@@ -30,9 +30,7 @@ export function DownloadsView() {
   return (
     <div className="page-pad pb-12 library-page">
       <header>
-        <p className="page-eyebrow">Your library</p>
         <h1 className="page-title">Downloads</h1>
-        <p className="page-desc">Titles you saved for offline watching live here.</p>
       </header>
 
       {entries === null ? (

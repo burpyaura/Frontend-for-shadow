@@ -144,7 +144,6 @@ export function RecentlyViewed() {
       <header className="recent-header">
         <div>
           <h1 className="page-title">Recently viewed</h1>
-          <p className="page-desc">Titles you opened recently.</p>
         </div>
         <button
           type="button"

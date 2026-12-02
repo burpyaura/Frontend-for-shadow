@@ -31,9 +31,7 @@ export default async function AnimePage({
     <div>
       <BrowseView
         type="tv"
-        eyebrow="Discover · Japan"
         title="Anime"
-        description="Seasonal hits and all-time classics straight from Japan — sorted the way you like it."
         results={results}
         genres={[]}
         activeSort={sort ?? "popularity.desc"}

@@ -58,13 +58,7 @@ export default async function MoviesPage({
   return (
     <BrowseView
       type="movie"
-      eyebrow={isCategoryPage ? undefined : "Discover · Films"}
       title={title}
-      description={
-        isCategoryPage
-          ? undefined
-          : "From blockbusters to hidden gems — filter by genre and sort the entire film catalogue."
-      }
       results={results}
       genres={genreList.genres}
       activeGenre={genre}
