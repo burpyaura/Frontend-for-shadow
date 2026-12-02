@@ -10,10 +10,7 @@ export type LibraryEntry = {
   savedAt: number;
 };
 
-export type ProfileInfo = { name: string };
-
 const DOWNLOADS_KEY = "shadowplay:downloads";
-const PROFILE_KEY = "shadowplay:profile";
 const LIKED_PREFIX = "shadowplay:liked:";
 const LIKED_META_PREFIX = "shadowplay:liked-meta:";
 
@@ -66,14 +63,6 @@ export function toggleDownload(entry: LibraryEntry) {
   return !already;
 }
 
-export function readProfile(): ProfileInfo {
-  return readJson<ProfileInfo>(PROFILE_KEY, { name: "" });
-}
-
-export function saveProfile(profile: ProfileInfo) {
-  writeJson(PROFILE_KEY, profile);
-}
-
 export function readLiked(): { type: MediaType; id: number; title: string; posterPath: string | null }[] {
   const liked: { type: MediaType; id: number; title: string; posterPath: string | null }[] = [];
   try {
@@ -107,21 +96,6 @@ export function clearLiked(type: MediaType, id: number) {
   try {
     localStorage.removeItem(`${LIKED_PREFIX}${type}:${id}`);
     localStorage.removeItem(`${LIKED_META_PREFIX}${type}:${id}`);
-  } catch {
-    /* storage unavailable */
-  }
-}
-
-export function clearLibrary() {
-  try {
-    localStorage.removeItem(DOWNLOADS_KEY);
-    localStorage.removeItem(PROFILE_KEY);
-    const keys: string[] = [];
-    for (let index = 0; index < localStorage.length; index += 1) {
-      const key = localStorage.key(index);
-      if (key?.startsWith(LIKED_PREFIX) || key?.startsWith(LIKED_META_PREFIX)) keys.push(key);
-    }
-    keys.forEach((key) => localStorage.removeItem(key));
   } catch {
     /* storage unavailable */
   }
