@@ -80,16 +80,19 @@ export function SiteHeader() {
       </div>
 
       <nav className="main-nav" aria-label="Primary">
-        {NAV_ITEMS.map(({ key, label, href }) => (
-          <Link
-            key={key}
-            href={href}
-            className={cn("nav-link", isActivePath(pathname, href, searchParams) && "is-active")}
-            aria-current={isActivePath(pathname, href, searchParams) ? "page" : undefined}
-          >
-            {label}
-          </Link>
-        ))}
+        {NAV_ITEMS.map(({ key, label, href }) => {
+          const active = isActivePath(pathname, href, searchParams);
+          return (
+            <Link
+              key={key}
+              href={href}
+              className={cn("nav-link", active && "is-active")}
+              aria-current={active ? "page" : undefined}
+            >
+              {label}
+            </Link>
+          );
+        })}
       </nav>
     </header>
   );
