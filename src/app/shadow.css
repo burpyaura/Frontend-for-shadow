@@ -1523,6 +1523,11 @@ body:has(.dedicated-trailer-page) .bottom-nav {
 
 .app:has(.dedicated-search-page) > .header,
 .app:has(.dedicated-search-page) > .genre-chips { display: none !important; }
+
+/* Short Drama: keep the brand bar, drop the browse nav and genre chips. */
+.app:has(.short-drama-page) > .genre-chips { display: none !important; }
+.app:has(.short-drama-page) > .header .main-nav { display: none !important; }
+.short-drama-page .page-pad { padding-top: 18px; }
 .dedicated-search-page { width: 100%; min-height: 100%; }
 .search-screen { width: 100%; padding: 12px var(--pad-x) 26px; }
 .search-topbar { display: flex; align-items: center; gap: 8px; }
