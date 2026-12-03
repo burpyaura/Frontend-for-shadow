@@ -6,8 +6,8 @@ import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { toast } from "sonner";
 import {
-  ArrowUpRight, Check, ChevronRight, Download, Heart, History,
-  Info, Mail, Pencil, RotateCcw, Shield, X,
+  ArrowUpRight, ChevronRight, Download, Heart, History,
+  Info, Mail, RotateCcw, Shield,
 } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
@@ -51,8 +51,6 @@ export function ProfileView() {
   const history = useHistory();
   const settings = useSettings();
   const { theme, setTheme } = useTheme();
-  const [editingName, setEditingName] = useState(false);
-  const [nameDraft, setNameDraft] = useState("Guest");
   const [confirm, setConfirm] = useState<ConfirmAction>(null);
   const [installEvent, setInstallEvent] = useState<AppInstallPrompt | null>(null);
   const [installing, setInstalling] = useState(false);
@@ -60,9 +58,8 @@ export function ProfileView() {
 
   useEffect(() => {
     if (!settings) return;
-    setNameDraft(settings.displayName);
     setTheme(settings.theme);
-  }, [settings?.displayName, settings?.theme, setTheme]);
+  }, [settings?.theme, setTheme]);
 
   useEffect(() => {
     const onPrompt = (event: Event) => {
@@ -75,14 +72,6 @@ export function ProfileView() {
     return () => window.removeEventListener("shadowplay:install-available", onPrompt);
   }, []);
 
-  function saveName() {
-    const displayName = nameDraft.trim() || "Guest";
-    updateSettings({ displayName });
-    setNameDraft(displayName);
-    setEditingName(false);
-    toast.success("Name saved.");
-  }
-
   function applyTheme(value: string) {
     if (value !== "light" && value !== "dark" && value !== "system") return;
     updateSettings({ theme: value });
@@ -93,7 +82,7 @@ export function ProfileView() {
     if (confirm === "history") { clearRecentlyViewed(); toast.success("History cleared."); }
     if (confirm === "liked") { clearLiked(); toast.success("Liked titles cleared."); }
     if (confirm === "downloads") { clearDownloads(); toast.success("Downloads cleared."); }
-    if (confirm === "reset") { resetLibrary(); setTheme("light"); setNameDraft("Guest"); toast.success("Library reset."); }
+    if (confirm === "reset") { resetLibrary(); setTheme("light"); toast.success("Library reset."); }
     setConfirm(null);
   }
 
@@ -118,32 +107,11 @@ export function ProfileView() {
     history: { title: "Clear viewing history?", description: "This removes every title from your recently viewed history." },
     liked: { title: "Clear liked titles?", description: "This removes all titles saved in your Liked collection." },
     downloads: { title: "Clear downloads?", description: "This removes all saved items from your Downloads list." },
-    reset: { title: "Reset everything?", description: "This clears downloads, liked titles, viewing history and settings. Your display name will return to Guest." },
+    reset: { title: "Reset everything?", description: "This clears downloads, liked titles, viewing history and settings." },
   };
 
   return (
     <div className="profile-page profile-redesign">
-      <header className="library-profile-header" aria-label="Profile">
-        <span className="library-avatar" aria-hidden>{(settings?.displayName || "Guest").trim().charAt(0).toUpperCase() || "G"}</span>
-        <div className="library-name-wrap">
-          {editingName ? (
-            <form className="library-name-form" onSubmit={(event) => { event.preventDefault(); saveName(); }}>
-              <label className="sr-only" htmlFor="library-display-name">Display name</label>
-              <input id="library-display-name" value={nameDraft} maxLength={32} autoFocus onChange={(event) => setNameDraft(event.target.value)} />
-              <button type="submit" className="library-name-save" aria-label="Save display name"><Check size={ICON_SIZE} strokeWidth={1.8} /></button>
-              <button type="button" className="library-name-cancel" aria-label="Cancel editing name" onClick={() => { setEditingName(false); setNameDraft(settings?.displayName || "Guest"); }}><X size={ICON_SIZE} strokeWidth={1.8} /></button>
-            </form>
-          ) : (
-            <>
-              <h1>{settings?.displayName || "Guest"}</h1>
-              <button type="button" className="library-edit-name" onClick={() => setEditingName(true)}>
-                Edit name <Pencil size={ICON_SIZE} strokeWidth={1.8} aria-hidden />
-              </button>
-            </>
-          )}
-        </div>
-      </header>
-
       <nav className="library-stats" aria-label="Your library">
         <button type="button" onClick={() => scrollToSection("liked")}><strong>{liked?.length ?? 0}</strong><span>Liked</span></button>
         <button type="button" disabled={!history?.length} onClick={() => scrollToSection("history")}><strong>{history?.length ?? 0}</strong><span>History</span></button>

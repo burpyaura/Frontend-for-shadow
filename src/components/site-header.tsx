@@ -23,6 +23,8 @@ function BrandMark() {
 
 export function SiteHeader({ showNav = true }: { showNav?: boolean }) {
   const pathname = usePathname();
+  if (pathname === "/profile" || pathname.startsWith("/profile/")) return null;
+
   const navVisible =
     showNav &&
     !NO_NAV_PATHS.some(
