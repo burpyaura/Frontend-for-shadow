@@ -58,7 +58,31 @@
   </defs>
 
   <!-- ===== dimensional extrusion ===== -->
-  <g transform="translate(14 18)" fill="#28080d" stroke="#28080d" stroke-linejoin="round" stroke-linecap="round">
+  <g transform="translate(25 30)" fill="#21070b" stroke="#21070b" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#hook" stroke-width="8"/>
+    <use href="#block" stroke-width="8"/>
+    <use href="#shard" stroke-width="6"/>
+    <use href="#strip" stroke-width="5"/>
+    <use href="#bowl" stroke-width="8"/>
+    <use href="#play" stroke-width="8"/>
+  </g>
+  <g transform="translate(21 25)" fill="#321015" stroke="#321015" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#hook" stroke-width="8"/>
+    <use href="#block" stroke-width="8"/>
+    <use href="#shard" stroke-width="6"/>
+    <use href="#strip" stroke-width="5"/>
+    <use href="#bowl" stroke-width="8"/>
+    <use href="#play" stroke-width="8"/>
+  </g>
+  <g transform="translate(17 20)" fill="#481319" stroke="#481319" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#hook" stroke-width="8"/>
+    <use href="#block" stroke-width="8"/>
+    <use href="#shard" stroke-width="6"/>
+    <use href="#strip" stroke-width="5"/>
+    <use href="#bowl" stroke-width="8"/>
+    <use href="#play" stroke-width="8"/>
+  </g>
+  <g transform="translate(14 17)" fill="#5a191c" stroke="#5a191c" stroke-linejoin="round" stroke-linecap="round">
     <use href="#hook" stroke-width="8"/>
     <use href="#block" stroke-width="8"/>
     <use href="#shard" stroke-width="6"/>
