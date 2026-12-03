@@ -146,32 +146,26 @@ export function ProfileView() {
 
       <nav className="library-stats" aria-label="Your library">
         <button type="button" onClick={() => scrollToSection("liked")}><strong>{liked?.length ?? 0}</strong><span>Liked</span></button>
-        <button type="button" disabled={history !== null && history.length === 0} onClick={() => scrollToSection("history")}><strong>{history?.length ?? 0}</strong><span>History</span></button>
+        <button type="button" disabled={!history?.length} onClick={() => scrollToSection("history")}><strong>{history?.length ?? 0}</strong><span>History</span></button>
       </nav>
 
-      {history === null || recentItems.length > 0 ? <section className="profile-section" id="history" aria-labelledby="history-title">
+      {recentItems.length > 0 ? <section className="profile-section" id="history" aria-labelledby="history-title">
         <div className="profile-section-heading">
           <h2 id="history-title">Recently viewed</h2>
           <div className="profile-heading-actions">
-            {(history?.length ?? 0) > 0 ? <button type="button" className="profile-text-action" onClick={() => setConfirm("history")}>Clear</button> : null}
+            <button type="button" className="profile-text-action" onClick={() => setConfirm("history")}>Clear</button>
             <Link href="/trending" className="profile-see-all">See all <ChevronRight size={ICON_SIZE} strokeWidth={1.8} aria-hidden /></Link>
           </div>
         </div>
-        {history === null ? (
-          <div className="profile-poster-row profile-poster-skeleton" aria-label="Loading recent titles">
-            {Array.from({ length: 4 }, (_, index) => <span key={index} />)}
-          </div>
-        ) : recentItems.length ? (
-          <div className="profile-poster-row">
-            {recentItems.map((entry: RecentEntry) => (
-              <Link href={`/title/${entry.type}/${entry.id}/trailer`} className="profile-poster-card" key={`${entry.type}-${entry.id}`}>
-                <Poster path={entry.posterPath} title={entry.title} dataSaver={dataSaver} />
-                <span className="profile-poster-title">{entry.title}</span>
-                <span className="profile-poster-meta">{timeLabel(entry.viewedAt)}</span>
-              </Link>
-            ))}
-          </div>
-        ) : null}
+        <div className="profile-poster-row">
+          {recentItems.map((entry: RecentEntry) => (
+            <Link href={`/title/${entry.type}/${entry.id}/trailer`} className="profile-poster-card" key={`${entry.type}-${entry.id}`}>
+              <Poster path={entry.posterPath} title={entry.title} dataSaver={dataSaver} />
+              <span className="profile-poster-title">{entry.title}</span>
+              <span className="profile-poster-meta">{timeLabel(entry.viewedAt)}</span>
+            </Link>
+          ))}
+        </div>
       </section> : null}
 
       <section className="profile-section" id="liked" aria-labelledby="liked-title">
