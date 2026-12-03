@@ -810,22 +810,26 @@ button,
   filter: drop-shadow(0 0 9px rgba(255, 55, 104, 0.45));
 }
 
-.nav-item.is-active .nav-icon.lucide-house path,
-.nav-item.is-active .nav-icon.lucide-house polyline,
-.nav-item.is-active .nav-icon.lucide-house line {
+.nav-item.is-active .nav-icon path,
+.nav-item.is-active .nav-icon line,
+.nav-item.is-active .nav-icon polyline,
+.nav-item.is-active .nav-icon rect,
+.nav-item.is-active .nav-icon circle {
   stroke-dasharray: 1000;
   stroke-dashoffset: 1000;
-  animation: home-icon-line-draw 0.65s ease-out forwards;
+  animation: nav-icon-line-draw 0.65s ease-out forwards;
 }
 
-@keyframes home-icon-line-draw {
+@keyframes nav-icon-line-draw {
   to { stroke-dashoffset: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nav-item.is-active .nav-icon.lucide-house path,
-  .nav-item.is-active .nav-icon.lucide-house polyline,
-  .nav-item.is-active .nav-icon.lucide-house line {
+  .nav-item.is-active .nav-icon path,
+  .nav-item.is-active .nav-icon line,
+  .nav-item.is-active .nav-icon polyline,
+  .nav-item.is-active .nav-icon rect,
+  .nav-item.is-active .nav-icon circle {
     animation: none;
     stroke-dasharray: none;
     stroke-dashoffset: 0;
