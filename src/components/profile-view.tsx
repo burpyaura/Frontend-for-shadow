@@ -149,15 +149,15 @@ export function ProfileView() {
         <button type="button" disabled={!history?.length} onClick={() => scrollToSection("history")}><strong>{history?.length ?? 0}</strong><span>History</span></button>
       </nav>
 
-      {recentItems.length > 0 ? <section className="profile-section" id="history" aria-labelledby="history-title">
+      <section className="profile-section" id="history" aria-labelledby="history-title">
         <div className="profile-section-heading">
           <h2 id="history-title">Recently viewed</h2>
           <div className="profile-heading-actions">
-            <button type="button" className="profile-text-action" onClick={() => setConfirm("history")}>Clear</button>
+            {recentItems.length > 0 ? <button type="button" className="profile-text-action" onClick={() => setConfirm("history")}>Clear</button> : null}
             <Link href="/trending" className="profile-see-all">See all <ChevronRight size={ICON_SIZE} strokeWidth={1.8} aria-hidden /></Link>
           </div>
         </div>
-        <div className="profile-poster-row">
+        {recentItems.length > 0 ? <div className="profile-poster-row">
           {recentItems.map((entry: RecentEntry) => (
             <Link href={`/title/${entry.type}/${entry.id}/trailer`} className="profile-poster-card" key={`${entry.type}-${entry.id}`}>
               <Poster path={entry.posterPath} title={entry.title} dataSaver={dataSaver} />
@@ -165,8 +165,8 @@ export function ProfileView() {
               <span className="profile-poster-meta">{timeLabel(entry.viewedAt)}</span>
             </Link>
           ))}
-        </div>
-      </section> : null}
+        </div> : null}
+      </section>
 
       <section className="profile-section" id="liked" aria-labelledby="liked-title">
         <div className="profile-section-heading"><h2 id="liked-title">Liked titles</h2>{liked && liked.length > 0 ? <span className="profile-count">{liked.length}</span> : null}</div>
