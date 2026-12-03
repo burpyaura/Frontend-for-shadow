@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Download, Play, Trash2 } from "lucide-react";
 import { posterUrl } from "@/lib/tmdb-shared";
-import { readDownloads, removeDownload, type LibraryEntry } from "@/lib/library";
+import { readDownloads, removeDownload, useDownloads, useSettings, type LibraryEntry } from "@/lib/library";
 
 function savedLabel(timestamp: number) {
   const days = Math.floor((Date.now() - timestamp) / 86_400_000);
@@ -16,11 +16,13 @@ function savedLabel(timestamp: number) {
 }
 
 export function DownloadsView() {
+  const storedEntries = useDownloads();
+  const settings = useSettings();
   const [entries, setEntries] = useState<LibraryEntry[] | null>(null);
 
   useEffect(() => {
-    setEntries(readDownloads());
-  }, []);
+    setEntries(storedEntries);
+  }, [storedEntries]);
 
   function remove(entry: LibraryEntry) {
     removeDownload(entry.type, entry.id);
@@ -46,7 +48,7 @@ export function DownloadsView() {
           </p>
           <ul className="library-list">
             {entries.map((entry) => {
-              const poster = posterUrl(entry.posterPath, "w185");
+              const poster = posterUrl(entry.posterPath, settings?.dataSaver ? "w92" : "w185");
               return (
               <li key={`${entry.type}-${entry.id}`} className="library-row">
                 <Link href={`/title/${entry.type}/${entry.id}/trailer`} className="library-row-main">

@@ -1,8 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Star } from "lucide-react";
 import type { MediaItem, MediaType } from "@/lib/tmdb-shared";
-import { displayTitle, itemType, posterUrl, releaseYear } from "@/lib/tmdb-shared";
+import { displayTitle, itemType, releaseYear } from "@/lib/tmdb-shared";
+import { SettingsPoster } from "@/components/settings-poster";
 
 const GENRE_NAMES: Record<number, string> = {
   28: "Action",
@@ -48,7 +48,6 @@ export function MediaCard({
   prefetch?: boolean;
 }) {
   const mediaType = itemType(item, type);
-  const poster = posterUrl(item.poster_path, "w342");
   const year = releaseYear(item);
   const rating = item.vote_average > 0 ? item.vote_average.toFixed(1) : null;
   const genre = firstGenre(item);
@@ -60,17 +59,7 @@ export function MediaCard({
       className={`movie-card${className ? ` ${className}` : ""}`}
     >
       <div className="poster">
-        {poster ? (
-          <Image
-            src={poster}
-            alt={displayTitle(item)}
-            fill
-            sizes={sizes}
-            className="object-cover"
-          />
-        ) : (
-          <span className="poster-fallback">{displayTitle(item)}</span>
-        )}
+        <SettingsPoster path={item.poster_path} title={displayTitle(item)} sizes={sizes} className="object-cover" />
         <div className="poster-badges">
           <span className="card-badge">{genre ?? (mediaType === "movie" ? "Movie" : "Series")}</span>
           {rating ? (

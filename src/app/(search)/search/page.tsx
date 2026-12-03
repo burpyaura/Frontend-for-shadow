@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Star } from "lucide-react";
 import {
@@ -13,8 +12,9 @@ import {
   type MediaType,
   type Paged,
 } from "@/lib/tmdb";
-import { displayTitle, itemType, posterUrl } from "@/lib/tmdb-shared";
+import { displayTitle, itemType } from "@/lib/tmdb-shared";
 import { SearchControls, type SearchCategory } from "@/components/search-controls";
+import { SettingsPoster } from "@/components/settings-poster";
 
 export const metadata: Metadata = {
   title: "Search",
@@ -115,7 +115,6 @@ export default async function SearchPage({
                 {results.map(({ item, details }, index) => {
                   const type = itemType(item, fallbackType);
                   const title = displayTitle(item);
-                  const poster = posterUrl(item.poster_path, "w342");
                   const year = (item.release_date || item.first_air_date || "").slice(0, 4);
                   const country = details?.production_countries?.[0]?.name ?? countryName(details?.origin_country?.[0] ?? item.origin_country?.[0]);
                   const genre = details?.genres?.[0]?.name;
@@ -124,7 +123,7 @@ export default async function SearchPage({
                     <li key={`${type}-${item.id}`}>
                       <Link href={`/title/${type}/${item.id}/trailer`} className="search-result-item">
                         <span className="search-result-poster">
-                          {poster ? <Image src={poster} alt={title} fill sizes="76px" className="object-cover" /> : <span>{title}</span>}
+                          <SettingsPoster path={item.poster_path} title={title} sizes="76px" className="object-cover" />
                         </span>
                         <span className="search-result-copy">
                           <span className="search-result-title">{title}</span>

@@ -9,7 +9,7 @@ export function ThemeProvider({ children, ...props }: ComponentProps<typeof Next
       attribute={["class", "data-theme"]}
       defaultTheme="light"
       storageKey="shadow-play-theme-v2"
-      enableSystem={false}
+      enableSystem
       disableTransitionOnChange
       {...props}
     >

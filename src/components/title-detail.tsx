@@ -27,6 +27,7 @@ import {
   isLiked,
   setLiked as persistLiked,
   toggleDownload,
+  useSettings,
 } from "@/lib/library";
 
 function languageName(code: string) {
@@ -81,6 +82,7 @@ export function TitleDetail({
   const [playingKey, setPlayingKey] = useState(showTrailerPlayer ? trailerKey : null);
   const [liked, setLiked] = useState(false);
   const [downloaded, setDownloaded] = useState(false);
+  const settings = useSettings();
 
   const seasons = useMemo(
     () => (details.seasons ?? []).filter((season) => season.season_number > 0),
@@ -92,9 +94,11 @@ export function TitleDetail({
   const runtime = type === "movie" ? runtimeText(details.runtime) : null;
   const country = details.production_countries?.[0]?.name;
   const genre = details.genres?.[0]?.name;
+  const imageSize = settings?.dataSaver ? "w300" : "w780";
   const image = activeEpisode?.still_path
-    ? posterUrl(activeEpisode.still_path, "w780")
-    : posterUrl(details.backdrop_path ?? details.poster_path, "w780");
+    ? posterUrl(activeEpisode.still_path, imageSize)
+    : posterUrl(details.backdrop_path ?? details.poster_path, imageSize);
+  const autoplay = settings?.autoplayTrailers ?? true;
   const languageOptions = useMemo(() => {
     const languages = details.spoken_languages ?? [];
     if (languages.length) return languages.map((item) => ({ code: item.iso_639_1, label: item.english_name || item.name }));
@@ -270,7 +274,7 @@ export function TitleDetail({
         {playingKey ? (
           <iframe
             key={playingKey}
-            src={`https://www.youtube-nocookie.com/embed/${playingKey}?controls=1&rel=0&playsinline=1`}
+            src={`https://www.youtube-nocookie.com/embed/${playingKey}?controls=1&rel=0&playsinline=1${autoplay ? "&autoplay=1" : ""}`}
             title={`${activeEpisode?.name ?? title} trailer`}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
@@ -367,7 +371,7 @@ export function TitleDetail({
             <div className="recommendation-row" aria-label="Recommended titles">
               {recommendations.map((item) => {
                 const itemTitle = displayTitle(item);
-                const poster = posterUrl(item.poster_path, "w342");
+                const poster = posterUrl(item.poster_path, settings?.dataSaver ? "w185" : "w342");
                 return (
                   <Link href={`/title/${type}/${item.id}/trailer`} className="recommendation-card" key={item.id}>
                     <div className="recommendation-poster">

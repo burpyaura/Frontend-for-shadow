@@ -10,6 +10,7 @@ import {
   readRecentlyViewed,
   removeRecentlyViewed,
   type RecentEntry,
+  useSettings,
 } from "@/lib/library";
 
 const FILTERS = [
@@ -57,6 +58,7 @@ function RecentPoster({ src, title }: { src: string | null; title: string }) {
 }
 
 export function RecentlyViewed() {
+  const settings = useSettings();
   const [history, setHistory] = useState<RecentEntry[]>([]);
   const [filter, setFilter] = useState<Filter>("all");
   const [ready, setReady] = useState(false);
@@ -115,7 +117,7 @@ export function RecentlyViewed() {
                 href={`/title/${type}/${id}/trailer`}
                 className="recent-row-main"
               >
-                <RecentPoster src={posterUrl(posterPath, "w185")} title={title} />
+                <RecentPoster src={posterUrl(posterPath, settings?.dataSaver ? "w92" : "w185")} title={title} />
                 <span className="recent-row-info">
                   <span className="recent-row-title">{title}</span>
                   <span className="recent-row-meta">

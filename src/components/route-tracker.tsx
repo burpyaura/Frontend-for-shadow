@@ -5,6 +5,14 @@ import { usePathname } from "next/navigation";
 
 const PREV_KEY = "shadow-play:prev-path";
 const CURRENT_KEY = "shadow-play:current-path";
+export type AppInstallPrompt = Event & {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
+};
+let deferredInstallPrompt: AppInstallPrompt | null = null;
+
+export function getDeferredInstallPrompt() { return deferredInstallPrompt; }
+export function clearDeferredInstallPrompt() { deferredInstallPrompt = null; }
 
 export function RouteTracker() {
   const pathname = usePathname();
@@ -21,6 +29,16 @@ export function RouteTracker() {
       /* storage unavailable */
     }
   }, [pathname]);
+
+  useEffect(() => {
+    const captureInstallPrompt = (event: Event) => {
+      event.preventDefault();
+      deferredInstallPrompt = event as AppInstallPrompt;
+      window.dispatchEvent(new CustomEvent("shadowplay:install-available", { detail: event }));
+    };
+    window.addEventListener("beforeinstallprompt", captureInstallPrompt);
+    return () => window.removeEventListener("beforeinstallprompt", captureInstallPrompt);
+  }, []);
 
   return null;
 }

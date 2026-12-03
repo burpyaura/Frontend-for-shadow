@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Play } from "lucide-react";
 import type { MediaItem } from "@/lib/tmdb-shared";
 import { displayTitle, itemType } from "@/lib/tmdb-shared";
+import { useSettings } from "@/lib/library";
 
 const INTERVAL = 5000;
 
@@ -14,6 +15,7 @@ export function Hero({ items }: { items: MediaItem[] }) {
   const [visible, setVisible] = useState(true);
   const [tabVisible, setTabVisible] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const settings = useSettings();
   const heroRef = useRef<HTMLElement>(null);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
   const suppressClick = useRef(false);
@@ -48,12 +50,12 @@ export function Hero({ items }: { items: MediaItem[] }) {
   }, []);
 
   useEffect(() => {
-    if (count < 2 || reducedMotion || !visible || !tabVisible) return;
+    if (count < 2 || reducedMotion || settings?.dataSaver || !visible || !tabVisible) return;
     const timer = window.setInterval(() => {
       setCurrent((index) => (index + 1) % count);
     }, INTERVAL);
     return () => window.clearInterval(timer);
-  }, [count, reducedMotion, tabVisible, visible]);
+  }, [count, reducedMotion, settings?.dataSaver, tabVisible, visible]);
 
   useEffect(
     () => () => {
@@ -114,9 +116,9 @@ export function Hero({ items }: { items: MediaItem[] }) {
       >
         {items.map((slide, index) => {
           const backdrop = slide.backdrop_path
-            ? `https://image.tmdb.org/t/p/w780${slide.backdrop_path}`
+            ? `https://image.tmdb.org/t/p/${settings?.dataSaver ? "w300" : "w780"}${slide.backdrop_path}`
             : slide.poster_path
-              ? `https://image.tmdb.org/t/p/w780${slide.poster_path}`
+              ? `https://image.tmdb.org/t/p/${settings?.dataSaver ? "w185" : "w780"}${slide.poster_path}`
               : null;
           const active = index === current;
           return (
