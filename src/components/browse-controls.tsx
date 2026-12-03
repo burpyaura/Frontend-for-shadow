@@ -1,7 +1,8 @@
 "use client";
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { ArrowUpDown } from "lucide-react";
+import { clearListStates } from "@/lib/list-state";
 import {
   Select,
   SelectContent,
@@ -13,19 +14,23 @@ import {
 export function SortSelect({
   value,
   options,
+  basePath,
+  currentParams,
 }: {
   value: string;
   options: { value: string; label: string }[];
+  basePath: string;
+  currentParams: string;
 }) {
   const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
 
   function onChange(next: string) {
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(currentParams);
     params.set("sort", next);
     params.delete("page");
-    router.push(`${pathname}?${params.toString()}`, { scroll: true });
+    clearListStates(`${basePath}?`);
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    router.push(`${basePath}?${params.toString()}`, { scroll: true });
   }
 
   return (

@@ -1,24 +1,17 @@
 import type { Metadata } from "next";
-import { Geist, Inter } from "next/font/google";
+import { Inter } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import "./shadow.css";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { SiteHeader } from "@/components/site-header";
-import { BottomNav } from "@/components/bottom-nav";
-import { GenreChips } from "@/components/genre-chips";
 import { ThemeProvider } from "@/components/theme-provider";
 import { RouteTracker } from "@/components/route-tracker";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -37,9 +30,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${inter.variable} antialiased`}
-      >
+      <body className={`${inter.variable} antialiased`}>
         <ThemeProvider>
           <TooltipProvider>
             <RouteTracker />
@@ -48,12 +39,7 @@ export default function RootLayout({
               <span className="fx-streak fx-streak--2" />
               <span className="fx-streak fx-streak--3" />
             </div>
-            <div className="app">
-              <SiteHeader />
-              <GenreChips />
-              <main className="flex-1">{children}</main>
-            </div>
-            <BottomNav />
+            {children}
             <Toaster />
           </TooltipProvider>
         </ThemeProvider>

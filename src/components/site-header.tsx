@@ -1,42 +1,12 @@
 "use client";
 
-import { usePathname, useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 import Link from "next/link";
-import { Search } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { usePathname } from "next/navigation";
+import { HeaderSearch } from "@/components/header-search";
+import { HeaderNav, HeaderNavFallback } from "@/components/header-nav";
 
-const NAV_ITEMS = [
-  { key: "movies", label: "Movies", href: "/movies" },
-  { key: "series", label: "Series", href: "/tv" },
-  { key: "anime", label: "Anime", href: "/anime" },
-  { key: "bollywood", label: "Bollywood Movies", href: "/movies?language=hi" },
-  { key: "tollywood", label: "Tollywood Movies", href: "/movies?language=te" },
-  { key: "hollywood", label: "Hollywood Movies", href: "/movies?language=en" },
-  { key: "drama", label: "Drama", href: "/movies?genre=18" },
-  { key: "cartoon", label: "Cartoon", href: "/movies?genre=16&category=cartoon" },
-  { key: "animation", label: "Animation", href: "/movies?genre=16&category=animation" },
-  { key: "education", label: "Education", href: "/movies?genre=99&category=education" },
-] as const;
-
-function isActivePath(pathname: string, href: string, currentParams: URLSearchParams) {
-  const [hrefPath, hrefQuery] = href.split("?");
-  const matchesPath =
-    hrefPath === "/"
-      ? pathname === "/"
-      : pathname === hrefPath || pathname.startsWith(`${hrefPath}/`);
-  if (!matchesPath) return false;
-
-  if (hrefQuery) {
-    return [...new URLSearchParams(hrefQuery)].every(
-      ([key, value]) => currentParams.get(key) === value,
-    );
-  }
-
-  if (hrefPath === "/movies") {
-    return !["genre", "language", "category"].some((key) => currentParams.has(key));
-  }
-  return true;
-}
+const NO_NAV_PATHS = ["/trending", "/profile", "/downloads"];
 
 function BrandMark() {
   return (
@@ -51,9 +21,13 @@ function BrandMark() {
   );
 }
 
-export function SiteHeader() {
+export function SiteHeader({ showNav = true }: { showNav?: boolean }) {
   const pathname = usePathname();
-  const searchParams = useSearchParams();
+  const navVisible =
+    showNav &&
+    !NO_NAV_PATHS.some(
+      (path) => pathname === path || pathname.startsWith(`${path}/`),
+    );
 
   return (
     <header className="header">
@@ -65,35 +39,14 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <form className="header-search-form" action="/search" method="get" role="search">
-          <input
-            type="search"
-            name="q"
-            placeholder="Search titles"
-            aria-label="Search movies and series"
-          />
-          <input type="hidden" name="category" value="movie" />
-          <button type="submit" aria-label="Submit search">
-            <Search aria-hidden />
-          </button>
-        </form>
+        <HeaderSearch />
       </div>
 
-      <nav className="main-nav" aria-label="Primary">
-        {NAV_ITEMS.map(({ key, label, href }) => {
-          const active = isActivePath(pathname, href, searchParams);
-          return (
-            <Link
-              key={key}
-              href={href}
-              className={cn("nav-link", active && "is-active")}
-              aria-current={active ? "page" : undefined}
-            >
-              {label}
-            </Link>
-          );
-        })}
-      </nav>
+      {navVisible ? (
+        <Suspense fallback={<HeaderNavFallback />}>
+          <HeaderNav />
+        </Suspense>
+      ) : null}
     </header>
   );
 }

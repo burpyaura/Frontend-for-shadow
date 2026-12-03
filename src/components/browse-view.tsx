@@ -1,6 +1,6 @@
-import Link from "next/link";
 import type { Genre, MediaType, Paged, MediaItem } from "@/lib/tmdb-shared";
-import { InfiniteBrowseGrid } from "@/components/infinite-browse-grid";
+import { InfiniteGrid } from "@/components/infinite-grid";
+import { GenreChipLink } from "@/components/genre-chip-link";
 import { SortSelect } from "@/components/browse-controls";
 import { cn } from "@/lib/utils";
 
@@ -67,31 +67,38 @@ export function BrowseView({
       <div className="chip-row items-center">
         {showGenres ? (
           <>
-            <Link href={genreHref()} className={cn("chip", !activeGenre && "is-active")}>
+            <GenreChipLink href={genreHref()} basePath={basePath} className={cn("chip", !activeGenre && "is-active")}>
               All
-            </Link>
+            </GenreChipLink>
             {genres.map((genre) => (
-              <Link
+              <GenreChipLink
                 key={genre.id}
                 href={genreHref(genre.id)}
+                basePath={basePath}
                 className={cn("chip", activeGenre === String(genre.id) && "is-active")}
               >
                 {genre.name}
-              </Link>
+              </GenreChipLink>
             ))}
           </>
         ) : null}
-        <SortSelect value={activeSort} options={sortOptions} />
+        <SortSelect
+          value={activeSort}
+          options={sortOptions}
+          basePath={basePath}
+          currentParams={currentParams.toString()}
+        />
       </div>
 
       <div className="mt-6">
-        <InfiniteBrowseGrid
+        <InfiniteGrid
           key={infiniteGridKey}
           initialPage={results.page}
           initialResults={results.results}
           initialTotalPages={results.total_pages}
           type={type}
           queryParams={loadParams.toString()}
+          storageKey={infiniteGridKey}
         />
       </div>
     </div>

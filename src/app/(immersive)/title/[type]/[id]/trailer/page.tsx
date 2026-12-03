@@ -3,11 +3,11 @@ import { notFound } from "next/navigation";
 import {
   cleanResults,
   getMediaDetails,
-  getTvSeason,
   type MediaDetails,
   type MediaType,
 } from "@/lib/tmdb";
 import { TitleDetail } from "@/components/title-detail";
+import { BackButton } from "@/components/back-button";
 
 interface PageProps {
   params: Promise<{ type: string; id: string }>;
@@ -49,20 +49,13 @@ export default async function TrailerPage({ params }: PageProps) {
       ? details.recommendations.results
       : details.similar?.results) ?? [],
   ).slice(0, 14);
-  const firstSeason = type === "tv"
-    ? details.seasons?.find((season) => season.season_number > 0)
-    : undefined;
-  const initialEpisodes = firstSeason
-    ? await getTvSeason(id, firstSeason.season_number).then((season) => season.episodes ?? []).catch(() => [])
-    : [];
-
   return (
     <main className="dedicated-trailer-page">
+      <BackButton className="trailer-back" label="Back to browse" />
       <TitleDetail
         details={details}
         type={type}
         recommendations={recommendations}
-        initialEpisodes={initialEpisodes}
         showTrailerPlayer
         trailerKey={trailerKey}
       />

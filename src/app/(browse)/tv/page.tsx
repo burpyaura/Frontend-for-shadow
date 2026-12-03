@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { discover } from "@/lib/tmdb";
-import { InfiniteSeriesGrid } from "@/components/infinite-series-grid";
+import { InfiniteGrid } from "@/components/infinite-grid";
 
 export const metadata: Metadata = {
   title: "Series",
@@ -16,12 +16,14 @@ export default async function TVPage() {
       <header>
         <h1 className="page-title">Series</h1>
       </header>
-      <InfiniteSeriesGrid
+      <InfiniteGrid
         key={sort}
-        sort={sort}
         initialPage={results.page}
         initialResults={results.results}
         initialTotalPages={results.total_pages}
+        type="tv"
+        queryParams={new URLSearchParams({ type: "tv", sort }).toString()}
+        storageKey={`/tv?type=tv&sort=${sort}`}
       />
     </div>
   );

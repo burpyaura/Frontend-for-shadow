@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Mic, Search } from "lucide-react";
-import { hasInAppHistory } from "@/components/route-tracker";
+import { Mic, Search } from "lucide-react";
+import { BackButton } from "@/components/back-button";
 
 export type SearchCategory = "movie" | "series" | "anime" | "short-tv";
 
@@ -118,17 +118,7 @@ export function SearchControls({
   return (
     <div className="search-controls">
       <div className="search-topbar">
-        <button
-          type="button"
-          className="search-back"
-          aria-label="Go back"
-          onClick={() => {
-            if (hasInAppHistory()) router.back();
-            else router.push("/");
-          }}
-        >
-          <ArrowLeft aria-hidden />
-        </button>
+        <BackButton className="search-back" />
 
         <form className="search-main-form" action="/search" method="get" role="search" onSubmit={submit}>
           <Search className="search-main-icon" aria-hidden />

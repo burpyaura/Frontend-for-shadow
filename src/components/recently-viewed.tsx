@@ -2,11 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Trash2, X } from "lucide-react";
-import { posterUrl, type MediaItem, type MediaType } from "@/lib/tmdb-shared";
-
-type RecentEntry = { item: MediaItem; type: MediaType; viewed: string };
+import { posterUrl } from "@/lib/tmdb-shared";
+import {
+  clearRecentlyViewed,
+  readRecentlyViewed,
+  removeRecentlyViewed,
+  type RecentEntry,
+} from "@/lib/library";
 
 const FILTERS = [
   { value: "all", label: "All" },
@@ -15,6 +19,21 @@ const FILTERS = [
 ] as const;
 
 type Filter = (typeof FILTERS)[number]["value"];
+
+function viewedLabel(timestamp: number) {
+  if (!timestamp) return "recently";
+  const minutes = Math.floor((Date.now() - timestamp) / 60_000);
+  if (minutes < 1) return "just now";
+  if (minutes < 60) return `${minutes}m ago`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours}h ago`;
+  const days = Math.floor(hours / 24);
+  if (days < 7) return `${days}d ago`;
+  return new Date(timestamp).toLocaleDateString(undefined, {
+    month: "short",
+    day: "numeric",
+  });
+}
 
 function RecentPoster({ src, title }: { src: string | null; title: string }) {
   const [failed, setFailed] = useState(false);
@@ -40,6 +59,12 @@ function RecentPoster({ src, title }: { src: string | null; title: string }) {
 export function RecentlyViewed() {
   const [history, setHistory] = useState<RecentEntry[]>([]);
   const [filter, setFilter] = useState<Filter>("all");
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    setHistory(readRecentlyViewed());
+    setReady(true);
+  }, []);
 
   const visible = useMemo(
     () => history.filter((entry) => filter === "all" || entry.type === filter),
@@ -53,7 +78,14 @@ export function RecentlyViewed() {
           <h1 className="page-title">Recently viewed</h1>
         </div>
         {history.length ? (
-          <button type="button" className="recent-clear" onClick={() => setHistory([])}>
+          <button
+            type="button"
+            className="recent-clear"
+            onClick={() => {
+              clearRecentlyViewed();
+              setHistory([]);
+            }}
+          >
             <Trash2 aria-hidden />
             Clear
           </button>
@@ -77,43 +109,42 @@ export function RecentlyViewed() {
 
       {visible.length ? (
         <section className="recent-list" aria-label="Recently viewed titles">
-          {visible.map(({ item, type, viewed }) => {
-            const title = item.title || item.name || "Untitled";
-            const year = (item.release_date || item.first_air_date || "").slice(0, 4);
-
-            return (
-              <div className="recent-row" key={item.id}>
-                <Link href={`/title/${type}/${item.id}/trailer`} className="recent-row-main">
-                  <RecentPoster src={posterUrl(item.poster_path)} title={title} />
-                  <span className="recent-row-info">
-                    <span className="recent-row-title">{title}</span>
-                    <span className="recent-row-meta">
-                      {type === "movie" ? "Movie" : "Series"}
-                      {year ? ` · ${year}` : ""} · {viewed}
-                    </span>
+          {visible.map(({ id, type, title, posterPath, year, viewedAt }) => (
+            <div className="recent-row" key={`${type}-${id}`}>
+              <Link
+                href={`/title/${type}/${id}/trailer`}
+                className="recent-row-main"
+              >
+                <RecentPoster src={posterUrl(posterPath, "w185")} title={title} />
+                <span className="recent-row-info">
+                  <span className="recent-row-title">{title}</span>
+                  <span className="recent-row-meta">
+                    {type === "movie" ? "Movie" : "Series"}
+                    {year ? ` · ${year}` : ""} · {viewedLabel(viewedAt)}
                   </span>
-                </Link>
-                <button
-                  type="button"
-                  className="recent-remove"
-                  aria-label={`Remove ${title}`}
-                  onClick={() =>
-                    setHistory((current) =>
-                      current.filter((entry) => entry.item.id !== item.id),
-                    )
-                  }
-                >
-                  <X aria-hidden />
-                </button>
-              </div>
-            );
-          })}
+                </span>
+              </Link>
+              <button
+                type="button"
+                className="recent-remove"
+                aria-label={`Remove ${title}`}
+                onClick={() => {
+                  removeRecentlyViewed(type, id);
+                  setHistory(readRecentlyViewed());
+                }}
+              >
+                <X aria-hidden />
+              </button>
+            </div>
+          ))}
         </section>
       ) : (
         <p className="recent-empty">
-          {history.length
-            ? "Nothing under this filter."
-            : "No recently viewed titles yet."}
+          {!ready
+            ? "Loading your history…"
+            : history.length
+              ? "Nothing under this filter."
+              : "No recently viewed titles yet."}
         </p>
       )}
     </div>

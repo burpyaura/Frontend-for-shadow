@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
-import { getAnime, getAnimeMovies, type DiscoverOptions } from "@/lib/tmdb";
+import { Suspense } from "react";
+import {
+  cleanResults,
+  getAnime,
+  getAnimeMovies,
+  type DiscoverOptions,
+} from "@/lib/tmdb";
 import { BrowseView } from "@/components/browse-view";
 import { MediaRow } from "@/components/media-row";
-import { cleanResults } from "@/lib/tmdb";
+import { MediaRowSkeleton } from "@/components/skeletons";
 
 const SORT_OPTIONS = [
   { value: "popularity.desc", label: "Most popular" },
@@ -15,6 +21,17 @@ export const metadata: Metadata = {
   description: "Browse trending, top-rated and new anime series and films from TMDB.",
 };
 
+async function AnimeFilmsRow() {
+  const films = await getAnimeMovies();
+  return (
+    <MediaRow
+      title="Anime films"
+      type="movie"
+      items={cleanResults(films.results).slice(0, 14)}
+    />
+  );
+}
+
 export default async function AnimePage({
   searchParams,
 }: {
@@ -25,7 +42,7 @@ export default async function AnimePage({
   const page = Math.min(Math.max(Number(params.page) || 1, 1), 500);
 
   const options: DiscoverOptions = { page, sort };
-  const [results, films] = await Promise.all([getAnime(page, options.sort), getAnimeMovies()]);
+  const results = await getAnime(page, options.sort);
 
   return (
     <div className="anime-page">
@@ -41,11 +58,9 @@ export default async function AnimePage({
         showGenres={false}
       />
       <div className="-mt-4">
-        <MediaRow
-          title="Anime films"
-          type="movie"
-          items={cleanResults(films.results).slice(0, 14)}
-        />
+        <Suspense fallback={<MediaRowSkeleton />}>
+          <AnimeFilmsRow />
+        </Suspense>
       </div>
     </div>
   );

@@ -7,10 +7,14 @@ import { Play } from "lucide-react";
 import type { MediaItem } from "@/lib/tmdb-shared";
 import { displayTitle, itemType } from "@/lib/tmdb-shared";
 
-const INTERVAL = 2000;
+const INTERVAL = 5000;
 
 export function Hero({ items }: { items: MediaItem[] }) {
   const [current, setCurrent] = useState(0);
+  const [visible, setVisible] = useState(true);
+  const [tabVisible, setTabVisible] = useState(true);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const heroRef = useRef<HTMLElement>(null);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
   const suppressClick = useRef(false);
   const clickResetTimer = useRef<number | null>(null);
@@ -18,29 +22,55 @@ export function Hero({ items }: { items: MediaItem[] }) {
   const count = items.length;
 
   useEffect(() => {
-    if (count < 2) return;
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    const onChange = () => setTabVisible(document.visibilityState !== "hidden");
+    onChange();
+    document.addEventListener("visibilitychange", onChange);
+    return () => document.removeEventListener("visibilitychange", onChange);
+  }, []);
+
+  useEffect(() => {
+    const element = heroRef.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setVisible(entry.isIntersecting),
+      { threshold: 0.1 },
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (count < 2 || reducedMotion || !visible || !tabVisible) return;
     const timer = window.setInterval(() => {
-      setCurrent((i) => (i + 1) % count);
+      setCurrent((index) => (index + 1) % count);
     }, INTERVAL);
     return () => window.clearInterval(timer);
-  }, [count]);
+  }, [count, reducedMotion, tabVisible, visible]);
 
-  useEffect(() => () => {
-    if (clickResetTimer.current !== null) window.clearTimeout(clickResetTimer.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (clickResetTimer.current !== null)
+        window.clearTimeout(clickResetTimer.current);
+    },
+    [],
+  );
 
   if (!count) return null;
 
   const item = items[current];
-  const backdrop = item.backdrop_path
-    ? `https://image.tmdb.org/t/p/w1280${item.backdrop_path}`
-    : item.poster_path
-      ? `https://image.tmdb.org/t/p/w1280${item.poster_path}`
-      : null;
 
   return (
     <div className="hero-block">
       <section
+        ref={heroRef}
         className="hero"
         aria-label="Featured movie"
         onPointerDown={(event) => {
@@ -55,11 +85,15 @@ export function Hero({ items }: { items: MediaItem[] }) {
 
           const deltaX = event.clientX - start.x;
           const deltaY = event.clientY - start.y;
-          if (Math.abs(deltaX) < 45 || Math.abs(deltaX) < Math.abs(deltaY) * 1.2) return;
+          if (Math.abs(deltaX) < 45 || Math.abs(deltaX) < Math.abs(deltaY) * 1.2)
+            return;
 
-          setCurrent((index) => (index + (deltaX < 0 ? 1 : -1) + count) % count);
+          setCurrent(
+            (index) => (index + (deltaX < 0 ? 1 : -1) + count) % count,
+          );
           suppressClick.current = true;
-          if (clickResetTimer.current !== null) window.clearTimeout(clickResetTimer.current);
+          if (clickResetTimer.current !== null)
+            window.clearTimeout(clickResetTimer.current);
           clickResetTimer.current = window.setTimeout(() => {
             suppressClick.current = false;
             clickResetTimer.current = null;
@@ -73,29 +107,43 @@ export function Hero({ items }: { items: MediaItem[] }) {
           event.preventDefault();
           event.stopPropagation();
           suppressClick.current = false;
-          if (clickResetTimer.current !== null) window.clearTimeout(clickResetTimer.current);
+          if (clickResetTimer.current !== null)
+            window.clearTimeout(clickResetTimer.current);
           clickResetTimer.current = null;
         }}
       >
-        <Link
-          href={`/title/${itemType(item)}/${item.id}/trailer`}
-          className="hero-art swap"
-          key={`art-${current}`}
-          aria-label={`Play trailer for ${displayTitle(item)}`}
-        >
-          {backdrop ? (
-            <Image
-              src={backdrop}
-              alt={displayTitle(item)}
-              fill
-              priority
-              sizes="(max-width: 430px) 100vw, 430px"
-              className="object-cover object-top"
-            />
-          ) : (
-            <div className="h-full w-full bg-gradient-to-br from-zinc-800 to-black" />
-          )}
-        </Link>
+        {items.map((slide, index) => {
+          const backdrop = slide.backdrop_path
+            ? `https://image.tmdb.org/t/p/w780${slide.backdrop_path}`
+            : slide.poster_path
+              ? `https://image.tmdb.org/t/p/w780${slide.poster_path}`
+              : null;
+          const active = index === current;
+          return (
+            <Link
+              key={slide.id}
+              href={`/title/${itemType(slide)}/${slide.id}/trailer`}
+              className={`hero-art${active ? " is-active" : ""}`}
+              aria-label={`Play trailer for ${displayTitle(slide)}`}
+              aria-hidden={!active}
+              tabIndex={active ? 0 : -1}
+            >
+              {backdrop ? (
+                <Image
+                  src={backdrop}
+                  alt={active ? displayTitle(slide) : ""}
+                  fill
+                  priority={index === 0}
+                  loading={index === 1 ? "eager" : undefined}
+                  sizes="(max-width: 430px) 100vw, 430px"
+                  className="object-cover object-top"
+                />
+              ) : (
+                <div className="h-full w-full bg-gradient-to-br from-zinc-800 to-black" />
+              )}
+            </Link>
+          );
+        })}
 
         <div className="hero-dots" role="tablist" aria-label="Featured slides">
           {items.map((_, index) => (
@@ -113,10 +161,11 @@ export function Hero({ items }: { items: MediaItem[] }) {
       </section>
 
       <div className="hero-actions">
-        <h2 className="hero-featured-title" key={`title-${current}`}>
-          {displayTitle(item)}
-        </h2>
-        <Link href={`/title/${itemType(item)}/${item.id}/trailer`} className="hero-watch">
+        <h2 className="hero-featured-title">{displayTitle(item)}</h2>
+        <Link
+          href={`/title/${itemType(item)}/${item.id}/trailer`}
+          className="hero-watch"
+        >
           <Play className="hero-watch-icon fill-current" aria-hidden />
           Watch
         </Link>

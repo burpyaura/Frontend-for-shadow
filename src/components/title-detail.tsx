@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   CalendarDays,
   ChevronDown,
@@ -21,7 +21,13 @@ import {
 import { toast } from "sonner";
 import type { MediaDetails, MediaItem, MediaType, TvEpisode } from "@/lib/tmdb-shared";
 import { displayTitle, posterUrl } from "@/lib/tmdb-shared";
-import { isDownloaded, saveLikedMeta, toggleDownload } from "@/lib/library";
+import {
+  addRecentlyViewed,
+  isDownloaded,
+  isLiked,
+  setLiked as persistLiked,
+  toggleDownload,
+} from "@/lib/library";
 
 function languageName(code: string) {
   try {
@@ -36,10 +42,6 @@ function runtimeText(minutes?: number) {
   const hours = Math.floor(minutes / 60);
   const remainder = minutes % 60;
   return hours ? `${hours}h${remainder ? ` ${remainder}m` : ""}` : `${remainder}m`;
-}
-
-function storageKey(type: MediaType, id: number) {
-  return `shadowplay:liked:${type}:${id}`;
 }
 
 export function TitleDetail({
@@ -57,10 +59,21 @@ export function TitleDetail({
   showTrailerPlayer?: boolean;
   trailerKey?: string | null;
 }) {
-  const [activeSeason, setActiveSeason] = useState<number | null>(initialEpisodes[0]?.season_number ?? null);
+  const firstSeasonNumber =
+    details.seasons?.find((season) => season.season_number > 0)?.season_number ?? null;
+  const [activeSeason, setActiveSeason] = useState<number | null>(
+    initialEpisodes[0]?.season_number ?? firstSeasonNumber,
+  );
   const [episodes, setEpisodes] = useState(initialEpisodes);
   const [activeEpisode, setActiveEpisode] = useState<TvEpisode | null>(null);
-  const [seasonLoading, setSeasonLoading] = useState(false);
+  const [seasonLoading, setSeasonLoading] = useState(
+    type === "tv" && initialEpisodes.length === 0 && firstSeasonNumber !== null,
+  );
+  const loadedSeasons = useRef<Set<number>>(
+    new Set(initialEpisodes[0] ? [initialEpisodes[0].season_number] : []),
+  );
+  const seasonRequestRef = useRef<AbortController | null>(null);
+  const episodeRequestRef = useRef(0);
   const [episodeLoading, setEpisodeLoading] = useState(false);
   const [seasonError, setSeasonError] = useState("");
   const [episodeError, setEpisodeError] = useState("");
@@ -80,8 +93,8 @@ export function TitleDetail({
   const country = details.production_countries?.[0]?.name;
   const genre = details.genres?.[0]?.name;
   const image = activeEpisode?.still_path
-    ? posterUrl(activeEpisode.still_path, "w1280")
-    : posterUrl(details.backdrop_path ?? details.poster_path, "w1280");
+    ? posterUrl(activeEpisode.still_path, "w780")
+    : posterUrl(details.backdrop_path ?? details.poster_path, "w780");
   const languageOptions = useMemo(() => {
     const languages = details.spoken_languages ?? [];
     if (languages.length) return languages.map((item) => ({ code: item.iso_639_1, label: item.english_name || item.name }));
@@ -91,35 +104,111 @@ export function TitleDetail({
   }, [details.original_language, details.spoken_languages]);
 
   useEffect(() => {
-    try {
-      setLiked(localStorage.getItem(storageKey(type, details.id)) === "true");
-    } catch {
-      setLiked(false);
-    }
+    setLiked(isLiked(type, details.id));
     setDownloaded(isDownloaded(type, details.id));
   }, [details.id, type]);
 
+  useEffect(() => {
+    addRecentlyViewed({
+      id: details.id,
+      type,
+      title,
+      posterPath: details.poster_path ?? null,
+      year: (details.release_date || details.first_air_date || "").slice(0, 4),
+    });
+  }, [
+    details.first_air_date,
+    details.id,
+    details.poster_path,
+    details.release_date,
+    title,
+    type,
+  ]);
+
+  useEffect(() => {
+    if (type !== "tv" || activeSeason === null) return;
+    if (episodes.length || loadedSeasons.current.has(activeSeason)) return;
+    if (seasonRequestRef.current) return;
+
+    const controller = new AbortController();
+    seasonRequestRef.current = controller;
+    let cancelled = false;
+    setSeasonLoading(true);
+    setSeasonError("");
+
+    (async () => {
+      try {
+        const response = await fetch(
+          `/api/tv/${details.id}/season/${activeSeason}`,
+          { signal: controller.signal },
+        );
+        const data = await response.json();
+        if (!response.ok)
+          throw new Error(data.error || "Could not load episodes. Try again.");
+        if (!cancelled) {
+          setEpisodes((data.episodes ?? []) as TvEpisode[]);
+          loadedSeasons.current.add(activeSeason);
+        }
+      } catch (error) {
+        if (!cancelled && (error as Error).name !== "AbortError") {
+          setSeasonError(
+            error instanceof Error
+              ? error.message
+              : "Could not load episodes. Try again.",
+          );
+        }
+      } finally {
+        const isCurrent = seasonRequestRef.current === controller;
+        if (isCurrent) {
+          seasonRequestRef.current = null;
+        }
+        if (!cancelled && isCurrent) setSeasonLoading(false);
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+      controller.abort();
+      if (seasonRequestRef.current === controller) {
+        seasonRequestRef.current = null;
+      }
+    };
+  }, [activeSeason, details.id, episodes.length, type]);
+
   async function changeSeason(value: number) {
     if (value === activeSeason) return;
+    seasonRequestRef.current?.abort();
+    const controller = new AbortController();
+    seasonRequestRef.current = controller;
     setSeasonLoading(true);
     setSeasonError("");
     setEpisodeError("");
     try {
-      const response = await fetch(`/api/tv/${details.id}/season/${value}`);
+      const response = await fetch(`/api/tv/${details.id}/season/${value}`, {
+        signal: controller.signal,
+      });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Could not load episodes. Try again.");
       setEpisodes((data.episodes ?? []) as TvEpisode[]);
+      loadedSeasons.current.add(value);
       setActiveSeason(value);
       setActiveEpisode(null);
       setPlayingKey(showTrailerPlayer ? trailerKey : null);
     } catch (error) {
-      setSeasonError(error instanceof Error ? error.message : "Could not load episodes. Try again.");
+      if ((error as Error).name !== "AbortError") {
+        setSeasonError(error instanceof Error ? error.message : "Could not load episodes. Try again.");
+      }
     } finally {
-      setSeasonLoading(false);
+      if (seasonRequestRef.current === controller) {
+        seasonRequestRef.current = null;
+        setSeasonLoading(false);
+      }
     }
   }
 
   async function selectEpisode(episode: TvEpisode) {
+    const requestId = episodeRequestRef.current + 1;
+    episodeRequestRef.current = requestId;
     setEpisodeLoading(true);
     setEpisodeError("");
     setActiveEpisode(episode);
@@ -129,27 +218,31 @@ export function TitleDetail({
         `/api/tv/${details.id}/season/${episode.season_number}/episode/${episode.episode_number}`,
       );
       const data = await response.json();
+      if (requestId !== episodeRequestRef.current) return;
       if (!response.ok) throw new Error(data.error || "Could not load this episode. Try again.");
       const selected = data as TvEpisode;
       setActiveEpisode(selected);
       setPlayingKey(showTrailerPlayer ? trailerKey : null);
     } catch (error) {
+      if (requestId !== episodeRequestRef.current) return;
       setEpisodeError(error instanceof Error ? error.message : "Could not load this episode. Try again.");
     } finally {
-      setEpisodeLoading(false);
+      if (requestId === episodeRequestRef.current) setEpisodeLoading(false);
     }
   }
 
   function toggleLike() {
     const next = !liked;
     try {
-      localStorage.setItem(storageKey(type, details.id), String(next));
-      if (next) {
-        saveLikedMeta(type, details.id, {
+      persistLiked(
+        {
+          type,
+          id: details.id,
           title,
           posterPath: details.poster_path ?? null,
-        });
-      }
+        },
+        next,
+      );
       setLiked(next);
       toast.success(next ? "Added to liked titles." : "Removed from liked titles.");
     } catch {
@@ -194,7 +287,17 @@ export function TitleDetail({
         <header className="title-heading">
           <div className="title-heading-line">
             <h1>{title}</h1>
-            <a className="title-info-link" href="#overview">Info <ChevronRight aria-hidden /></a>
+            <button
+              type="button"
+              className="title-info-link"
+              onClick={() =>
+                document
+                  .getElementById("overview")
+                  ?.scrollIntoView({ behavior: "smooth", block: "start" })
+              }
+            >
+              Info <ChevronRight aria-hidden />
+            </button>
           </div>
           {activeEpisode ? <p className="title-episode-label">S{String(activeEpisode.season_number).padStart(2, "0")} · E{String(activeEpisode.episode_number).padStart(2, "0")} {activeEpisode.name}</p> : null}
         </header>
@@ -247,7 +350,7 @@ export function TitleDetail({
         {type === "tv" && activeSeason !== null && episodes.length ? (
           <section className="episode-section" aria-label="Episodes">
             <div className="episode-list" role="group" aria-label="Choose episode">
-              <button type="button" className={!activeEpisode ? "episode-button is-active" : "episode-button"} onClick={() => { setActiveEpisode(null); setPlayingKey(showTrailerPlayer ? trailerKey : null); setEpisodeError(""); }} aria-pressed={!activeEpisode}>All</button>
+              <button type="button" className={!activeEpisode ? "episode-button is-active" : "episode-button"} onClick={() => { episodeRequestRef.current += 1; setEpisodeLoading(false); setActiveEpisode(null); setPlayingKey(showTrailerPlayer ? trailerKey : null); setEpisodeError(""); }} aria-pressed={!activeEpisode}>All</button>
               {episodes.map((episode) => (
                 <button type="button" key={episode.id} className={activeEpisode?.id === episode.id ? "episode-button is-active" : "episode-button"} onClick={() => void selectEpisode(episode)} aria-pressed={activeEpisode?.id === episode.id}>
                   {String(episode.episode_number).padStart(2, "0")}
@@ -264,7 +367,7 @@ export function TitleDetail({
             <div className="recommendation-row" aria-label="Recommended titles">
               {recommendations.map((item) => {
                 const itemTitle = displayTitle(item);
-                const poster = posterUrl(item.poster_path, "w500");
+                const poster = posterUrl(item.poster_path, "w342");
                 return (
                   <Link href={`/title/${type}/${item.id}/trailer`} className="recommendation-card" key={item.id}>
                     <div className="recommendation-poster">

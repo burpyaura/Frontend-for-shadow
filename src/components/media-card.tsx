@@ -39,20 +39,26 @@ export function MediaCard({
   type,
   className,
   sizes = "(max-width: 430px) 45vw, 196px",
+  prefetch = true,
 }: {
   item: MediaItem;
   type?: MediaType;
   className?: string;
   sizes?: string;
+  prefetch?: boolean;
 }) {
   const mediaType = itemType(item, type);
-  const poster = posterUrl(item.poster_path, "w500");
+  const poster = posterUrl(item.poster_path, "w342");
   const year = releaseYear(item);
   const rating = item.vote_average > 0 ? item.vote_average.toFixed(1) : null;
   const genre = firstGenre(item);
 
   return (
-    <Link href={`/title/${mediaType}/${item.id}/trailer`} className={`movie-card${className ? ` ${className}` : ""}`}>
+    <Link
+      href={`/title/${mediaType}/${item.id}/trailer`}
+      prefetch={prefetch}
+      className={`movie-card${className ? ` ${className}` : ""}`}
+    >
       <div className="poster">
         {poster ? (
           <Image

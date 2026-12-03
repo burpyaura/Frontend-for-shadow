@@ -28,10 +28,17 @@ export async function GET(request: Request) {
       data = await discover(type, { page, genre, sort, language });
     }
 
-    return NextResponse.json({
-      ...data,
-      results: cleanResults(data.results),
-    });
+    return NextResponse.json(
+      {
+        ...data,
+        results: cleanResults(data.results),
+      },
+      {
+        headers: {
+          "Cache-Control": "public, s-maxage=600, stale-while-revalidate=3600",
+        },
+      },
+    );
   } catch {
     return NextResponse.json({ error: "Could not load more titles." }, { status: 502 });
   }

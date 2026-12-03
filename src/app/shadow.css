@@ -66,7 +66,6 @@ body {
   display: block;
   transform: rotate(-24deg);
   border-radius: 999px;
-  filter: blur(10px);
 }
 
 .fx-streak--1 {
@@ -93,6 +92,12 @@ body {
   background: linear-gradient(90deg, transparent 0%, rgba(160, 0, 50, 0.06) 55%, transparent 100%);
 }
 
+a,
+button,
+[role="button"] {
+  touch-action: manipulation;
+}
+
 /* ---------------- App shell ---------------- */
 .app {
   position: relative;
@@ -112,8 +117,8 @@ body {
   top: 0;
   z-index: 20;
   background: linear-gradient(to bottom, rgba(7, 7, 9, 0.94) 70%, rgba(7, 7, 9, 0.78) 100%);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .header-top {
@@ -267,9 +272,7 @@ body {
   padding: 4px 10px;
   border-radius: var(--r-pill);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(10, 10, 14, 0.62);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgba(10, 10, 14, 0.82);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.5px;
@@ -397,6 +400,14 @@ body {
   inset: 0;
   z-index: 0;
   overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.hero-art.is-active {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 /* Subtle cinematic scrim — artwork stays the focus */
@@ -424,7 +435,7 @@ body {
   min-width: 0;
   overflow: hidden;
   color: var(--text);
-  font-family: var(--font-geist-sans), sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: clamp(15px, 4vw, 18px);
   font-weight: 800;
   letter-spacing: -0.035em;
@@ -491,21 +502,6 @@ body {
 .dot.is-active {
   width: 17px;
   background: var(--red);
-}
-
-@keyframes heroIn {
-  from {
-    opacity: 0;
-    transform: translateY(9px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.hero-art.swap {
-  animation: heroIn 0.45s ease both;
 }
 
 /* ---------------- Sections ---------------- */
@@ -576,6 +572,8 @@ body {
   scroll-snap-align: start;
   display: block;
   text-decoration: none;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 280px;
 }
 
 .poster {
@@ -650,9 +648,7 @@ body {
   padding: 4px 9px;
   border-radius: var(--r-pill);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(10, 10, 14, 0.62);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgba(10, 10, 14, 0.82);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.5px;
@@ -754,8 +750,8 @@ body {
   max-width: 430px;
   padding: 8px 8px calc(9px + env(safe-area-inset-bottom));
   background: rgba(10, 10, 14, 0.88);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 -14px 34px rgba(0, 0, 0, 0.5);
 }
@@ -1386,6 +1382,7 @@ html[data-theme="light"] :focus-visible {
 }
 
 .title-info-link svg { width: 14px; height: 14px; }
+button.title-info-link { border: 0; background: none; padding: 0; font: inherit; cursor: pointer; }
 .title-info-link:hover { color: var(--red); }
 .title-episode-label { margin: 5px 0 0; color: var(--text-2); font-size: 12px; }
 
@@ -1564,16 +1561,36 @@ html[data-theme="light"] :focus-visible {
   letter-spacing: -.02em;
 }
 
-.app:has(.dedicated-trailer-page) {
+/* Browse pages that render their own filter row hide the global genre strip. */
+.app:has(.browse-view--no-genres) > .genre-chips { display: none !important; }
+
+/* Immersive shell: title pages run edge-to-edge without header, chips or bottom nav. */
+.app--immersive {
   max-width: none;
   padding-bottom: 0;
 }
 
-.app:has(.dedicated-trailer-page) > .header,
-.app:has(.dedicated-trailer-page) > .genre-chips,
-body:has(.dedicated-trailer-page) .bottom-nav {
-  display: none !important;
+.app--plain .page-pad { padding-top: 18px; }
+
+.trailer-back {
+  position: fixed;
+  top: calc(10px + env(safe-area-inset-top));
+  left: max(12px, calc(50% - 438px));
+  z-index: 50;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(8, 8, 12, 0.72);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
 }
+.trailer-back svg { width: 20px; height: 20px; }
+.trailer-back:hover { background: rgba(8, 8, 12, 0.9); }
+.trailer-back:active { transform: scale(0.94); }
 
 .dedicated-trailer-page .title-page { margin: 0; }
 .dedicated-trailer-page .title-content { max-width: 900px; margin: 0 auto; padding-top: 14px; }
@@ -1581,22 +1598,6 @@ body:has(.dedicated-trailer-page) .bottom-nav {
 .trailer-unavailable h1 { margin: 0; color: var(--text); font-size: 20px; font-weight: 800; }
 .trailer-unavailable p { margin: 0; color: var(--text-2); font-size: 13px; }
 .trailer-unavailable a { display: inline-flex; min-height: 42px; align-items: center; border-radius: 999px; padding: 0 16px; color: white; background: var(--red); font-size: 12px; font-weight: 700; text-decoration: none; }
-
-.app:has(.dedicated-search-page) > .header,
-.app:has(.dedicated-search-page) > .genre-chips { display: none !important; }
-
-/* Short Drama: keep the brand bar, drop the browse nav and genre chips. */
-.app:has(.short-drama-page) > .genre-chips { display: none !important; }
-.app:has(.short-drama-page) > .header .main-nav { display: none !important; }
-.app:has(.browse-view--no-genres) > .genre-chips,
-.app:has(.series-page) > .genre-chips,
-.app:has(.recent-page) > .genre-chips,
-.app:has(.library-page) > .genre-chips,
-.app:has(.profile-page) > .genre-chips { display: none !important; }
-.app:has(.recent-page) > .header .main-nav,
-.app:has(.library-page) > .header .main-nav,
-.app:has(.profile-page) > .header .main-nav { display: none !important; }
-.short-drama-page .page-pad { padding-top: 18px; }
 .dedicated-search-page { width: 100%; min-height: 100%; }
 .search-screen { width: 100%; padding: 12px var(--pad-x) 26px; }
 .search-topbar { display: flex; align-items: center; gap: 8px; }
@@ -1819,12 +1820,10 @@ body:has(.dedicated-trailer-page) .bottom-nav {
   from {
     opacity: 0;
     transform: translateY(16px) scale(0.96);
-    filter: blur(6px);
   }
   to {
     opacity: 1;
     transform: none;
-    filter: blur(0);
   }
 }
 
@@ -1854,6 +1853,10 @@ body:has(.dedicated-trailer-page) .bottom-nav {
 
 .profile-quick-link {
   display: flex;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
   min-width: 0;
   flex: 1;
   flex-direction: column;
@@ -1964,9 +1967,7 @@ body:has(.dedicated-trailer-page) .bottom-nav {
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 50%;
   color: #fff;
-  background: rgba(8, 8, 12, 0.66);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgba(8, 8, 12, 0.86);
   cursor: pointer;
   transition: background 0.2s ease, transform 0.15s ease;
 }
@@ -2063,3 +2064,162 @@ html[data-theme="light"] .profile-quick {
   box-shadow: 0 14px 30px -24px rgba(91, 55, 35, 0.35);
 }
 html[data-theme="light"] .profile-tile .poster { box-shadow: 0 10px 24px -16px rgba(91, 55, 35, 0.4); }
+
+/* ---------------- Accessibility: tap targets and focus ---------------- */
+.header-search-form {
+  height: 44px;
+}
+
+.header-search-form button {
+  position: relative;
+}
+
+.header-search-form button::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+
+.brand,
+.see-all,
+.title-info-link,
+.genre-chip,
+.chip,
+.hero-watch,
+.dot,
+.title-action,
+.episode-button,
+.recent-clear,
+.recent-remove,
+.library-play,
+.library-remove,
+.library-cta,
+.profile-tile-remove,
+.profile-hint a,
+.search-back,
+.search-voice,
+.search-main-submit {
+  position: relative;
+}
+
+.brand::after {
+  content: "";
+  position: absolute;
+  inset: -9px -6px;
+}
+
+.see-all::after {
+  content: "";
+  position: absolute;
+  inset: -15px -6px;
+}
+
+.title-info-link::after {
+  content: "";
+  position: absolute;
+  inset: -15px -8px;
+}
+
+.genre-chip::before,
+.chip::before {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+}
+
+.hero-watch::after {
+  content: "";
+  position: absolute;
+  inset: -2px 0;
+}
+
+.dot::after {
+  content: "";
+  position: absolute;
+  inset: -19px -8px;
+}
+
+.title-action::after,
+.episode-button::after {
+  content: "";
+  position: absolute;
+  inset: -2px 0;
+}
+
+.recent-clear::after {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+}
+
+.recent-remove::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+}
+
+.library-play::after,
+.library-remove::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+}
+
+.library-cta::after {
+  content: "";
+  position: absolute;
+  inset: -3px 0;
+}
+
+.profile-tile-remove::after {
+  content: "";
+  position: absolute;
+  inset: -9px;
+}
+
+.profile-hint a::after {
+  content: "";
+  position: absolute;
+  inset: -15px 0;
+}
+
+.search-back::after,
+.search-voice::after {
+  content: "";
+  position: absolute;
+  inset: -2px -3px;
+}
+
+.search-main-submit::after {
+  content: "";
+  position: absolute;
+  inset: -5px 0;
+}
+
+.search-category {
+  min-height: 44px;
+}
+
+.resource-select-wrap select {
+  height: 44px;
+}
+
+.infinite-retry {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--red-bright);
+  outline-offset: 2px;
+}
+
+.nav-item {
+  min-height: 44px;
+}

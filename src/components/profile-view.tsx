@@ -54,11 +54,19 @@ export function ProfileView() {
           <span className="profile-quick-value">{ready ? downloadsCount : "—"}</span>
           <span className="profile-quick-label">Downloads</span>
         </Link>
-        <a href="#liked" className="profile-quick-link">
+        <button
+          type="button"
+          className="profile-quick-link"
+          onClick={() =>
+            document
+              .getElementById("liked")
+              ?.scrollIntoView({ behavior: "smooth", block: "start" })
+          }
+        >
           <Heart aria-hidden />
           <span className="profile-quick-value">{ready ? liked.length : "—"}</span>
           <span className="profile-quick-label">Liked</span>
-        </a>
+        </button>
       </nav>
 
       <section className="profile-block" id="liked" aria-labelledby="profile-liked-title">

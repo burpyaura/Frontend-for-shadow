@@ -11,7 +11,14 @@ export async function GET(
   }
 
   try {
-    return NextResponse.json(await getTvEpisode(id, Number(season), Number(episode)));
+    return NextResponse.json(
+      await getTvEpisode(id, Number(season), Number(episode)),
+      {
+        headers: {
+          "Cache-Control": "public, s-maxage=600, stale-while-revalidate=3600",
+        },
+      },
+    );
   } catch {
     return NextResponse.json({ error: "Could not load this episode. Try again." }, { status: 502 });
   }
