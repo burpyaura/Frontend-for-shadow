@@ -170,13 +170,11 @@ export function ProfileView() {
 
       <section className="profile-section" id="liked" aria-labelledby="liked-title">
         <div className="profile-section-heading"><h2 id="liked-title">Liked titles</h2>{liked && liked.length > 0 ? <span className="profile-count">{liked.length}</span> : null}</div>
-        {liked === null ? (
-          <div className="profile-liked-skeleton" aria-label="Loading liked titles">{Array.from({ length: 6 }, (_, index) => <span key={index} />)}</div>
-        ) : liked.length ? (
+        {liked && liked.length > 0 ? (
           <ul className="profile-liked-grid">
             {(liked as LikedEntry[]).map((entry) => <li key={`${entry.type}-${entry.id}`}><Link href={`/title/${entry.type}/${entry.id}/trailer`}><Poster path={entry.posterPath} title={entry.title} dataSaver={dataSaver} /><span className="profile-poster-title">{entry.title}</span><span className="profile-poster-meta">{entry.type === "movie" ? "Movie" : "Series"}</span></Link></li>)}
           </ul>
-        ) : <div className="profile-empty-state"><p>Your liked titles will be saved here.</p><Link href="/movies">Browse movies <ArrowUpRight size={ICON_SIZE} strokeWidth={1.8} aria-hidden /></Link></div>}
+        ) : null}
       </section>
 
       <section className="profile-section" aria-labelledby="settings-title">
