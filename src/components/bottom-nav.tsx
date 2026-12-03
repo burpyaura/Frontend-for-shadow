@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import { Clapperboard, Download, House, LibraryBig } from "lucide-react";
 
 const NAV_ITEMS = [
@@ -13,6 +14,7 @@ const NAV_ITEMS = [
 
 export function BottomNav() {
   const pathname = usePathname();
+  const [selection, setSelection] = useState(0);
 
   return (
     <nav className="bottom-nav" aria-label="Primary">
@@ -24,8 +26,9 @@ export function BottomNav() {
             href={href}
             className={`nav-item${active ? " is-active" : ""}`}
             aria-current={active ? "page" : undefined}
+            onClick={() => setSelection((value) => value + 1)}
           >
-            <Icon className="nav-icon" aria-hidden />
+            <Icon key={`${key}-${active}-${selection}`} className="nav-icon" aria-hidden />
             <span className="nav-label">{label}</span>
             <span className="nav-ind" aria-hidden />
           </Link>
