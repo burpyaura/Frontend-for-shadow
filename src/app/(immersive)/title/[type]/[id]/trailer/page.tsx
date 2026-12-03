@@ -7,7 +7,6 @@ import {
   type MediaType,
 } from "@/lib/tmdb";
 import { TitleDetail } from "@/components/title-detail";
-import { BackButton } from "@/components/back-button";
 
 interface PageProps {
   params: Promise<{ type: string; id: string }>;
@@ -51,7 +50,6 @@ export default async function TrailerPage({ params }: PageProps) {
   ).slice(0, 14);
   return (
     <main className="dedicated-trailer-page">
-      <BackButton className="trailer-back" label="Back to browse" />
       <TitleDetail
         details={details}
         type={type}
