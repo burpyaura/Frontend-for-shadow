@@ -17,8 +17,8 @@ import {
 } from "@/components/ui/alert-dialog";
 import {
   clearDownloads, clearLiked, clearRecentlyViewed, resetLibrary,
-  updateSettings, useDownloads, useHistory, useLiked, useSettings,
-  type LibraryEntry, type LikedEntry, type RecentEntry,
+  updateSettings, useHistory, useLiked, useSettings,
+  type LikedEntry, type RecentEntry,
 } from "@/lib/library";
 import { posterUrl } from "@/lib/tmdb-shared";
 import { clearDeferredInstallPrompt, getDeferredInstallPrompt, type AppInstallPrompt } from "@/components/route-tracker";
@@ -47,7 +47,6 @@ function Poster({ path, title, dataSaver }: { path: string | null; title: string
 }
 
 export function ProfileView() {
-  const downloads = useDownloads();
   const liked = useLiked();
   const history = useHistory();
   const settings = useSettings();
@@ -146,12 +145,11 @@ export function ProfileView() {
       </header>
 
       <nav className="library-stats" aria-label="Your library">
-        <button type="button" onClick={() => scrollToSection("profile-downloads")}><strong>{downloads?.length ?? 0}</strong><span>Downloads</span></button>
         <button type="button" onClick={() => scrollToSection("liked")}><strong>{liked?.length ?? 0}</strong><span>Liked</span></button>
-        <button type="button" onClick={() => scrollToSection("history")}><strong>{history?.length ?? 0}</strong><span>History</span></button>
+        <button type="button" disabled={history !== null && history.length === 0} onClick={() => scrollToSection("history")}><strong>{history?.length ?? 0}</strong><span>History</span></button>
       </nav>
 
-      <section className="profile-section" id="history" aria-labelledby="history-title">
+      {history === null || recentItems.length > 0 ? <section className="profile-section" id="history" aria-labelledby="history-title">
         <div className="profile-section-heading">
           <h2 id="history-title">Recently viewed</h2>
           <div className="profile-heading-actions">
@@ -173,17 +171,8 @@ export function ProfileView() {
               </Link>
             ))}
           </div>
-        ) : <p className="profile-empty-inline">Titles you view will appear here.</p>}
-      </section>
-
-      <section className="profile-section" id="profile-downloads" aria-labelledby="downloads-title">
-        <div className="profile-section-heading"><h2 id="downloads-title">Downloads</h2><Link href="/downloads" className="profile-see-all">Open list <ChevronRight size={ICON_SIZE} strokeWidth={1.8} aria-hidden /></Link></div>
-        {downloads === null ? <div className="profile-download-skeleton" aria-label="Loading downloads"><span /><span /></div> : downloads.length ? (
-          <div className="profile-download-preview">
-            {(downloads as LibraryEntry[]).slice(0, 3).map((entry) => <Link key={`${entry.type}-${entry.id}`} href={`/title/${entry.type}/${entry.id}/trailer`}><Poster path={entry.posterPath} title={entry.title} dataSaver={dataSaver} /><span>{entry.title}</span></Link>)}
-          </div>
-        ) : <p className="profile-empty-inline">Saved titles will appear here.</p>}
-      </section>
+        ) : null}
+      </section> : null}
 
       <section className="profile-section" id="liked" aria-labelledby="liked-title">
         <div className="profile-section-heading"><h2 id="liked-title">Liked titles</h2>{liked && liked.length > 0 ? <span className="profile-count">{liked.length}</span> : null}</div>
